@@ -1,0 +1,82 @@
+#!/usr/bin/env ruby
+# Refresh _data/ftc_rosters/<season>.json, the teams registered for each event,
+# from the FTC Events API.
+#
+#   bin/ftc-rosters        # season 2026 -> _data/ftc_rosters/2026-2027.json
+#   bin/ftc-rosters 2027   # a later season
+#
+# Run it after bin/ftc-events: it covers every Vermont event in
+# _data/ftc_events/<season>.json plus every other event there that
+# _data/events.yml lists for that ftc_season, so a new Vermont event gets a
+# roster before we list it. Keeps only each team's number, short name, town, and
+# state (public fields, as in bin/ftc-teams); FIRST's team listings carry no
+# student or coach names. Event pages show a roster with
+# _includes/event-roster.html.
+#
+# Needs FTC_API_USERNAME and FTC_API_TOKEN (see bin/lib/ftc_api.rb).
+require 'json'
+require 'time'
+require 'yaml'
+require_relative 'lib/ftc_api'
+
+ROOT = File.expand_path('..', __dir__)
+ROSTER_STATES = %w[VT].freeze
+
+season = Integer(ARGV[0] || 2026)
+label = "#{season}-#{season + 1}"
+
+events_path = File.join(ROOT, "_data/ftc_events/#{label}.json")
+abort "#{events_path} is missing; run bin/ftc-events #{season} first" unless File.exist?(events_path)
+listed = JSON.parse(File.read(events_path)).fetch('events')
+codes = listed.select { |e| ROSTER_STATES.include?(e['state']) }.map { |e| e['code'] }
+
+ours = YAML.safe_load_file(File.join(ROOT, '_data/events.yml'))
+ours.fetch('seasons').each do |s|
+  s.fetch('events').each do |e|
+    codes << e['ftc'] if e['ftc'] && e['ftc_season'].to_i == season
+  end
+end
+# Only events in the regional listing: an event code FIRST no longer lists would
+# fail the request (check-events reports those), and out-of-region events such
+# as the FIRST Championship have rosters far larger than any page here needs.
+codes = (codes.uniq & listed.map { |e| e['code'] }).sort
+
+path = File.join(ROOT, "_data/ftc_rosters/#{label}.json")
+previous = File.exist?(path) ? JSON.parse(File.read(path)).fetch('events', {}) : {}
+
+rosters = codes.to_h do |code|
+  rows = []
+  page = 1
+  loop do
+    res = FtcApi.get("#{season}/teams", { eventCode: code, page: page }, missing_ok: true)
+    if res.nil?
+      warn "#{season}/#{code}: the API returned no team list; kept the previous roster"
+      rows = nil
+      break
+    end
+    rows.concat(res.fetch('teams'))
+    break if page >= res.fetch('pageTotal', 1).to_i
+
+    page += 1
+  end
+  next [code, previous.fetch(code, [])] if rows.nil?
+
+  teams = rows.map do |r|
+    state = r['stateProv'].to_s.strip
+    { 'number' => r['teamNumber'], 'name' => r['nameShort'].to_s.strip.squeeze(' '),
+      'city' => FtcApi.town(r['city'], state), 'state' => state }
+  end
+  [code, teams.uniq { |t| t['number'] }.sort_by { |t| t['number'] }]
+end
+
+data = {
+  'season' => label,
+  'source' => FtcApi::INFO_URL,
+  'retrieved' => Time.now.getlocal('-05:00').strftime('%Y-%m-%d'), # Eastern (standard) date
+  'note' => 'Teams registered for each event. Assignments can change until the event.',
+  'events' => rosters
+}
+
+Dir.mkdir(File.dirname(path)) unless Dir.exist?(File.dirname(path))
+File.write(path, JSON.pretty_generate(data) + "\n")
+puts "Wrote rosters for #{rosters.size} events (#{rosters.values.sum(&:size)} entries) to #{path}"

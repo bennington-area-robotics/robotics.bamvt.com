@@ -41,6 +41,7 @@ to the API page (the credits on `/events/map/` and `/events/`).
 ```sh
 bin/ftc-events            # current season (2026 -> 2026-2027.json)
 bin/ftc-teams             # teams in the same states
+bin/ftc-rosters           # registered teams per event (run after bin/ftc-events)
 ```
 
 - Event types come from the API's `typeName`; `TYPE_NAMES` renames a few
@@ -50,6 +51,17 @@ bin/ftc-teams             # teams in the same states
   `_layouts/default.html`.
 - An `HTTP 401` means the credentials are wrong or expired; ask the user to check
   `.env` rather than retrying.
+
+### Event rosters
+
+`bin/ftc-rosters` writes `_data/ftc_rosters/<season>.json`: the registered teams
+for every Vermont event and every other listed event that `_data/events.yml`
+names for the season. Event pages render it with
+`{% include event-roster.html %}`. When the API returns no list for an event it
+keeps the previous roster and warns. Compare versions with
+`.claude/skills/update-ftc-events/scripts/diff-rosters OLD.json NEW.json`. A
+roster that drops to zero or loses a team we expect is worth checking against
+FIRST's event page by hand before merging.
 
 ### Teams layer
 
@@ -71,7 +83,17 @@ count after each refresh.
 ```
 
 This lists added, removed, and changed events by code, plus every event with an
-approximate location. Look at it with these questions:
+approximate location. Then compare our own listings with FIRST's:
+
+```sh
+.claude/skills/update-ftc-events/scripts/check-our-events _data/ftc_events/2026-2027.json
+```
+
+It reports `_data/events.yml` titles and dates that differ from FIRST's record for
+the same code (ignoring case and dash style), and codes FIRST no longer lists.
+Update `_data/events.yml` to FIRST's names unless the user wants a different one.
+
+Look at the event diff with these questions:
 
 - **Removed events.** FTC may have cancelled an event or given it a new code. Check
   `https://ftc-events.firstinspires.org/<season>/<CODE>` before reporting a

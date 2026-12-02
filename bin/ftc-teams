@@ -51,12 +51,7 @@ teams = STATES.flat_map do |state|
   rows.filter_map do |r|
     next unless r['country'] == 'USA' && r['stateProv'] == state
 
-    city = r['city'].to_s.strip.squeeze(' ')
-    # Drop a repeated state ("East Greenwich RI") and keep the first of joint
-    # towns ("Northborough/Southborough").
-    city = city.sub(/,?\s+#{state}\z/, '').split('/').first.to_s.strip
-    # Some towns are entered in capitals; title-case them so they group with others.
-    city = city.split(/(\s+|-)/).map { |w| w.match?(/\A[A-Z]{2,}\z/) ? w.capitalize : w }.join if city == city.upcase
+    city = FtcApi.town(r['city'], state)
     { 'number' => r['teamNumber'], 'name' => r['nameShort'].to_s.strip.squeeze(' '), 'city' => city,
       'state' => state, 'region' => r['homeRegion'], 'rookie_year' => r['rookieYear'],
       'place' => "#{city}, #{state}" }

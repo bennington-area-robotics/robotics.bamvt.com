@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-11-24T03:58:02Z
+last_modified_at: 2026-12-02T00:03:34Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -23,28 +23,7 @@ The event schedule, including team arrival and match times, will be posted here 
 
 ## Registered Teams
 
-18 teams are assigned to this qualifier: 17 from Vermont and one from Massachusetts. Assignments may change before the event.
-
-| Team | Name | Location |
-|------|------|----------|
-| 4946 | Robo Raiders | East Montpelier, VT |
-| 5741 | RoboHawks | Hinesburg, VT |
-| 7418 | Batteries Not Included | South Burlington, VT |
-| 8304 | Wired Cats | Saxtons River, VT |
-| 14251 | Capital Robotics | Montpelier, VT |
-| 16221 | Manchester Machine Makers | Manchester, VT |
-| 18616 | River Valley RADinators | Springfield, VT |
-| 18650 | Cookie Clickers | Bennington, VT |
-| 22683 | DEVO Hawks | Hinesburg, VT |
-| 24782 | Robo Raiders II | Montpelier, VT |
-| 25730 | Mechanical Mounties 1 | Williamstown, MA |
-| 31719 | Flying Tigers | Middlebury, VT |
-| 32473 | Bennington Bolts and Biscuits | Bennington, VT |
-| 32818 | Wired Cats Devo | Saxtons River, VT |
-| 36186 | Equinox Valley Transformers | Manchester Center, VT |
-| 36697 | Rice Memorial High School | South Burlington, VT |
-| 37347 | Ctrl+Alt+Defeat | South Burlington, VT |
-| 37401 | ADL Charger Robotics | Essex Junction, VT |
+{% include event-roster.html %}
 
 ## What is FTC?
 

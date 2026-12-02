@@ -1,0 +1,61 @@
+{%- comment -%}
+Registered teams for an event page, from _data/ftc_rosters/<season>.json, which
+bin/ftc-rosters refreshes nightly from the FTC Events API (see the
+update-ftc-events skill). The event is the _data/events.yml entry whose url
+matches this page, as in event-header.html; pass code= and season= to show
+another event:
+  {% include event-roster.html %}
+  {% include event-roster.html code="USVTBEQ" season=2026 %}
+Keep rosters out of page bodies so they can't drift from FIRST's listing.
+{%- endcomment -%}
+{%- assign ev = nil -%}
+{%- for s in site.data.events.seasons -%}
+  {%- for e in s.events -%}
+    {%- if e.url == page.url -%}{%- assign ev = e -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign code = include.code | default: ev.ftc -%}
+{%- assign season = include.season | default: ev.ftc_season | plus: 0 -%}
+{%- assign next_year = season | plus: 1 -%}
+{%- assign season_key = season | append: "-" | append: next_year -%}
+{%- assign data = site.data.ftc_rosters[season_key] -%}
+{%- assign roster = data.events[code] -%}
+{%- assign kind = ev.type | default: "event" | downcase -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign words = "zero,one,two,three,four,five,six,seven,eight,nine" | split: "," -%}
+{%- if roster and roster.size > 0 -%}
+{%- assign count = roster.size -%}
+{%- if count < 10 -%}{%- assign count_text = words[count] | capitalize -%}{%- else -%}{%- assign count_text = count -%}{%- endif -%}
+{%- assign groups = roster | group_by: "state" | sort: "size" | reverse -%}
+{%- capture breakdown -%}
+{%- if groups.size > 1 -%}:
+  {%- for g in groups -%}
+    {%- case g.name -%}
+      {%- when "VT" -%}{%- assign state_name = "Vermont" -%}
+      {%- when "MA" -%}{%- assign state_name = "Massachusetts" -%}
+      {%- when "NY" -%}{%- assign state_name = "New York" -%}
+      {%- when "NH" -%}{%- assign state_name = "New Hampshire" -%}
+      {%- when "CT" -%}{%- assign state_name = "Connecticut" -%}
+      {%- when "ME" -%}{%- assign state_name = "Maine" -%}
+      {%- when "RI" -%}{%- assign state_name = "Rhode Island" -%}
+      {%- when "NJ" -%}{%- assign state_name = "New Jersey" -%}
+      {%- else -%}{%- assign state_name = g.name -%}
+    {%- endcase -%}
+    {%- if g.size < 10 -%}{%- assign n = words[g.size] -%}{%- else -%}{%- assign n = g.size -%}{%- endif -%}
+    {%- if forloop.last and groups.size > 1 %}{% if groups.size > 2 %},{% endif %} and{% elsif forloop.first == false %},{% endif %} {{ n }} from {{ state_name }}
+  {%- endfor -%}
+{%- endif -%}
+{%- endcapture -%}
+<p>{{ count_text }} team{% if count != 1 %}s{% endif %} {% if ev.end and ev.end < today %}{% if count == 1 %}was{% else %}were{% endif %}{% else %}{% if count == 1 %}is{% else %}are{% endif %}{% endif %} registered for this {{ kind }}{{ breakdown }}.{% unless ev.end and ev.end < today %} Assignments can change before the event.{% endunless %}</p>
+<table class="event-roster">
+  <thead><tr><th>Team</th><th>Name</th><th>Location</th></tr></thead>
+  <tbody>
+  {%- for t in roster %}
+    <tr><td>{{ t.number }}</td><td>{{ t.name }}</td><td>{{ t.city }}{% if t.state != "" %}, {{ t.state }}{% endif %}</td></tr>
+  {%- endfor %}
+  </tbody>
+</table>
+<p class="event-roster-source">Team list from <a href="https://ftc-events.firstinspires.org/{{ season }}/{{ code }}" target="_blank">FIRST's event listing</a> via the <a href="https://ftc-events.firstinspires.org/services/API" target="_blank">FTC Events API</a>, retrieved {{ data.retrieved | date: "%B %-d, %Y" }}.</p>
+{%- else %}
+<p>The team list will appear here once FIRST publishes it.</p>
+{%- endif -%}
