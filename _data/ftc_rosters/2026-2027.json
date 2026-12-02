@@ -1,0 +1,144 @@
+{
+  "season": "2026-2027",
+  "source": "https://ftc-events.firstinspires.org/services/API",
+  "retrieved": "2026-11-23",
+  "note": "Teams registered for each event. Assignments can change until the event.",
+  "events": {
+    "USVTBEQ": [
+      {
+        "number": 4946,
+        "name": "Robo Raiders",
+        "city": "East Montpelier",
+        "state": "VT"
+      },
+      {
+        "number": 5741,
+        "name": "RoboHawks",
+        "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 7418,
+        "name": "Batteries Not Included",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 8304,
+        "name": "Wired Cats",
+        "city": "Saxtons River",
+        "state": "VT"
+      },
+      {
+        "number": 14251,
+        "name": "Capital Robotics",
+        "city": "Montpelier",
+        "state": "VT"
+      },
+      {
+        "number": 16221,
+        "name": "Manchester Machine Makers",
+        "city": "Manchester",
+        "state": "VT"
+      },
+      {
+        "number": 18616,
+        "name": "River Valley RADinators",
+        "city": "Springfield",
+        "state": "VT"
+      },
+      {
+        "number": 18650,
+        "name": "Cookie Clickers",
+        "city": "Bennington",
+        "state": "VT"
+      },
+      {
+        "number": 22683,
+        "name": "DEVO Hawks",
+        "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 24782,
+        "name": "Robo Raiders II",
+        "city": "Montpelier",
+        "state": "VT"
+      },
+      {
+        "number": 25730,
+        "name": "Mechanical Mounties 1",
+        "city": "Williamstown",
+        "state": "MA"
+      },
+      {
+        "number": 31719,
+        "name": "Flying Tigers",
+        "city": "Middlebury",
+        "state": "VT"
+      },
+      {
+        "number": 32473,
+        "name": "Bennington Bolts and Biscuits",
+        "city": "Bennington",
+        "state": "VT"
+      },
+      {
+        "number": 32818,
+        "name": "Wired Cats Devo",
+        "city": "Saxtons River",
+        "state": "VT"
+      },
+      {
+        "number": 36186,
+        "name": "Equinox Valley Transformers",
+        "city": "Manchester Center",
+        "state": "VT"
+      },
+      {
+        "number": 36697,
+        "name": "Rice Memorial High School",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 37347,
+        "name": "Ctrl+Alt+Defeat",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 37401,
+        "name": "ADL Charger Robotics",
+        "city": "Essex Junction",
+        "state": "VT"
+      }
+    ],
+    "USVTMCN": [
+      {
+        "number": 16221,
+        "name": "Manchester Machine Makers",
+        "city": "Manchester",
+        "state": "VT"
+      },
+      {
+        "number": 18650,
+        "name": "Cookie Clickers",
+        "city": "Bennington",
+        "state": "VT"
+      },
+      {
+        "number": 32473,
+        "name": "Bennington Bolts and Biscuits",
+        "city": "Bennington",
+        "state": "VT"
+      },
+      {
+        "number": 36186,
+        "name": "Equinox Valley Transformers",
+        "city": "Manchester Center",
+        "state": "VT"
+      }
+    ]
+  }
+}

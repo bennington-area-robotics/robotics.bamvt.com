@@ -31,14 +31,29 @@ module FtcApi
     [user, token]
   end
 
-  def self.get(path, params = {})
+  # With missing_ok, a 400 or 404 (an event code FIRST doesn't recognize, or a
+  # listing it hasn't published) returns nil instead of stopping the script.
+  def self.get(path, params = {}, missing_ok: false)
     user, token = credentials
     uri = URI("#{BASE}/#{path}")
     uri.query = URI.encode_www_form(params) unless params.empty?
     req = Net::HTTP::Get.new(uri, 'Accept' => 'application/json')
     req.basic_auth(user, token)
     res = Net::HTTP.start(uri.host, uri.port, use_ssl: true) { |http| http.request(req) }
+    return nil if missing_ok && %w[400 404].include?(res.code)
     abort "FTC API #{uri.path} failed: #{res.code} #{res.message}" unless res.is_a?(Net::HTTPSuccess)
     JSON.parse(res.body)
+  end
+
+  # A team's town as FIRST lists it, tidied for display and grouping: drops a
+  # repeated state ("East Greenwich RI"), keeps the first of joint towns
+  # ("Northborough/Southborough"), and title-cases towns entered in capitals.
+  def self.town(city, state)
+    city = city.to_s.strip.squeeze(' ')
+    city = city.sub(/,?\s+#{Regexp.escape(state.to_s)}\z/, '') unless state.to_s.empty?
+    city = city.split('/').first.to_s.strip
+    return city unless city == city.upcase
+
+    city.split(/(\s+|-)/).map { |w| w.match?(/\A[A-Z]{2,}\z/) ? w.capitalize : w }.join
   end
 end

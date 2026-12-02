@@ -1,0 +1,40 @@
+#!/usr/bin/env ruby
+# Compare our listings in _data/events.yml with FIRST's data for the same codes,
+# so a renamed, moved, or rescheduled event shows up in the refresh PR.
+#
+#   check-our-events _data/ftc_events/2026-2027.json
+#
+# Reports titles, dates, and codes that differ. Titles are compared ignoring
+# case and dash style (FIRST writes "Kickoff - North"; we write "Kickoff – North").
+# Venues are not compared: ours are often fuller ("... (MAUMS)") on purpose.
+require 'json'
+require 'yaml'
+
+abort 'usage: check-our-events _data/ftc_events/<season>.json' unless ARGV.size == 1
+data = JSON.parse(File.read(ARGV[0]))
+season = data.fetch('season').to_i
+first = data.fetch('events').to_h { |e| [e['code'], e] }
+states = data.fetch('states')
+
+events_yml = File.expand_path('../../../../_data/events.yml', __dir__)
+ours = YAML.safe_load_file(events_yml).fetch('seasons').flat_map { |s| s.fetch('events') }
+ours = ours.select { |e| e['ftc'] && e['ftc_season'].to_i == season }
+
+def plain(text) = text.to_s.downcase.tr('–—', '--').gsub(/\s+/, ' ').strip
+
+notes = ours.flat_map do |e|
+  f = first[e['ftc']]
+  if f.nil?
+    # The regional listing only covers these states; others can't be checked here.
+    in_region = states.any? { |st| e['place'].to_s.end_with?(", #{st}") }
+    next in_region ? ["#{e['ftc']} (#{e['title']}): not in FIRST's listing; check the code"] : []
+  end
+  out = []
+  out << %(#{e['ftc']}: title "#{e['title']}", FIRST "#{f['name']}") if plain(e['title']) != plain(f['name'])
+  %w[start end].each do |k|
+    out << "#{e['ftc']} (#{e['title']}): #{k} #{e[k]}, FIRST #{f[k]}" if e[k].to_s != f[k].to_s
+  end
+  out
+end
+
+puts "Differences from _data/events.yml (#{notes.size}):", notes.map { |n| "  #{n}" }
