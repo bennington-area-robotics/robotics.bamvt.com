@@ -1,0 +1,26 @@
+{%- comment -%}
+  First-party click events for Cloudflare Workers Analytics Engine. On a click on a link that
+  leaves the site, a mailto:/tel: link, a file download, or any link with data-track="name",
+  the browser posts {h: href, p: page path} to /__e on this same host. The bamvt-gone Worker
+  names the click (register, donate, payment, email, download, outbound) and stores it with no
+  cookies or IP addresses. Source: bennington-area-robotics/workspace cloudflare/bamvt-gone/.
+{%- endcomment -%}
+<script>
+(function() {
+  if (!navigator.sendBeacon || !window.JSON) return;
+  var FILE = /\.(pdf|ics|zip|stl|step|docx?|xlsx?|pptx?)$/i;
+  function track(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var name = link.getAttribute('data-track');
+    var other = /^(mailto|tel):/i.test(link.href) || link.host !== location.host;
+    if (!name && !other && !FILE.test(link.pathname)) return;
+    try {
+      navigator.sendBeacon('/__e', JSON.stringify({ h: link.href, p: location.pathname, n: name || undefined }));
+    } catch (e) {}
+  }
+  document.addEventListener('click', track, true);
+  document.addEventListener('auxclick', track, true);
+})();
+</script>
