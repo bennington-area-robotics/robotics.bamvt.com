@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+# Summarize changes between two versions of an _data/ftc_rosters/*.json file.
+#
+#   diff-rosters OLD.json NEW.json
+#   diff-rosters NEW.json            # a new file: list each event's count
+require 'json'
+
+def load(path) = JSON.parse(File.read(path)).fetch('events')
+
+case ARGV.size
+when 1 then old, new = {}, load(ARGV[0])
+when 2 then old, new = load(ARGV[0]), load(ARGV[1])
+else abort 'usage: diff-rosters [OLD.json] NEW.json'
+end
+
+def team(t) = "#{t['number']} #{t['name']} (#{t['city']}, #{t['state']})"
+
+lines = (old.keys | new.keys).sort.filter_map do |code|
+  before = old.fetch(code, []).to_h { |t| [t['number'], t] }
+  after = new.fetch(code, []).to_h { |t| [t['number'], t] }
+  added = after.keys - before.keys
+  removed = before.keys - after.keys
+  next if added.empty? && removed.empty?
+
+  ["  #{code}: #{before.size} -> #{after.size} teams",
+   *added.sort.map { |n| "    + #{team(after[n])}" },
+   *removed.sort.map { |n| "    - #{team(before[n])}" }]
+end
+puts "Roster changes (#{lines.size}):", lines

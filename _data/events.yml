@@ -27,7 +27,7 @@ seasons:
     url: /seasons/biobuzz/
     summary: Both teams are competing in BIOBUZZ. We support the Equinox Valley Scrimmage, hosted by Equinox Valley Middle School in Manchester Center, on December 19, and co-host the Southern Vermont Qualifier in Bennington on January 23.
     events:
-      - title: BIOBUZZ Season Kickoff
+      - title: Vermont BIOBUZZ Kickoff – South
         start: "2026-09-12"
         end: "2026-09-12"
         type: Kickoff
@@ -40,7 +40,7 @@ seasons:
         links:
           - label: Videos and slides
             url: /events/season-kickoff-2026/#kickoff-materials
-      - title: BIOBUZZ Season Kickoff (North)
+      - title: Vermont BIOBUZZ Kickoff – North
         start: "2026-09-12"
         end: "2026-09-12"
         type: Kickoff
@@ -49,7 +49,7 @@ seasons:
         ftc: USVTBUN
         ftc_season: 2026
         attending: false
-      - title: CVU Scrimmage
+      - title: Sleigh the Field Scrimmage
         start: "2026-12-12"
         end: "2026-12-12"
         type: Scrimmage
@@ -81,11 +81,11 @@ seasons:
         ftc: USVTBEQ
         ftc_season: 2026
         host: Co-hosted with Manchester Machine Makers
-      - title: Northfield Qualifier
+      - title: Norwich Qualifier
         start: "2027-02-13"
         end: "2027-02-13"
         type: Qualifier
-        venue: Norwich University
+        venue: Plumley Armory, Norwich University
         place: Northfield, VT
         ftc: USVTNOQ
         ftc_season: 2026
