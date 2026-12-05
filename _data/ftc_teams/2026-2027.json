@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-11-24",
+  "retrieved": "2026-12-05",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -4176,7 +4176,7 @@
     },
     {
       "number": 12116,
-      "name": "Redbots",
+      "name": "RedBots",
       "city": "Parsippany",
       "state": "NJ",
       "region": "USNJ",
@@ -8469,7 +8469,7 @@
     },
     {
       "number": 26624,
-      "name": "Metal Pretzel",
+      "name": "Panda Express",
       "city": "Melrose",
       "state": "MA",
       "region": "USMA",
@@ -10872,7 +10872,7 @@
     },
     {
       "number": 36654,
-      "name": "Titans Budew",
+      "name": "Proto-Titans",
       "city": "Vernon Rockville",
       "state": "CT",
       "region": "USCT",
@@ -11547,7 +11547,7 @@
     },
     {
       "number": 37670,
-      "name": "All Girls Team",
+      "name": "Sonic Sirens",
       "city": "Ravena",
       "state": "NY",
       "region": "USNYEX",
@@ -11682,7 +11682,7 @@
     },
     {
       "number": 38032,
-      "name": "MMT First",
+      "name": "Marymount Mechanics",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -11754,7 +11754,7 @@
     },
     {
       "number": 38140,
-      "name": "ISCNY-1",
+      "name": "Itkan-ISCNY",
       "city": "Syracuse",
       "state": "NY",
       "region": "USNYEX",
@@ -11862,7 +11862,7 @@
     },
     {
       "number": 38288,
-      "name": "Valley Streamers",
+      "name": "Itkan Robotics of Hamza Academy - Hamza Lions",
       "city": "Valley Stream",
       "state": "NY",
       "region": "USNYLI",
@@ -12177,7 +12177,7 @@
     },
     {
       "number": 38776,
-      "name": "Queens Satellite High School for Oppurtunity",
+      "name": "Queens Satellite Royals",
       "city": "Jamaica",
       "state": "NY",
       "region": "USNYNY",
@@ -12420,7 +12420,7 @@
     },
     {
       "number": 39052,
-      "name": "Second Ramaz Robots",
+      "name": "Ramaz Robots 2",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12750,6 +12750,24 @@
       "region": "USNJ",
       "rookie_year": 2026,
       "place": "Randolph, NJ"
+    },
+    {
+      "number": 39841,
+      "name": "Sniper Team 40000",
+      "city": "Manchester",
+      "state": "NH",
+      "region": "USNH",
+      "rookie_year": 2026,
+      "place": "Manchester, NH"
+    },
+    {
+      "number": 39846,
+      "name": "BBACD Robotics",
+      "city": "Brooklyn",
+      "state": "NY",
+      "region": "USNYNY",
+      "rookie_year": 2026,
+      "place": "Brooklyn, NY"
     }
   ]
 }

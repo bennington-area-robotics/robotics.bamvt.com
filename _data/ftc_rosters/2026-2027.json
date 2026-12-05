@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-11-23",
+  "retrieved": "2026-12-05",
   "note": "Teams registered for each event. Assignments can change until the event.",
   "events": {
     "USVTBEQ": [
@@ -18,21 +18,9 @@
         "state": "VT"
       },
       {
-        "number": 7418,
-        "name": "Batteries Not Included",
-        "city": "South Burlington",
-        "state": "VT"
-      },
-      {
         "number": 8304,
         "name": "Wired Cats",
         "city": "Saxtons River",
-        "state": "VT"
-      },
-      {
-        "number": 14251,
-        "name": "Capital Robotics",
-        "city": "Montpelier",
         "state": "VT"
       },
       {
@@ -100,19 +88,78 @@
         "name": "Rice Memorial High School",
         "city": "South Burlington",
         "state": "VT"
+      }
+    ],
+    "USVTBUN": [
+
+    ],
+    "USVTCMP": [
+
+    ],
+    "USVTHIQ": [
+      {
+        "number": 5741,
+        "name": "RoboHawks",
+        "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 9721,
+        "name": "Green Mountain Gears",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 18649,
+        "name": "Lancer Robotics",
+        "city": "Hyde Park",
+        "state": "VT"
+      },
+      {
+        "number": 22683,
+        "name": "DEVO Hawks",
+        "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 26726,
+        "name": "Lamoille Robotics",
+        "city": "Hyde Park",
+        "state": "VT"
+      },
+      {
+        "number": 31126,
+        "name": "Feral Gnomes",
+        "city": "Shelburne",
+        "state": "VT"
+      },
+      {
+        "number": 31719,
+        "name": "Flying Tigers",
+        "city": "Middlebury",
+        "state": "VT"
+      },
+      {
+        "number": 36682,
+        "name": "Camels Hump Coders",
+        "city": "Huntington",
+        "state": "VT"
+      },
+      {
+        "number": 36697,
+        "name": "Rice Memorial High School",
+        "city": "South Burlington",
+        "state": "VT"
       },
       {
         "number": 37347,
         "name": "Ctrl+Alt+Defeat",
         "city": "South Burlington",
         "state": "VT"
-      },
-      {
-        "number": 37401,
-        "name": "ADL Charger Robotics",
-        "city": "Essex Junction",
-        "state": "VT"
       }
+    ],
+    "USVTMAKO": [
+
     ],
     "USVTMCN": [
       {
@@ -139,6 +186,9 @@
         "city": "Manchester Center",
         "state": "VT"
       }
+    ],
+    "USVTNOQ": [
+
     ]
   }
 }
