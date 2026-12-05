@@ -77,7 +77,9 @@ seasons:
           - label: Register
             url: https://docs.google.com/forms/d/e/1FAIpQLSdANv74R9I01Memew6d3EVPuv6_RnY9n2PkykA-0pVxZqxOsw/viewform
           - label: Flyer (PDF)
-            url: /events/equinox-valley-scrimmage-2026/flyer.pdf
+            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.pdf
+          - label: Venue map (PDF)
+            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf
       - title: Southern Vermont Qualifier
         start: "2027-01-23"
         end: "2027-01-23"

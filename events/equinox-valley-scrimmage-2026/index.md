@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-05T22:12:05Z
+last_modified_at: 2026-12-05T22:22:05Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -17,7 +17,9 @@ Two days before the solstice, teams (grades 7–12) get a day of scored matches 
 - **Inspection practice:** learn what will pass before it counts, with time to fix it.
 - **Low pressure:** no advancement and no formal judging. Just robots and Gracious Professionalism.
 
-[Event flyer (PDF)](flyer.pdf){:target="_blank"}
+[Event flyer (PDF)](https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.pdf){:target="_blank"} \| [Venue map (PDF)](https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf){:target="_blank"}
+
+Teams enter from School Street. The scrimmage is in the JPR room on the second floor; the venue map shows the entrance, the elevator, and the judging and accessible classrooms.
 
 ## Register
 
