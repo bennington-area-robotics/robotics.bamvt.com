@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-11-30",
+  "retrieved": "2026-12-05",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11682,7 +11682,7 @@
     },
     {
       "number": 38032,
-      "name": "MMT First",
+      "name": "Marymount Mechanics",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -11754,7 +11754,7 @@
     },
     {
       "number": 38140,
-      "name": "ISCNY-1",
+      "name": "Itkan-ISCNY",
       "city": "Syracuse",
       "state": "NY",
       "region": "USNYEX",
@@ -12177,7 +12177,7 @@
     },
     {
       "number": 38776,
-      "name": "Queens Satellite High School for Oppurtunity",
+      "name": "Queens Satellite Royals",
       "city": "Jamaica",
       "state": "NY",
       "region": "USNYNY",
@@ -12420,7 +12420,7 @@
     },
     {
       "number": 39052,
-      "name": "Second Ramaz Robots",
+      "name": "Ramaz Robots 2",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12750,6 +12750,24 @@
       "region": "USNJ",
       "rookie_year": 2026,
       "place": "Randolph, NJ"
+    },
+    {
+      "number": 39841,
+      "name": "Sniper Team 40000",
+      "city": "Manchester",
+      "state": "NH",
+      "region": "USNH",
+      "rookie_year": 2026,
+      "place": "Manchester, NH"
+    },
+    {
+      "number": 39846,
+      "name": "BBACD Robotics",
+      "city": "Brooklyn",
+      "state": "NY",
+      "region": "USNYNY",
+      "rookie_year": 2026,
+      "place": "Brooklyn, NY"
     }
   ]
 }
