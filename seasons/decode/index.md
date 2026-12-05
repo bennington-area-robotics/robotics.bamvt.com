@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-05T22:06:43Z
+last_modified_at: 2026-12-05T22:11:07Z
 redirect_from:
   - /seasons/2025-2026/
 layout: default

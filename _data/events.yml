@@ -25,7 +25,7 @@ seasons:
     game: BIOBUZZ
     anchor: biobuzz
     url: /seasons/biobuzz/
-    summary: Both teams are competing in BIOBUZZ. We support the Equinox Valley Scrimmage, hosted by Equinox Valley Middle School in Manchester Center, on December 19, and co-host the Southern Vermont Qualifier in Bennington on January 23.
+    summary: Both teams are competing in BIOBUZZ. We host the Equinox Valley Scrimmage in Manchester Center with Equinox Valley Middle School on December 19, and co-host the Southern Vermont Qualifier in Bennington on January 23.
     events:
       - title: Vermont BIOBUZZ Kickoff – South
         start: "2026-09-12"
@@ -69,7 +69,7 @@ seasons:
         address: 80 Memorial Ave, Manchester Center, VT 05255
         time: 8:00 AM – 4:00 PM (tentative)
         contact: events@bamvt.com
-        host: Hosted by Equinox Valley Middle School, with support from Bennington Area Robotics and Manchester Machine Makers
+        host: Hosted by Equinox Valley Middle School and Bennington Area Makers (Bennington Area Robotics and Manchester Machine Makers)
         ftc: USVTMCN
         ftc_season: 2026
         links:
