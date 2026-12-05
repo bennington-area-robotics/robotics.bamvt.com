@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-02T00:03:28Z
+last_modified_at: 2026-12-05T22:06:43Z
 sitemap: false
 layout: default
 title: Seasons
