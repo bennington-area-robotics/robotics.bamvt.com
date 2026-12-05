@@ -31,9 +31,13 @@ module FtcApi
     [user, token]
   end
 
+  # Query parameters can come as a hash or as keywords:
+  #   FtcApi.get('2026/teams', state: 'VT', page: 1)
+  #   FtcApi.get('2026/teams', { eventCode: 'USVTBEQ' }, missing_ok: true)
   # With missing_ok, a 400 or 404 (an event code FIRST doesn't recognize, or a
   # listing it hasn't published) returns nil instead of stopping the script.
-  def self.get(path, params = {}, missing_ok: false)
+  def self.get(path, params = {}, missing_ok: false, **query)
+    params = params.merge(query)
     user, token = credentials
     uri = URI("#{BASE}/#{path}")
     uri.query = URI.encode_www_form(params) unless params.empty?
