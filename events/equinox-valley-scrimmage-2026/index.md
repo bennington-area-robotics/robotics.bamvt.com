@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-05T22:06:43Z
+last_modified_at: 2026-12-05T22:09:51Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -27,7 +27,7 @@ The scrimmage is free and has room for eight teams. Spots are confirmed by email
 
 ## Schedule
 
-The event runs 8:00 AM – 4:00 PM (tentative). The detailed schedule, including team arrival and match times, will be posted here when available.
+The detailed schedule, including team arrival and match times, will be posted here when available.
 
 ## Participating Teams
 
