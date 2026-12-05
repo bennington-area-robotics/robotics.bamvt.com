@@ -12,7 +12,8 @@
 #   contact: email for questions on the event page header (default info@bamvt.com)
 #   ftc: FTC event code; ftc_season: FTC season year used in its URL
 #   host: hosting note, when we host, co-host, or support the event
-#     ("Co-hosted" shows a Co-host tag, "with support from" a Support tag)
+#     ("Co-hosted" or "in collaboration with" shows a Co-host tag, otherwise
+#     "with support from" a Support tag)
 #   teams: team numbers that competed, when not every team attended
 #   results: short highlights, shown once the event is over
 #   links: extra links, each with label and url
@@ -25,7 +26,7 @@ seasons:
     game: BIOBUZZ
     anchor: biobuzz
     url: /seasons/biobuzz/
-    summary: Both teams are competing in BIOBUZZ. We support the Equinox Valley Scrimmage, hosted by Equinox Valley Middle School in Manchester Center, on December 19, and co-host the Southern Vermont Qualifier in Bennington on January 23.
+    summary: Both teams are competing in BIOBUZZ. Equinox Valley Middle School hosts the Equinox Valley Scrimmage in Manchester Center on December 19 in collaboration with us and Manchester Machine Makers, and we co-host the Southern Vermont Qualifier in Bennington on January 23.
     events:
       - title: Vermont BIOBUZZ Kickoff – South
         start: "2026-09-12"
@@ -67,9 +68,18 @@ seasons:
         venue: Equinox Valley Middle School
         place: Manchester Center, VT
         address: 80 Memorial Ave, Manchester Center, VT 05255
-        host: Hosted by Equinox Valley Middle School, with support from Bennington Area Robotics and Manchester Machine Makers
+        time: 8:00 AM – 4:00 PM (tentative)
+        contact: events@bamvt.com
+        host: Hosted by Equinox Valley Middle School in collaboration with Bennington Area Robotics and Manchester Machine Makers, with support from FIRST in Vermont
         ftc: USVTMCN
         ftc_season: 2026
+        links:
+          - label: Register
+            url: https://docs.google.com/forms/d/e/1FAIpQLSdANv74R9I01Memew6d3EVPuv6_RnY9n2PkykA-0pVxZqxOsw/viewform
+          - label: Flyer (PDF)
+            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.pdf
+          - label: Venue map (PDF)
+            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf
       - title: Southern Vermont Qualifier
         start: "2027-01-23"
         end: "2027-01-23"

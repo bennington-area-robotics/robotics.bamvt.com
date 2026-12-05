@@ -313,8 +313,9 @@ Houston photos and the portfolio PDF keep their existing `ftc-18650/` paths.
 Upload new images to this bucket with the correct image content type, then use their
 full HTTPS URLs in Markdown, HTML, and front matter. Verify public downloads before
 publishing references or removing source files. Preserve media credits and source
-notes in the repository, including the kickoff artwork README. Existing event PDFs
-remain beside their pages.
+notes in the repository, including the kickoff artwork README. Put new event PDFs
+(flyers, maps) in the same bucket under `robotics.bamvt.com/events/<event>/`; older
+event PDFs remain beside their pages.
 
 Use `_includes/figure.html` for article images (`src`, `alt`, optional `caption` and
 `align`) and `_includes/quote.html` for attributed quotes (`text`, `author`, optional

@@ -176,6 +176,7 @@ contact information, or internal code-of-conduct review notes into this reposito
 - Images live in the BAMVT Cloudflare R2 `assets` bucket at `assets.bamvt.com`.
   Site images use `robotics.bamvt.com/` followed by their former repository path;
   Houston photos and the portfolio PDF retain their existing external URLs.
+  New event PDFs also go in the bucket, under `robotics.bamvt.com/events/<event>/`.
   Use full HTTPS image URLs and preserve media credits and source notes in the repo.
   See **Images and Page Features** in `README.md`.
 - Use one `#` page title, `##` sections, and `###` subsections. For pages with
