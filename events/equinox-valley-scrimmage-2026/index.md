@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-05T22:11:07Z
+last_modified_at: 2026-12-05T22:12:05Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -9,7 +9,7 @@ description: The Equinox Valley Scrimmage is a FIRST Tech Challenge practice eve
 
 {% include event-header.html %}
 
-Join Southern Vermont FIRST Tech Challenge teams for the **Equinox Valley Scrimmage**, the Winter BIOBUZZ Bash: a low-pressure, mid-season practice event hosted by Equinox Valley Middle School (EVMS) and Bennington Area Makers (BAM), home of Cookie Clickers, Bennington Bolts and Biscuits, and Manchester Machine Makers, with support from FIRST in Vermont.
+Join Southern Vermont FIRST Tech Challenge teams for the **Equinox Valley Scrimmage**, the Winter BIOBUZZ Bash: a low-pressure, mid-season practice event hosted by Equinox Valley Middle School (EVMS) in collaboration with Bennington Area Robotics and Manchester Machine Makers, with support from FIRST in Vermont.
 
 Two days before the solstice, teams (grades 7–12) get a day of scored matches to get ready for January's qualifiers:
 

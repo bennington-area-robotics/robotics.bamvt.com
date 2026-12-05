@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-05T22:11:07Z
+last_modified_at: 2026-12-05T22:12:05Z
 description: "Events Bennington Area Robotics hosts and competes in, season by season, with results, plus a map of FTC events across the northeast."
 layout: default
 title: Events
