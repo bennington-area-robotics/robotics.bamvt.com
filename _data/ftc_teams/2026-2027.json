@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-05",
+  "retrieved": "2026-12-06",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11187,7 +11187,7 @@
     },
     {
       "number": 37143,
-      "name": "Wolves",
+      "name": "Syntax Terror",
       "city": "Cross River",
       "state": "NY",
       "region": "USNYEX",
@@ -12768,6 +12768,15 @@
       "region": "USNYNY",
       "rookie_year": 2026,
       "place": "Brooklyn, NY"
+    },
+    {
+      "number": 39862,
+      "name": "test",
+      "city": "Schenectady",
+      "state": "NY",
+      "region": "USNYEX",
+      "rookie_year": 2026,
+      "place": "Schenectady, NY"
     }
   ]
 }
