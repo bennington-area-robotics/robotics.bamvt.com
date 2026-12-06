@@ -8,9 +8,14 @@ Use it in place of the page's `# Title` line and bold Date/Venue/Contact lines:
   {% include event-header.html %}
 
 Event fields used here, beyond those the timeline uses:
-  address  street address, shown under the venue and used for directions
-  time     display text such as "8:00 AM – 4:00 PM"; omitted means not yet announced
-  contact  email address for questions (defaults to info@bamvt.com)
+  address      street address, shown under the venue and used for directions
+  time         display text such as "8:00 AM – 4:00 PM"; omitted means not yet announced
+  contact      email address for questions (defaults to info@bamvt.com)
+  header_host  false leaves the host out of this panel when the page's opening
+               paragraph already credits the hosts (the timeline still shows it)
+Entries in `links` that have a `thumb` (a small square preview image URL) also
+appear here as Downloads tiles, titled `title` (or `label`) with an optional `note`
+such as "PDF · 1 page".
 An "Add to calendar" button appears when calendar.ics exists beside the page
 (see events/equinox-valley-scrimmage-2026/calendar.ics and _includes/event-ics.txt).
 Past/upcoming status is set at build time and refreshed in the browser by the
@@ -50,6 +55,7 @@ event-status script in _layouts/default.html.
 {%- assign contact = ev.contact | default: "info@bamvt.com" -%}
 {%- assign ics_url = page.url | append: "calendar.ics" -%}
 {%- assign ics = site.pages | where: "url", ics_url | first -%}
+{%- assign downloads = ev.links | where_exp: "l", "l.thumb" -%}
 <header class="event-page-header{% if ev.host %} is-hosted{% endif %} is-{{ status }}" data-event-end="{{ ev.end }}">
   <p class="event-tags">
     <span class="event-tag event-tag--{{ ev.type | slugify }}">{{ ev.type }}</span>
@@ -74,9 +80,10 @@ event-status script in _layouts/default.html.
         <dd>
           <strong>{{ ev.venue }}</strong>
           {%- if ev.address %}<br>{{ ev.address }}{% elsif ev.place %}<br>{{ ev.place }}{% endif %}
+          <br><a class="event-page-directions" href="{{ directions }}" target="_blank">Directions</a>
         </dd>
       </div>
-      {%- if ev.host %}
+      {%- if ev.host and ev.header_host != false %}
       <div>
         <dt>Host</dt>
         <dd>{{ hosts }}</dd>
@@ -86,13 +93,27 @@ event-status script in _layouts/default.html.
         <dt>Questions</dt>
         <dd><a href="mailto:{{ contact }}?subject={{ ev.title | uri_escape }}">{{ contact }}</a></dd>
       </div>
+      {%- if downloads.size > 0 %}
+      <div class="event-page-downloads">
+        <dt>Downloads</dt>
+        <dd>
+          {%- for l in downloads %}
+          {%- assign first_char = l.url | slice: 0 %}
+          <a href="{% if first_char == '/' %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}"{% if first_char != '/' %} target="_blank"{% endif %}>
+            <img src="{{ l.thumb }}" alt="" width="64" height="64" loading="lazy">
+            <span><strong>{{ l.title | default: l.label }}</strong>{% if l.note %}<small>{{ l.note }}</small>{% endif %}</span>
+          </a>
+          {%- endfor %}
+        </dd>
+      </div>
+      {%- endif %}
     </dl>
-    <p class="event-page-actions">
+    {%- if ics or ev.ftc %}
+    <p class="event-page-actions{% unless ev.ftc %} event-page-actions--calendar-only{% endunless %}">
       {%- if ics %}<a class="event-button event-page-calendar" href="{{ ics.url | relative_url }}" download>Add to calendar</a>{% endif -%}
-      <a href="{{ directions }}" target="_blank">Directions</a>
       {%- if ev.ftc %}<a href="https://ftc-events.firstinspires.org/{{ ev.ftc_season }}/{{ ev.ftc }}" target="_blank">FTC event page</a>{% endif -%}
-      <a href="{{ '/events/' | relative_url }}{% if ev_season.anchor %}#{{ ev_season.anchor }}{% endif %}">All events</a>
     </p>
+    {%- endif %}
   </div>
 </header>
 {%- endif -%}
