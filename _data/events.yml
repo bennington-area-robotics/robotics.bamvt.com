@@ -68,7 +68,7 @@ seasons:
         venue: Equinox Valley Middle School
         place: Manchester Center, VT
         address: 80 Memorial Ave, Manchester Center, VT 05255
-        time: 8:00 AM – 4:00 PM (tentative)
+        time: 9:00 AM – 3:00 PM
         contact: events@bamvt.com
         host: Hosted by Equinox Valley Middle School in collaboration with Bennington Area Robotics and Manchester Machine Makers, with support from FIRST in Vermont
         ftc: USVTMCN
@@ -77,7 +77,7 @@ seasons:
           - label: Register
             url: https://docs.google.com/forms/d/e/1FAIpQLSdANv74R9I01Memew6d3EVPuv6_RnY9n2PkykA-0pVxZqxOsw/viewform
           - label: Flyer (PDF)
-            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.pdf
+            url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.v2.pdf
           - label: Venue map (PDF)
             url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf
       - title: Southern Vermont Qualifier
