@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-06T12:47:02Z
+last_modified_at: 2026-12-06T13:32:03Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -17,9 +17,16 @@ Two days before the solstice, teams (grades 7–12) get a day of scored matches 
 - **Inspection practice:** learn what will pass before it counts, with time to fix it.
 - **Low pressure:** no advancement and no formal judging. Just robots and Gracious Professionalism.
 
-[Event flyer (PDF)](https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.v2.pdf){:target="_blank"} \| [Venue map (PDF)](https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf){:target="_blank"}
+## Getting In
 
-Teams enter from School Street. The scrimmage is in the JPR room on the second floor; the venue map shows the entrance, the elevator, and the judging and accessible classrooms.
+Teams enter from School Street. The scrimmage is in the JPR room on the second floor. The maps show the entrance, the elevator, the restrooms, and the judging and accessible classrooms; select either one to enlarge it.
+
+<div class="figure-row">
+{% include figure.html src="https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map-entrance.jpg" alt="Aerial view of Equinox Valley Middle School with the team entrance marked on the School Street side of the building" caption="The team entrance is on School Street. Aerial imagery: Google." %}
+{% include figure.html src="https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map-floor.jpg" alt="Second-floor plan of Equinox Valley Middle School marking the scrimmage location in the JPR room, the elevator, the restrooms, and the judging and accessible classrooms" caption="Second floor: the scrimmage is in the JPR room." %}
+</div>
+
+Maps courtesy of Equinox Valley Middle School. Both are also in the [venue map (PDF)](https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/map.pdf){:target="_blank"} for printing.
 
 ## Register
 

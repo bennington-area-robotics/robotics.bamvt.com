@@ -107,8 +107,9 @@ contact information, or internal code-of-conduct review notes into this reposito
   the same timeline; `/seasons/<season>/events/` pages are redirect stubs to the
   season's anchor on `/events/`. Do not reintroduce per-season event pages.
   Event pages can use `_includes/event-header.html` for their title and details
-  panel, driven by the matching `_data/events.yml` entry (`address`, `time`, and
-  `contact` are optional fields); keep date, venue, and time in the data rather
+  panel, driven by the matching `_data/events.yml` entry (`address`, `time`,
+  `contact`, and `header_host` are optional fields; `links` entries with a `thumb`
+  become Downloads tiles); keep date, venue, and time in the data rather
   than repeating them in the page body. An optional `calendar.ics` beside the page
   renders `_includes/event-ics.txt` and enables the Add to calendar button.
 - `/events/map/` also has an optional teams layer from `_data/ftc_teams/2026-2027.json`,

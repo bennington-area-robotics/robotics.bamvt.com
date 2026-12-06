@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-06T12:47:02Z
+last_modified_at: 2026-12-06T13:32:03Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
