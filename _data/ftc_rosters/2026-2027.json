@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-06",
+  "retrieved": "2026-12-07",
   "note": "Teams registered for each event. Assignments can change until the event.",
   "events": {
     "USVTBEQ": [
@@ -119,6 +119,12 @@
         "number": 22683,
         "name": "DEVO Hawks",
         "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 24107,
+        "name": "Trash Pandas",
+        "city": "Westford",
         "state": "VT"
       },
       {
