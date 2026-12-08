@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-07",
+  "retrieved": "2026-12-08",
   "note": "Teams registered for each event. Assignments can change until the event.",
   "events": {
     "USVTBEQ": [
@@ -101,6 +101,12 @@
         "number": 5741,
         "name": "RoboHawks",
         "city": "Hinesburg",
+        "state": "VT"
+      },
+      {
+        "number": 7418,
+        "name": "Batteries Not Included",
+        "city": "South Burlington",
         "state": "VT"
       },
       {
