@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-06",
+  "retrieved": "2026-12-08",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -3663,7 +3663,7 @@
     },
     {
       "number": 10169,
-      "name": "RoboSharks",
+      "name": "Orion",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -5481,7 +5481,7 @@
     },
     {
       "number": 17204,
-      "name": "HEXANE",
+      "name": "Phoenixes",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -9198,7 +9198,7 @@
     },
     {
       "number": 28608,
-      "name": "The Magicians",
+      "name": "Mineola Magicians",
       "city": "New Hyde Park",
       "state": "NY",
       "region": "USNYLI",
