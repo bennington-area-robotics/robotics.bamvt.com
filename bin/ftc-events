@@ -14,10 +14,13 @@ require_relative 'lib/ftc_api'
 
 STATES = %w[CT MA ME NH RI VT NY NJ].freeze
 
-# The API's typeName, renamed where the map uses a shorter or plainer label.
+# The API's typeName, renamed where the map uses a shorter or plainer label, or
+# the label the site already uses ('Premier Event' in _data/events.yml and the
+# map's type filters).
 TYPE_NAMES = {
   'Non-Advancement' => 'Scrimmage',
-  'Demo / Exhibition' => 'Demo'
+  'Demo / Exhibition' => 'Demo',
+  'Premier' => 'Premier Event'
 }.freeze
 
 # Venue coordinates for events the API publishes without coordinates, keyed by
@@ -69,7 +72,9 @@ events = raw.filter_map do |e|
     warn "#{key}: the API now has coordinates; remove it from VENUES"
   end
   correction = CORRECTIONS.fetch(key, {})
-  website = e['website'].to_s.strip
+  # FIRST sometimes prefixes a full URL with another scheme
+  # ("http://https://www.nefirst.org/premier"); keep the last one.
+  website = e['website'].to_s.strip.sub(%r{\A(?:https?://)+(?=https?://)}i, '')
   {
     'code' => e['code'],
     'name' => e['name'].to_s.strip.squeeze(' '),

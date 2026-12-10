@@ -2619,7 +2619,7 @@
     {
       "code": "FPENE",
       "name": "New England Premier Event",
-      "type": "Premier",
+      "type": "Premier Event",
       "start": "2027-04-15",
       "end": "2027-04-17",
       "venue": "Eastern States Exposition Center",
@@ -2627,7 +2627,7 @@
       "city": "West Springfield",
       "state": "MA",
       "region": "FPE",
-      "website": "http://https://www.nefirst.org/premier",
+      "website": "https://www.nefirst.org/premier",
       "ftc_events_url": "https://ftc-events.firstinspires.org/2026/FPENE",
       "lat": 42.09244,
       "lon": -72.61907,
