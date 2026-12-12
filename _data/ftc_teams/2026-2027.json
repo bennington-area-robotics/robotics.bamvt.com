@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-10",
+  "retrieved": "2026-12-11",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11511,7 +11511,7 @@
     },
     {
       "number": 37597,
-      "name": "7th Grade Robotics",
+      "name": "Los Guerreros",
       "city": "Brooklyn",
       "state": "NY",
       "region": "USNYNY",
