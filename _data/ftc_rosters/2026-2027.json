@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-08",
+  "retrieved": "2026-12-11",
   "note": "Teams registered for each event. Assignments can change until the event.",
   "events": {
     "USVTBEQ": [
@@ -200,6 +200,116 @@
       }
     ],
     "USVTNOQ": [
+      {
+        "number": 3397,
+        "name": "HiveMind Robotics",
+        "city": "Essex Junction",
+        "state": "VT"
+      },
+      {
+        "number": 6731,
+        "name": "Ringers",
+        "city": "Saint Albans",
+        "state": "VT"
+      },
+      {
+        "number": 7418,
+        "name": "Batteries Not Included",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 9721,
+        "name": "Green Mountain Gears",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 10899,
+        "name": "Mansfield Mechanics United",
+        "city": "Jericho",
+        "state": "VT"
+      },
+      {
+        "number": 14251,
+        "name": "Capital Robotics",
+        "city": "Montpelier",
+        "state": "VT"
+      },
+      {
+        "number": 18649,
+        "name": "Lancer Robotics",
+        "city": "Hyde Park",
+        "state": "VT"
+      },
+      {
+        "number": 24107,
+        "name": "Trash Pandas",
+        "city": "Westford",
+        "state": "VT"
+      },
+      {
+        "number": 26726,
+        "name": "Lamoille Robotics",
+        "city": "Hyde Park",
+        "state": "VT"
+      },
+      {
+        "number": 28017,
+        "name": "SPARTECHS",
+        "city": "Winooski",
+        "state": "VT"
+      },
+      {
+        "number": 31126,
+        "name": "Feral Gnomes",
+        "city": "Shelburne",
+        "state": "VT"
+      },
+      {
+        "number": 36375,
+        "name": "PROTOBOTS",
+        "city": "Rutland",
+        "state": "VT"
+      },
+      {
+        "number": 36682,
+        "name": "Camels Hump Coders",
+        "city": "Huntington",
+        "state": "VT"
+      },
+      {
+        "number": 37252,
+        "name": "Essex Middle School 1",
+        "city": "Essex Junction",
+        "state": "VT"
+      },
+      {
+        "number": 37347,
+        "name": "Ctrl+Alt+Defeat",
+        "city": "South Burlington",
+        "state": "VT"
+      },
+      {
+        "number": 37401,
+        "name": "ADL Charger Robotics",
+        "city": "Essex Junction",
+        "state": "VT"
+      },
+      {
+        "number": 37509,
+        "name": "Norwich OctoPie",
+        "city": "Norwich",
+        "state": "VT"
+      },
+      {
+        "number": 39100,
+        "name": "Essex Middle School 2",
+        "city": "Essex Junction",
+        "state": "VT"
+      }
+    ],
+    "USVTRUN": [
 
     ]
   }

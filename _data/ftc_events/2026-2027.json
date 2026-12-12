@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-08",
+  "retrieved": "2026-12-11",
   "states": [
     "CT",
     "MA",
@@ -1420,6 +1420,25 @@
       "hybrid": false
     },
     {
+      "code": "USVTRUN",
+      "name": "Rutland Scrimmage",
+      "type": "Scrimmage",
+      "start": "2027-01-03",
+      "end": "2027-01-03",
+      "venue": "The MINT",
+      "address": "112 Quality Lane",
+      "city": "Rutland",
+      "state": "VT",
+      "region": "USVT",
+      "website": null,
+      "ftc_events_url": "https://ftc-events.firstinspires.org/2026/USVTRUN",
+      "lat": 43.5868,
+      "lon": -72.961,
+      "location_approximate": false,
+      "remote": false,
+      "hybrid": false
+    },
+    {
       "code": "USCTVEQ",
       "name": "Vernon Qualifier",
       "type": "Qualifier",
@@ -2593,6 +2612,25 @@
       "ftc_events_url": "https://ftc-events.firstinspires.org/2026/USMACMP",
       "lat": 42.2735,
       "lon": -71.80726,
+      "location_approximate": false,
+      "remote": false,
+      "hybrid": false
+    },
+    {
+      "code": "FPENE",
+      "name": "New England Premier Event",
+      "type": "Premier Event",
+      "start": "2027-04-15",
+      "end": "2027-04-17",
+      "venue": "Eastern States Exposition Center",
+      "address": "1305 Memorial Ave.",
+      "city": "West Springfield",
+      "state": "MA",
+      "region": "FPE",
+      "website": "https://www.nefirst.org/premier",
+      "ftc_events_url": "https://ftc-events.firstinspires.org/2026/FPENE",
+      "lat": 42.09244,
+      "lon": -72.61907,
       "location_approximate": false,
       "remote": false,
       "hybrid": false

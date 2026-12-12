@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-08",
+  "retrieved": "2026-12-11",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -3663,7 +3663,7 @@
     },
     {
       "number": 10169,
-      "name": "Orion",
+      "name": "Mineola Orion",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -5472,7 +5472,7 @@
     },
     {
       "number": 17195,
-      "name": "Doofenschmirtz Inc",
+      "name": "Doofenshmirtz Inc",
       "city": "Douglas",
       "state": "MA",
       "region": "USMA",
@@ -5481,7 +5481,7 @@
     },
     {
       "number": 17204,
-      "name": "Phoenixes",
+      "name": "Mineola Phoenixes",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -5643,7 +5643,7 @@
     },
     {
       "number": 17837,
-      "name": "The Mustang-teers",
+      "name": "Mineola CyberDragons",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -7740,7 +7740,7 @@
     },
     {
       "number": 24526,
-      "name": "RoboFalcons Red",
+      "name": "Millenium Falcons",
       "city": "Turin",
       "state": "NY",
       "region": "USNYEX",
@@ -11511,7 +11511,7 @@
     },
     {
       "number": 37597,
-      "name": "7th Grade Robotics",
+      "name": "Los Guerreros",
       "city": "Brooklyn",
       "state": "NY",
       "region": "USNYNY",
@@ -12168,7 +12168,7 @@
     },
     {
       "number": 38766,
-      "name": "Lions",
+      "name": "Maneframe Robotics",
       "city": "North Chelmsford",
       "state": "MA",
       "region": "USMA",
