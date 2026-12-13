@@ -11862,7 +11862,7 @@
     },
     {
       "number": 38288,
-      "name": "Itkan Robotics of Hamza Academy - Hamza Lions",
+      "name": "Fairfield Industries",
       "city": "Valley Stream",
       "state": "NY",
       "region": "USNYLI",
@@ -12772,6 +12772,15 @@
     {
       "number": 39862,
       "name": "test",
+      "city": "Schenectady",
+      "state": "NY",
+      "region": "USNYEX",
+      "rookie_year": 2026,
+      "place": "Schenectady, NY"
+    },
+    {
+      "number": 40011,
+      "name": "Unhinged",
       "city": "Schenectady",
       "state": "NY",
       "region": "USNYEX",
