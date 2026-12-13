@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-13T02:06:37Z
+last_modified_at: 2026-12-13T22:51:40Z
 layout: default
 nav_section: /events/
 redirect_from:
