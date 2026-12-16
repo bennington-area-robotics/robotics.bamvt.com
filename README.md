@@ -72,7 +72,7 @@ Some edits affect several pages. Check the consumers when changing these sources
 The homepage's next-event summary in `index.md` and the event listings from
 `_data/events.yml` are maintained separately; update both when the next event
 changes. Past events stay in `_data/events.yml`. The program fee amount appears in
-`code-of-conduct.md` and `program-fee.md`; `index.md` links to the fee page from
+`index.md`, `code-of-conduct.md`, and `program-fee.md`; `index.md` links to the fee page from
 the Joining paragraph. The receipt form in
 `print/program-fee-receipt.html` names the season. Financial summaries in page prose are also
 manual: changing JSON data does not update those sentences.

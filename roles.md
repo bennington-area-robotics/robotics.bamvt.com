@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-09-27T20:43:26-04:00
+last_modified_at: 2026-12-16T02:23:52Z
 layout: default
 title: Roles and Responsibilities
 description: How Bennington Area Robotics organizes student participation across mechanical, controls, and operations, with shared responsibilities and student leadership.
@@ -15,6 +15,26 @@ Students can contribute across functions and build new skills over time. A stude
 might primarily write software, help run an outreach workshop, and scout at
 competitions. Coaches and mentors help students find useful work, learn the skills
 it requires, and take on responsibility as their experience grows.
+
+<nav class="card-grid card-grid--3" aria-label="Team functions">
+  <a class="info-card" href="#mechanical">
+    <h3>Mechanical</h3>
+    <p class="card-meta">Physical robot: design &amp; CAD, fabrication &amp; assembly, testing &amp; maintenance.</p>
+  </a>
+  <a class="info-card" href="#controls">
+    <h3>Controls</h3>
+    <p class="card-meta">Electrical &amp; sensors, driver and autonomous software, testing &amp; tuning.</p>
+  </a>
+  <a class="info-card" href="#operations">
+    <h3>Operations</h3>
+    <p class="card-meta">Planning &amp; coordination, outreach &amp; portfolio, finance &amp; sponsorships.</p>
+  </a>
+</nav>
+
+<nav class="jump-strip" aria-label="More sections on this page">
+  <a href="#shared-responsibilities">Shared responsibilities</a>
+  <a href="#student-leadership">Student leadership</a>
+</nav>
 
 ## Mechanical {#mechanical}
 
@@ -53,18 +73,22 @@ Operations coordinates the team's work, resources, and relationships.
 
 ## Shared responsibilities {#shared-responsibilities}
 
-**Strategy connects all three functions.** The team studies the game, chooses
-priorities, and uses scouting and practice results to guide robot design, software,
-and competition preparation.
+<div class="card-grid card-grid--3">
+  <section class="info-card" aria-labelledby="shared-strategy">
+    <h3 id="shared-strategy">Strategy</h3>
+    <p>Strategy connects all three functions. The team studies the game, chooses priorities, and uses scouting and practice results to guide robot design, software, and competition preparation.</p>
+  </section>
 
-**Documentation comes from everyone.** Students record the decisions, tests,
-failures, and improvements in their own work. Operations coordinates the portfolio's
-editing and presentation, with contributors checking that it accurately explains
-what they did and learned.
+  <section class="info-card" aria-labelledby="shared-docs">
+    <h3 id="shared-docs">Documentation</h3>
+    <p>Documentation comes from everyone. Students record the decisions, tests, failures, and improvements in their own work. Operations coordinates the portfolio's editing and presentation, with contributors checking that it accurately explains what they did and learned.</p>
+  </section>
 
-**Competition assignments draw from across the team.** Driving, scouting, pit work,
-and presenting to judges have specific responsibilities and preparation needs.
-Students can take on these assignments alongside their regular work.
+  <section class="info-card" aria-labelledby="shared-comp">
+    <h3 id="shared-comp">Competition assignments</h3>
+    <p>Driving, scouting, pit work, and presenting to judges draw from across the team. Each has specific preparation needs, and students can take them on alongside their regular work.</p>
+  </section>
+</div>
 
 ## Student leadership {#student-leadership}
 
@@ -80,5 +104,8 @@ or operations. Students in leadership roles can also contribute directly to proj
 
 Coaches and mentors support student planning, provide instruction and feedback, and
 help resolve problems. Adults retain responsibility for supervision, safety, and
-program financial approvals. Participation and shop practices follow our
-[Code of Conduct](/code-of-conduct/).
+program financial approvals.
+
+<div class="note-callout">
+  <p><strong>Interested in joining?</strong> See our <a href="/#student-membership">joining details and meeting schedule</a>, and read our <a href="/code-of-conduct/">Code of Conduct</a>.</p>
+</div>

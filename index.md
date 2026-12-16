@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-11-24T20:19:59Z
+last_modified_at: 2026-12-16T02:23:52Z
 layout: default
 title: Home
 seo_title: Bennington Area Robotics | Youth Robotics in Bennington, VT
@@ -15,7 +15,7 @@ description: "Bennington Area Robotics (BAM Robotics) brings middle and high sch
 
 Bennington Area Robotics brings **middle and high school students** together to design, build, and program robots with local technical mentors. We compete in [FIRST Tech Challenge](https://www.firstinspires.org/programs/ftc/){:target="_blank"} and welcome students from the Bennington area and neighboring New York communities.
 
-Students learn to build productive working relationships on complex technical projects. They practice working reliably and respectfully with others, including people whose approaches differ from their own.
+Students design, wire, code, and test a shared robot together, learning how to solve hard problems, keep commitments, and work reliably with teammates whose approaches differ from their own.
 
 We are a youth program of [Bennington Area Makers](https://www.bamvt.com){:target="_blank"} in Bennington, Vermont.
 
@@ -57,7 +57,7 @@ Bennington, VT 05201
 
 Joining begins with a visit to a team meeting. Contact [info@bamvt.com](mailto:info@bamvt.com?subject=Joining%20BAM%20Robotics) to arrange a visit or ask about the program.
 
-After the visit and coach approval, enrollment requires both payment of the [program fee](/program-fee/) to Bennington Area Makers and registration with FIRST.
+After the visit and coach approval, enrollment requires payment of the [program fee](/program-fee/) ($250 per season; sliding scale available) to Bennington Area Makers and registration with FIRST.
 
 Students may join during the season when space and coaching capacity allow. Participation in competitions and trips depends on attendance, preparation, and following team expectations. Coaches will discuss available opportunities before enrollment.
 
@@ -77,11 +77,13 @@ Students and families are expected to follow our [Code of Conduct](/code-of-cond
 Saturday, December 19, 2026 · Equinox Valley Middle School, Manchester Center
 
 </div>
-<div markdown="1">
-
-[2026–27 season overview](/seasons/biobuzz/) · [Kickoff videos & slides](/events/season-kickoff-2026/#kickoff-materials) · [All events & results](/events/) · [Map of northeast FTC events](/events/map/)
-
-</div>
+<nav class="home-season-links" aria-label="BIOBUZZ season links">
+  <a href="/seasons/biobuzz/">2026–27 season overview</a>
+  <a href="/events/">All events &amp; results</a>
+  <a href="/events/volunteer/">Volunteer at an event</a>
+  <a href="/events/map/">Northeast FTC map</a>
+  <a href="/events/season-kickoff-2026/#kickoff-materials">Kickoff videos &amp; slides</a>
+</nav>
 </div>
 </section>
 
@@ -90,8 +92,8 @@ Saturday, December 19, 2026 · Equinox Valley Middle School, Manchester Center
 
 ## Our Teams {#teams}
 
-- **[18650 Cookie Clickers](https://ftc-events.firstinspires.org/team/18650){:target="_blank"}** — Founded in 2019. Inspire Award winner and first-ranked team after qualification matches at the 2026 Vermont Championship; competed at FIRST Championship in Houston.
-- **[32473 Bennington Bolts and Biscuits](https://ftc-events.firstinspires.org/team/32473){:target="_blank"}** — Founded in 2025. Seventh of 25 teams at the 2026 Vermont Championship; advanced to the New England Premier Event.
+- **[18650 Cookie Clickers](https://ftc-events.firstinspires.org/team/18650){:target="_blank"}:** Founded in 2019. Inspire Award winner and first-ranked team after qualification matches at the 2026 Vermont Championship; competed at FIRST Championship in Houston.
+- **[32473 Bennington Bolts and Biscuits](https://ftc-events.firstinspires.org/team/32473){:target="_blank"}:** Founded in 2025. Seventh of 25 teams at the 2026 Vermont Championship; advanced to the New England Premier Event.
 
 [Explore the 2025–26 season](/seasons/decode/) for results, the engineering portfolio, and team reflections.
 

@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-10-26T14:26:37Z
+last_modified_at: 2026-12-16T02:23:52Z
 layout: default
 title: Code of Conduct
 version: "1.4"
@@ -85,6 +85,17 @@ flier_copy:
 
 Printable copies: [one-page principles summary](/print/onepager-principles.html) · [shop-safety poster](/print/onepager-shop-safety.html)
 
+<nav class="jump-strip" aria-label="Sections on this page">
+  <a href="#principles">10 principles</a>
+  <a href="#captains-and-leads">Captains &amp; leads</a>
+  <a href="#what-this-looks-like">What this looks like</a>
+  <a href="#hard-rules">Hard rules &amp; shop safety</a>
+  <a href="#enforcement">When a rule is broken</a>
+  <a href="#what-we-hold-ourselves-to">Mentor commitments</a>
+  <a href="#cost-of-participation">Cost</a>
+  <a href="#for-families">For families</a>
+</nav>
+
 Bennington Area Robotics is a place where students design, build, and compete. Our founder Chris Callahan envisioned it as a *third place* — not home, not school, but a place of its own.
 
 Students come to robotics for many reasons: the robot itself, programming, CAD, building things, competition, and the chance to work with other students of shared interest. That work depends on perseverance, collaboration, learning from failure, keeping commitments, and caring for shared tools and spaces. This document describes the standards that make the program safe, productive, and welcoming.
@@ -96,14 +107,14 @@ We follow FIRST's standard of **Gracious Professionalism**.
    author="Dr. Woodie Flowers (1943–2019)"
    role="FIRST Distinguished Advisor" %}
 
-We hold each other to that. In short:
+<span id="principles"></span>We hold each other to that. In short:
 
-{% for principle in page.principles %}{{ forloop.index }}. {{ principle.slug }}
+{% for principle in page.principles %}{{ forloop.index }}. [{{ principle.slug }}](#principle-{{ forloop.index }})
 {% endfor %}
 
 The rest of this page spells out what that means.
 
-## {{ page.principles[0].slug }}
+## {{ page.principles[0].slug }} {#principle-1}
 
 The regular meeting schedule is posted on the [home page](/#meeting-schedule). The season runs in pulses, and during those pulses we meet three or four times a week. This is when attendance matters most:
 
@@ -112,7 +123,7 @@ The regular meeting schedule is posted on the [home page](/#meeting-schedule). T
 
 Attendance at regular meetings alone is not enough; participation during these pulses is a core team expectation. The build is when teammates learn to rely on one another, and absences affect both the work and the perspectives available to the team. If work, family, or transportation makes a pulse difficult, tell a coach early so the team can plan and look for options. An honest conflict can be accommodated more readily than an unexpected no-show.
 
-## {{ page.principles[1].slug }}
+## {{ page.principles[1].slug }} {#principle-2}
 
 At meetings, events, and team travel, the following expectations apply:
 
@@ -123,7 +134,7 @@ At meetings, events, and team travel, the following expectations apply:
 - **Leave school at the door.** What you build here should follow you to school — not the other way around.
 - **Leave politics at the door.** Save your arguments for what the field and bench can referee.
 
-## {{ page.principles[2].slug }}
+## {{ page.principles[2].slug }} {#principle-3}
 
 The shop runs on people who see what needs doing and do it. Tools go back where they belong. Parts get sorted. Scrap gets cleared. The printer gets reloaded. None of this is glamorous. None of it requires permission.
 
@@ -135,7 +146,7 @@ When you arrive, find a coach or senior student and check in. Look around for wh
 
 Before you leave, clean your station. Return tools to where they belong. Tell a coach or senior student that you are heading out, and confirm when you will be back. If you have something running — a 3D print, a battery on the charger — make sure someone knows.
 
-## {{ page.principles[3].slug }}
+## {{ page.principles[3].slug }} {#principle-4}
 
 As a team we depend on each other, so let your yes be yes and your no be no. The robot is hard enough without teammates you cannot count on.
 
@@ -145,7 +156,7 @@ When circumstances genuinely change, say so as early as you can. If you simply c
 
 Promise what is in your hands. You can promise to show up, to do the work, to test before the deadline. You cannot promise the robot will win — no one can. We hold each other to conduct and effort, not to outcomes.
 
-## {{ page.principles[4].slug }}
+## {{ page.principles[4].slug }} {#principle-5}
 
 When something goes wrong — the robot won't run, a part doesn't fit, the code does the wrong thing — do not cast blame. First, find the cause, then work toward the fix. The energy spent deciding whose fault it was is energy not spent on the solution.
 
@@ -157,7 +168,7 @@ The subtlest blame is "my part works" — it assigns the fault to everyone else 
 
 Treat "my part works" as a hypothesis to test, not a defense: put the part back on the bench and test it under the conditions where the robot failed. The useful question is not "whose part?" but "where did our assumptions disagree?"
 
-## {{ page.principles[5].slug }}
+## {{ page.principles[5].slug }} {#principle-6}
 
 Everyone forgets things. Everyone misses a meeting time, miscounts a part, or forgets to start a 3D print the night before. None of that is disqualifying on its own. It is part of doing hard things alongside school and life.
 
@@ -167,7 +178,7 @@ This includes accidents with equipment. If you drop a driver station, control hu
 
 Minimizing, deflecting, or concealing a mistake prevents the team from learning from it and increases the chance that it will happen again.
 
-## {{ page.principles[6].slug }}
+## {{ page.principles[6].slug }} {#principle-7}
 
 Bring your ideas. We want students who want to do hard things. Robotics should be fun and interesting, and competition should help focus the mind, not make the work small.
 
@@ -179,7 +190,7 @@ Three redesigns are not three risks; every joint between them is a risk too. So:
 
 And if you see a risk to the build — your own or someone else's — say so. Protecting the build is everyone's job, not just the mentors'.
 
-## {{ page.principles[7].slug }}
+## {{ page.principles[7].slug }} {#principle-8}
 
 This team brings together students through the shared work of designing, building, and competing. It does not matter where you go to school, what you look like, who your family is, or what you believe outside this room. Participate in the work and treat the people around you with respect. Learn people's names, and notice who needs help or is being left out.
 
@@ -187,13 +198,13 @@ Respect applies to adults and volunteers as well as students. Technical mentors,
 
 Respect also runs between students in both directions. New students are expected to learn from those with more experience by observing their work, asking questions, and contributing where they can. Experienced students may be asked to guide others because they know the shop and the team's practices. That responsibility does not confer rank: teach rather than boss, and explain the reasoning when time allows.
 
-## {{ page.principles[8].slug }}
+## {{ page.principles[8].slug }} {#principle-9}
 
 We share a shop, and away from the shop we share hotels, vans, and convention halls. Everyone gets through those spaces more easily when people notice the effect they are having on the room.
 
 A conversation at full volume forces everyone else to listen; match your volume to the space and the moment. If you are talking, someone else is not — notice when you are taking more than your share, and pull back. Allow silence between comments.
 
-## {{ page.principles[9].slug }}
+## {{ page.principles[9].slug }} {#principle-10}
 
 Our time together is short, and the work is harder than it looks from the outside. While we work, aim for **80% robotics, 20% socializing.** Socializing helps build the team, but it is not the main event.
 
@@ -267,7 +278,7 @@ The principles above are how we try to work. The rules below are not optional. T
 
 **Harassment.** Harassment of any kind — verbal, physical, social, sexual, or online — is grounds for removal from the program. This applies to students, to parents, and to coaches and mentors. If you experience or witness it, tell any coach — or the Bennington Area Makers board directly if the concern is about a coach. Reports are handled with discretion, and no one will face retaliation for raising one in good faith. Anything that suggests a student's safety is at risk goes beyond team discipline — to the student's family, to the appropriate authorities, and through FIRST's Youth Protection Program.
 
-**When a rule is broken.** This ladder covers the whole code, not just the hard rules — the same scale applies to missing pulses, bossing instead of teaching, or blaming instead of fixing. Most problems never reach it. Before these formal steps, expect the everyday responses: a coach or senior student names the problem on the spot, asks you to step away and come back when you're ready, or has you sit out the task or the rest of the session. When that isn't enough, the response scales with what happened:
+<span id="enforcement"></span>**When a rule is broken.** This ladder covers the whole code, not just the hard rules — the same scale applies to missing pulses, bossing instead of teaching, or blaming instead of fixing. Most problems never reach it. Before these formal steps, expect the everyday responses: a coach or senior student names the problem on the spot, asks you to step away and come back when you're ready, or has you sit out the task or the rest of the session. When that isn't enough, the response scales with what happened:
 
 1. A private conversation with the student, usually resolving it on the spot.
 2. A written notice to the student and family, with a specific change requested and a timeline.
@@ -294,7 +305,7 @@ Fatigue and stress affect adult judgment as well as student judgment. When a coa
 
 ## Cost of participation
 
-The regular-season program fee for 2026–27 is $250 per student. The fee helps cover regular-season program costs, including event registration, robot parts, shop supplies, team merch, and food on Wednesday nights. It does not cover event transportation, lodging, or meals. Fundraising may cover some or all of these costs. 
+The regular-season [program fee](/program-fee/) for 2026–27 is $250 per student. The fee helps cover regular-season program costs, including event registration, robot parts, shop supplies, team merch, and food on Wednesday nights. It does not cover event transportation, lodging, or meals. Fundraising may cover some or all of these costs. 
 
 Post-season participation in out-of-state events may require an additional program fee.
 
