@@ -183,8 +183,7 @@ financial data its own `_data/budgets/YYYY-YYYY.json` file when figures are read
 For shared budget bodies, use `page.budget_season | default: page.season` as the
 key into `site.data.budgets`, since root entry points use `season` metadata. Keep
 each season's donations separate so later gifts cannot change completed accounts. BIOBUZZ figures live in `_data/budgets/2026-2027.json`
-(income received by source; expenses with planned `budget` and spent `actual`;
-an `as_of` date), updated from the season's budget sheet. Income lists only money
+(income received by source; expenses with planned `budget`, spent `actual`, optional `group` of `"core"` or `"planned"`, and optional `note`; optional prior-season `carryover`; and an `as_of` date), updated from the season's budget sheet. Income lists only money
 in hand: leave out pledges and pending grants until they arrive.
 
 ### To Make Changes
