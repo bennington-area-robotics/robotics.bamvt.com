@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T01:55:00Z
+last_modified_at: 2026-12-16T02:05:08Z
 layout: default
 nav_section: /events/
 title: How to Register to Volunteer at an FTC Event
@@ -319,7 +319,7 @@ Event volunteers must be at least 13. A parent or guardian sets up the youth acc
         <span class="vol-tag">Parent or guardian</span>
       </div>
       <ul>
-        <li><strong>Already on a team:</strong> skip this step. The student is already registered under a parent or guardian's account and can sign in with that email address.</li>
+        <li><strong>Already on a team:</strong> skip this step. The student already has a youth account under a parent or guardian's account and can sign in with the student's own email address used for team registration.</li>
         <li><strong>Not on a team:</strong> sign in to your parent FIRST account and go to <span class="vol-ui">My Roles</span> <span class="vol-arrow" aria-hidden="true">›</span> <span class="vol-ui">Parent/Guardian</span> <span class="vol-arrow" aria-hidden="true">›</span> <span class="vol-ui">Add Youth</span>. Enter the student's details (each student needs a unique email address) and complete the season's consent and release. At <span class="vol-ui">Apply to Team</span>, choose <span class="vol-ui">I'll do this later</span>.</li>
       </ul>
     </div>
@@ -332,7 +332,7 @@ Event volunteers must be at least 13. A parent or guardian sets up the youth acc
         <span class="vol-step-title">Set a password on first sign-in</span>
         <span class="vol-tag">Student</span>
       </div>
-      <p>Go to the <a href="https://my.firstinspires.org/Dashboard/" target="_blank">FIRST Dashboard</a> and select <span class="vol-ui">Forgot Password</span> to create a password for the student account.</p>
+      <p>Go to the <a href="https://my.firstinspires.org/Dashboard/" target="_blank">FIRST Dashboard</a> and select <span class="vol-ui">Forgot Password</span> using the student's email address to create a password for the youth account.</p>
     </div>
   </li>
 
