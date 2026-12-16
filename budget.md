@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T23:14:23Z
+last_modified_at: 2026-12-16T14:54:31Z
 layout: default
 title: 2026–2027 BIOBUZZ Budget
 description: Planned budget and actual income and spending to date for Bennington Area Robotics's 2026–2027 BIOBUZZ season.
