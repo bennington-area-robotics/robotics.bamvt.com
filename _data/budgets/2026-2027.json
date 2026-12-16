@@ -2,11 +2,10 @@
   "label": "2026–2027 BIOBUZZ",
   "as_of": "2026-12-11",
   "income": [
-    { "source": "Program fees (10 students)", "budget": 2000.00, "actual": 2500.00 },
-    { "source": "Family donations", "budget": 0, "actual": 49.05 },
-    { "source": "Stewart's Shops", "budget": 0, "actual": 500.00 },
-    { "source": "The Bank of Bennington", "budget": 0, "actual": 500.00 },
-    { "source": "Sponsorships and grants (applications in progress)", "budget": 4550.00, "actual": 0 }
+    { "source": "Program fees (10 students)", "amount": 2500.00 },
+    { "source": "Family donations", "amount": 49.05 },
+    { "source": "Stewart's Shops", "amount": 500.00 },
+    { "source": "The Bank of Bennington", "amount": 500.00 }
   ],
   "in_kind": [
     { "source": "Family donations (shop shelving, team food)", "value": 135.62 }

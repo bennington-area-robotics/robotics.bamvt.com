@@ -140,7 +140,7 @@ contact information, or internal code-of-conduct review notes into this reposito
 ## Season Budget Updates
 
 - BIOBUZZ's public budget page shows the planned budget and actuals to date from
-  `_data/budgets/2026-2027.json`; its shared body is
+  `_data/budgets/2026-2027.json` (income lists only money received); its shared body is
   `_includes/season-content/biobuzz/budget.md`. Update `as_of` with the figures.
   Do not change budget data or copy as part of path or navigation work.
 - Keep planned income distinct from received funds when publishing a budget.

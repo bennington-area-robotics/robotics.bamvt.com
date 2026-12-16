@@ -183,9 +183,9 @@ financial data its own `_data/budgets/YYYY-YYYY.json` file when figures are read
 For shared budget bodies, use `page.budget_season | default: page.season` as the
 key into `site.data.budgets`, since root entry points use `season` metadata. Keep
 each season's donations separate so later gifts cannot change completed accounts. BIOBUZZ figures live in `_data/budgets/2026-2027.json`
-(planned `budget` and received or spent `actual` per line, with an `as_of` date),
-updated from the season's budget sheet. List gifts by source only once received;
-keep pending applications in an aggregated planned line.
+(income received by source; expenses with planned `budget` and spent `actual`;
+an `as_of` date), updated from the season's budget sheet. Income lists only money
+in hand: leave out pledges and pending grants until they arrive.
 
 ### To Make Changes
 
@@ -402,7 +402,7 @@ front-matter defaults in `_config.yml`; the Google verification file is also exc
 through defaults so its bytes remain unchanged.
 
 Season and budget indexes, seasonal blog listings, the BIOBUZZ events listing,
-BIOBUZZ sponsor/portfolio placeholders, and the 2025 state championship
+BIOBUZZ portfolio placeholder, and the 2025 state championship
 page are currently excluded. Remove `sitemap: false` when these pages contain
 substantial original content. Root budget/sponsor/portfolio copies and generated
 legacy redirects remain excluded as before.
@@ -410,7 +410,7 @@ legacy redirects remain excluded as before.
 Unfinished placeholders and printable copies also carry `noindex: true`, which
 the default and flyer layouts render as `<meta name="robots" content="noindex">`
 so search engines do not index thin or duplicate pages they reach through links.
-This currently covers the BIOBUZZ sponsor and portfolio pages, the
+This currently covers the BIOBUZZ portfolio page, the
 root budget/sponsor/portfolio copies, and both print flyers. The sitemap also skips
 any `noindex` page. Remove `noindex: true` together with `sitemap: false` when a
 placeholder gains substantial original content. Generated redirect stubs already

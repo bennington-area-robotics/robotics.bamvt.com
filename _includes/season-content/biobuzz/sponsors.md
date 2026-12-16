@@ -2,9 +2,20 @@
 
 Part of our [2026–2027 BIOBUZZ season](/seasons/biobuzz/).
 
-## Sponsorship This Season
+## Season Sponsors (2026-2027)
 
-The BIOBUZZ sponsor list has not been published yet. To support Team 18650 Cookie Clickers and Team 32473 Bennington Bolts and Biscuits, [see how to donate](/donate/) or [contact us about sponsorship](mailto:info@bamvt.com?subject=2026-27%20Season%20Sponsorship).
+We are grateful to the following organizations for their support of youth robotics in the Bennington, Vermont area this season.
+
+### Financial support from:
+
+- Stewart's Shops
+- The Bank of Bennington
+
+Sponsors are listed once their support is received; see the [2026–2027 budget](/seasons/biobuzz/budget/) for how funds are used.
+
+## Become a Sponsor
+
+To support Team 18650 Cookie Clickers and Team 32473 Bennington Bolts and Biscuits, [see how to donate](/donate/) or [contact us about sponsorship](mailto:info@bamvt.com?subject=2026-27%20Season%20Sponsorship).
 
 ## Previous Season
 
