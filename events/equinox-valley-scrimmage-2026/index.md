@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T01:36:58Z
+last_modified_at: 2026-12-16T01:41:54Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -83,7 +83,7 @@ Registration is closed, with five teams registered and the schedule set. Interes
 
 Referees and judging workshop facilitators are still needed, and help with queuing and field reset is always welcome. It's good practice for the [Southern Vermont Qualifier](/events/southern-vermont-qualifier-2027/) on January 23. Volunteers arrive at 8:00 AM.
 
-Every volunteer must register in FIRST's Volunteer Management System and complete Youth Protection and role training before December 19; we can help with both. [Email events@bamvt.com](mailto:events@bamvt.com?subject=Volunteering%20at%20the%20Equinox%20Valley%20Scrimmage) to sign up.
+Every volunteer must register on the FIRST Dashboard and complete any training for their role before December 19, and adult volunteers also need Youth Protection clearance; [how to register to volunteer](/events/volunteer/) walks through the steps. [Email events@bamvt.com](mailto:events@bamvt.com?subject=Volunteering%20at%20the%20Equinox%20Valley%20Scrimmage) to sign up or for help with any step.
 
 ## What is FTC?
 
