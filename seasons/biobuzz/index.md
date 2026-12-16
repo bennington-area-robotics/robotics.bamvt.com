@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T02:23:52Z
+last_modified_at: 2026-12-16T03:06:02Z
 redirect_from:
   - /seasons/2026-2027/
 layout: default
@@ -14,7 +14,7 @@ description: Follow Bennington Area Robotics through the 2026–2027 FTC BIOBUZZ
 
 {% include season-nav.html %}
 
-Team 18650 Cookie Clickers and Team 32473 Bennington Bolts and Biscuits are competing in the BIOBUZZ season. See our [meeting schedule](/#meeting-schedule), [joining information](/#student-membership), and [program fee](/program-fee/), or [how to register to volunteer](/events/volunteer/) if you'd like to help at an event.
+Team 18650 Cookie Clickers and Team 32473 Bennington Bolts and Biscuits are competing in the BIOBUZZ season. See our [meeting schedule](/#meeting-schedule) and [joining information](/#student-membership) on the homepage, or [register to volunteer](/events/volunteer/) if you'd like to help at an event.
 
 ## Events {#events}
 

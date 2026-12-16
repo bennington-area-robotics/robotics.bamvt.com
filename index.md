@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T02:23:52Z
+last_modified_at: 2026-12-16T03:06:02Z
 layout: default
 title: Home
 seo_title: Bennington Area Robotics | Youth Robotics in Bennington, VT
@@ -15,7 +15,7 @@ description: "Bennington Area Robotics (BAM Robotics) brings middle and high sch
 
 Bennington Area Robotics brings **middle and high school students** together to design, build, and program robots with local technical mentors. We compete in [FIRST Tech Challenge](https://www.firstinspires.org/programs/ftc/){:target="_blank"} and welcome students from the Bennington area and neighboring New York communities.
 
-Students design, wire, code, and test a shared robot together, learning how to solve hard problems, keep commitments, and work reliably with teammates whose approaches differ from their own.
+Building a robot as a team means debugging real failures, keeping commitments, and working reliably with teammates whose approaches differ from their own.
 
 We are a youth program of [Bennington Area Makers](https://www.bamvt.com){:target="_blank"} in Bennington, Vermont.
 
@@ -57,7 +57,7 @@ Bennington, VT 05201
 
 Joining begins with a visit to a team meeting. Contact [info@bamvt.com](mailto:info@bamvt.com?subject=Joining%20BAM%20Robotics) to arrange a visit or ask about the program.
 
-After the visit and coach approval, enrollment requires payment of the [program fee](/program-fee/) ($250 per season; sliding scale available) to Bennington Area Makers and registration with FIRST.
+After the visit and coach approval, enrollment requires paying the [program fee](/program-fee/) to Bennington Area Makers and registering with FIRST. The regular-season fee is $250 per student, with a sliding scale available.
 
 Students may join during the season when space and coaching capacity allow. Participation in competitions and trips depends on attendance, preparation, and following team expectations. Coaches will discuss available opportunities before enrollment.
 
