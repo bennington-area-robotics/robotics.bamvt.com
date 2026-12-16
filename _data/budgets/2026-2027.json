@@ -1,0 +1,33 @@
+{
+  "label": "2026–2027 BIOBUZZ",
+  "as_of": "2026-12-11",
+  "income": [
+    { "source": "Program fees (10 students)", "budget": 2000.00, "actual": 2500.00 },
+    { "source": "Family donations", "budget": 0, "actual": 49.05 },
+    { "source": "Stewart's Shops", "budget": 0, "actual": 500.00 },
+    { "source": "The Bank of Bennington", "budget": 0, "actual": 500.00 },
+    { "source": "Sponsorships and grants (applications in progress)", "budget": 4550.00, "actual": 0 }
+  ],
+  "in_kind": [
+    { "source": "Family donations (shop shelving, team food)", "value": 135.62 }
+  ],
+  "expenses": [
+    { "category": "BIOBUZZ game set", "budget": 599.00, "actual": 643.11 },
+    { "category": "FTC registration, 18650 Cookie Clickers", "budget": 350.00, "actual": 350.00 },
+    { "category": "FTC registration, 32473 Bolts and Biscuits", "budget": 350.00, "actual": 350.00 },
+    { "category": "Vermont event registrations (fee waived)", "budget": 0, "actual": 0 },
+    { "category": "Robot parts, 18650 Cookie Clickers (incl. swerve drive)", "budget": 2000.00, "actual": 955.71 },
+    { "category": "Robot parts, 32473 Bolts and Biscuits", "budget": 2000.00, "actual": 221.98 },
+    { "category": "Robot parts inventory (shared)", "budget": 0, "actual": 2724.84 },
+    { "category": "Food for meetings", "budget": 1500.00, "actual": 598.71 },
+    { "category": "Shop maintenance and 3D printing supplies", "budget": 350.00, "actual": 803.36 },
+    { "category": "Limelight 3A cameras (2)", "budget": 400.00, "actual": 0 },
+    { "category": "Uniforms: hoodies (2 teams)", "budget": 1662.00, "actual": 0 },
+    { "category": "Uniforms: T-shirts (2 teams)", "budget": 889.60, "actual": 0 },
+    { "category": "Laser cutter (xTool S1 enclosed diode)", "budget": 2849.00, "actual": 0 },
+    { "category": "3D printer (Bambu A1)", "budget": 399.00, "actual": 0 },
+    { "category": "Computers (2)", "budget": 2000.00, "actual": 0 },
+    { "category": "Design software (Canva)", "budget": 144.00, "actual": 0 },
+    { "category": "Website and domain", "budget": 0, "actual": 33.52 }
+  ]
+}

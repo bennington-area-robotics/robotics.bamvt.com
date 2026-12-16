@@ -24,7 +24,7 @@ This is a [Jekyll](https://jekyllrb.com/) site hosted on GitHub Pages. Pages are
 - `budget.md`, `sponsors.md`, and `portfolio.md` – Current-season pages at the stable top-level URLs
 - `_includes/season-content/<season>/` – Shared Markdown bodies for current and permanent seasonal pages
 - `seasons/decode/{budget,sponsors,portfolio}/index.md` – Completed DECODE accounts, sponsors, and portfolio
-- `seasons/budgets/index.md` and `seasons/biobuzz/budget/index.md` – Budget index and BIOBUZZ budget placeholder
+- `seasons/budgets/index.md` and `seasons/biobuzz/budget/index.md` – Budget index and BIOBUZZ budget
 - `donate.md` – Donation page
 - `program-fee.md` and `print/program-fee-receipt.html` – Program fee, payment, and printable receipt
 - `code-of-conduct.md` – Canonical conduct, principles, and shop-safety content
@@ -160,7 +160,7 @@ remain accessible from the season overviews.
 ### Budget Seasons
 
 The all-season budget index is `/seasons/budgets/`. DECODE's completed accounts
-are at `/seasons/decode/budget/`. BIOBUZZ's budget placeholder renders at both
+are at `/seasons/decode/budget/`. BIOBUZZ's in-progress budget renders at both
 `/budget/` and `/seasons/biobuzz/budget/`, using the shared body in
 `_includes/season-content/biobuzz/budget.md`. Historical links point to permanent
 season accounts; current-budget links use `/budget/`, and all-season links use
@@ -182,8 +182,10 @@ newest first. Give
 financial data its own `_data/budgets/YYYY-YYYY.json` file when figures are ready.
 For shared budget bodies, use `page.budget_season | default: page.season` as the
 key into `site.data.budgets`, since root entry points use `season` metadata. Keep
-each season's donations separate so later gifts cannot change completed accounts. The BIOBUZZ page currently
-states that its budget is in development; no BIOBUZZ financial snapshot is published.
+each season's donations separate so later gifts cannot change completed accounts. BIOBUZZ figures live in `_data/budgets/2026-2027.json`
+(planned `budget` and received or spent `actual` per line, with an `as_of` date),
+updated from the season's budget sheet. List gifts by source only once received;
+keep pending applications in an aggregated planned line.
 
 ### To Make Changes
 
@@ -400,7 +402,7 @@ front-matter defaults in `_config.yml`; the Google verification file is also exc
 through defaults so its bytes remain unchanged.
 
 Season and budget indexes, seasonal blog listings, the BIOBUZZ events listing,
-BIOBUZZ budget/sponsor/portfolio placeholders, and the 2025 state championship
+BIOBUZZ sponsor/portfolio placeholders, and the 2025 state championship
 page are currently excluded. Remove `sitemap: false` when these pages contain
 substantial original content. Root budget/sponsor/portfolio copies and generated
 legacy redirects remain excluded as before.
@@ -408,7 +410,7 @@ legacy redirects remain excluded as before.
 Unfinished placeholders and printable copies also carry `noindex: true`, which
 the default and flyer layouts render as `<meta name="robots" content="noindex">`
 so search engines do not index thin or duplicate pages they reach through links.
-This currently covers the BIOBUZZ budget, sponsor, and portfolio pages, the
+This currently covers the BIOBUZZ sponsor and portfolio pages, the
 root budget/sponsor/portfolio copies, and both print flyers. The sitemap also skips
 any `noindex` page. Remove `noindex: true` together with `sitemap: false` when a
 placeholder gains substantial original content. Generated redirect stubs already

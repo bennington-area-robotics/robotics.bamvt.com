@@ -139,9 +139,10 @@ contact information, or internal code-of-conduct review notes into this reposito
 
 ## Season Budget Updates
 
-- BIOBUZZ's public budget page is a placeholder marked "Budget in development".
-  Its shared body is `_includes/season-content/biobuzz/budget.md`. Do not publish
-  unfinished budget data or copy as part of path or navigation work.
+- BIOBUZZ's public budget page shows the planned budget and actuals to date from
+  `_data/budgets/2026-2027.json`; its shared body is
+  `_includes/season-content/biobuzz/budget.md`. Update `as_of` with the figures.
+  Do not change budget data or copy as part of path or navigation work.
 - Keep planned income distinct from received funds when publishing a budget.
   Review related copy in `donate.md` and the season overview at the same time.
 - Keep private data out of `_data/`, including ignored subdirectories: Jekyll loads
@@ -232,7 +233,7 @@ the shop-safety flyer have independent version metadata.
 | `budget.md`, `sponsors.md`, `portfolio.md` | Current-season entry points (rendered directly) |
 | `_includes/season-content/` | Shared bodies for current and permanent seasonal pages |
 | `seasons/decode/{budget,sponsors,portfolio}/` | Completed DECODE content |
-| `seasons/budgets/` and `seasons/biobuzz/budget/` | Budget index and BIOBUZZ budget placeholder |
+| `seasons/budgets/` and `seasons/biobuzz/budget/` | Budget index and BIOBUZZ budget |
 | `donate.md` | Donation page and calls to action |
 | `program-fee.md` | Program fee, payment, and link to the printable receipt |
 | `_data/` | Structured public data used by site pages and includes |

@@ -1,12 +1,12 @@
 ---
-last_modified_at: 2026-12-16T02:23:52Z
+last_modified_at: 2026-12-16T03:01:59Z
 redirect_from:
   - /seasons/2026-2027/
 layout: default
 title: 2026–2027 BIOBUZZ
 season_year: "2026-2027"
 season_label: 2026–2027 BIOBUZZ
-season_summary: The current season, with kickoff materials, upcoming events, and budget planning.
+season_summary: The current season, with kickoff materials, upcoming events, and the season budget.
 description: Follow Bennington Area Robotics through the 2026–2027 FTC BIOBUZZ season.
 ---
 
@@ -22,7 +22,7 @@ Team 18650 Cookie Clickers and Team 32473 Bennington Bolts and Biscuits are comp
 
 ## Budget and Support
 
-The [2026–2027 budget](/seasons/biobuzz/budget/) is in development, with plans for robot parts, registration, and travel, including a new swerve drive.
+The [2026–2027 budget](/seasons/biobuzz/budget/) shows the season's plan for robot parts, registration, shop equipment, and uniforms, with income and spending to date.
 
 [Sponsorship information](/seasons/biobuzz/sponsors/) · [Engineering portfolio](/seasons/biobuzz/portfolio/).
 
