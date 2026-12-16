@@ -1,14 +1,14 @@
 ---
-last_modified_at: 2026-12-16T03:06:02Z
+last_modified_at: 2026-12-16T23:14:23Z
 layout: default
 title: Donate
-description: Support Bennington Area Robotics in the 2026–27 season, with plans for a new swerve drive and a new season budget in development.
+description: Support Bennington Area Robotics in the 2026–27 season, with a new swerve drive and shop equipment in the season budget.
 og_image: https://assets.bamvt.com/robotics.bamvt.com/events/state-championship-2026/images/2026_FTC-228.jpg
 ---
 
 # Support the 2026–27 Season
 
-The 2026–27 season is underway. Plans include a new swerve drive, and we're developing the budget for parts, registration, and travel. We'll publish the budget and fundraising goal on our [2026–2027 BIOBUZZ budget page](/budget/) when they're ready. Donations now support the new season.
+The 2026–27 season is underway. Our [2026–2027 BIOBUZZ budget](/budget/) shows the season's plan, including a laser cutter, a 3D printer, and team uniforms, alongside what we've received and spent so far. Donations now support the new season.
 
 <div class="card-grid card-grid--2">
   <section class="info-card" id="donate-online" aria-labelledby="donate-online-heading">
