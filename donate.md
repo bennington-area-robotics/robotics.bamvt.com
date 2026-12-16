@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T03:01:59Z
+last_modified_at: 2026-12-16T23:14:23Z
 layout: default
 title: Donate
 description: Support Bennington Area Robotics in the 2026–27 season, with a new swerve drive and shop equipment in the season budget.
@@ -22,9 +22,11 @@ The 2026–27 season is underway. Our [2026–2027 BIOBUZZ budget](/budget/) sho
     <h2 id="donate-check-heading">Donate by Check</h2>
     <p>Make checks payable to <em>The Bennington Area Makers, Inc.</em> and mail to:</p>
     <p>The Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
-    <p class="card-meta">EIN <span class="no-detect">84&#x2011;5124653</span> · <a href="mailto:info@bamvt.com?subject=2026-27%20Season%20Support">Contact us about sponsorship</a></p>
+    <p class="card-meta">EIN <span class="no-detect">84&#x2011;5124653</span></p>
   </section>
 </div>
+
+Interested in sponsoring the teams? [Contact us about sponsorship](mailto:info@bamvt.com?subject=2026-27%20Season%20Support) or see our [sponsors page](/sponsors/).
 
 ## Thank You for Our 2025–26 Season
 
@@ -88,7 +90,7 @@ Cookie Clickers was formed in 2019 as a middle school team. Some of its founding
     for (var i = limit; i < items.length; i++) items[i].style.display = 'none';
     var btn = document.createElement('button');
     btn.textContent = 'Show all ' + items.length + ' donations';
-    btn.style.cssText = 'background:none;border:none;color:var(--primary);cursor:pointer;padding:0.5rem 0;font-size:0.95rem;font-weight:600;';
+    btn.style.cssText = 'background:none;border:none;color:var(--sidebar);cursor:pointer;padding:0.5rem 0;font-size:0.95rem;font-weight:600;';
     btn.addEventListener('click', function() {
       for (var i = limit; i < items.length; i++) items[i].style.display = '';
       btn.remove();

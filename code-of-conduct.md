@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T02:23:52Z
+last_modified_at: 2026-12-16T03:06:02Z
 layout: default
 title: Code of Conduct
 version: "1.4"
@@ -110,7 +110,7 @@ We follow FIRST's standard of **Gracious Professionalism**.
 <span id="principles"></span>We hold each other to that. In short:
 
 {% for principle in page.principles %}{{ forloop.index }}. [{{ principle.slug }}](#principle-{{ forloop.index }})
-{% endfor %}
+{% endfor %}{: .principles-list}
 
 The rest of this page spells out what that means.
 

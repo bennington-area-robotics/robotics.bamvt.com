@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T02:23:52Z
+last_modified_at: 2026-12-16T03:06:02Z
 layout: default
 title: Program Fee
 description: Student program fee, payment, and receipts for Bennington Area Robotics.
@@ -30,9 +30,8 @@ will provide payment instructions at that time.
 
   <section class="info-card" aria-labelledby="pay-online-heading">
     <h3 id="pay-online-heading">Online via PayPal</h3>
-    <p>Enter each student's name at checkout.</p>
+    <p>Enter each student’s name at checkout. For a sliding-scale amount, <a href="mailto:info@bamvt.com?subject=Program%20fee">contact info@bamvt.com</a> before paying.</p>
     <a class="btn-donate" href="https://www.paypal.com/ncp/payment/TCQP9LAT5P9XS" target="_blank">Pay program fee with PayPal</a>
-    <p class="card-meta">For a sliding-scale amount, <a href="mailto:info@bamvt.com?subject=Program%20fee">contact info@bamvt.com</a> before paying.</p>
   </section>
 </div>
 
