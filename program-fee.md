@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-11-02T00:03:51Z
+last_modified_at: 2026-12-16T02:23:52Z
 layout: default
 title: Program Fee
 description: Student program fee, payment, and receipts for Bennington Area Robotics.
@@ -12,7 +12,7 @@ is available; contact [info@bamvt.com](mailto:info@bamvt.com?subject=Program%20f
 to discuss it.
 
 The fee helps cover regular-season program costs, including event registration,
-robot parts, shop supplies, team merch, and food on Wednesday nights. It does not cover event transportation, lodging, or meals. Fundraising may cover some or all of these costs. 
+robot parts, shop supplies, team merch, and food on Wednesday nights. It does not cover event transportation, lodging, or meals. Fundraising may cover some or all of these costs.
 
 Post-season participation in out-of-state events may require an additional program fee.
 
@@ -21,16 +21,20 @@ Post-season participation in out-of-state events may require an additional progr
 The program fee is due after a student has visited and joined the team. Coaches
 will provide payment instructions at that time.
 
-**Cash or check is preferred.** Give cash to a coach in person. Make checks payable to
-*The Bennington Area Makers, Inc.* and give them to a coach or mail them to:
+<div class="card-grid card-grid--2">
+  <section class="info-card" aria-labelledby="pay-check-heading">
+    <h3 id="pay-check-heading">Cash or Check (Preferred)</h3>
+    <p>Give cash to a coach in person, or make checks payable to <em>The Bennington Area Makers, Inc.</em> and hand them to a coach or mail them to:</p>
+    <p>The Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
+  </section>
 
-> The Bennington Area Makers, Inc.<br>
-> PO Box 4332<br>
-> Bennington, VT 05201
-
-**Online:** [Pay the program fee with PayPal](https://www.paypal.com/ncp/payment/TCQP9LAT5P9XS){:target="_blank"}.
-Enter each student's name at checkout. For a sliding-scale amount, contact
-[info@bamvt.com](mailto:info@bamvt.com?subject=Program%20fee) before paying.
+  <section class="info-card" aria-labelledby="pay-online-heading">
+    <h3 id="pay-online-heading">Online via PayPal</h3>
+    <p>Enter each student's name at checkout.</p>
+    <a class="btn-donate" href="https://www.paypal.com/ncp/payment/TCQP9LAT5P9XS" target="_blank">Pay program fee with PayPal</a>
+    <p class="card-meta">For a sliding-scale amount, <a href="mailto:info@bamvt.com?subject=Program%20fee">contact info@bamvt.com</a> before paying.</p>
+  </section>
+</div>
 
 ## Receipts {#receipts}
 

@@ -1,9 +1,10 @@
 ---
-last_modified_at: 2026-12-16T01:28:00Z
+last_modified_at: 2026-12-16T02:23:52Z
 description: "Events Bennington Area Robotics hosts and competes in, season by season, with results, plus a map of FTC events across the northeast."
 layout: default
 title: Events
 banner_image: https://assets.bamvt.com/robotics.bamvt.com/events/state-championship-2026/images/2026_FTC-136.jpg
+banner_compact: true
 banner_position: 50% 62%
 banner_position_mobile: 42% 62%
 og_image: https://assets.bamvt.com/robotics.bamvt.com/events/state-championship-2026/images/2026_FTC-136.jpg
