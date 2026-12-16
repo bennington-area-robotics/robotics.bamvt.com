@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-14",
+  "retrieved": "2026-12-15",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -503,6 +503,10 @@
     "East Setauket, NY": [
       40.92097,
       -73.09371
+    ],
+    "East Walpole, MA": [
+      42.1612,
+      -71.21646
     ],
     "East Williston, NY": [
       40.75848,
@@ -1787,6 +1791,10 @@
     "Wakefield, RI": [
       41.43732,
       -71.50145
+    ],
+    "Waldwick, NJ": [
+      41.01093,
+      -74.1182
     ],
     "Waltham, MA": [
       42.37624,
@@ -5481,7 +5489,7 @@
     },
     {
       "number": 17204,
-      "name": "Mineola Phoenixes",
+      "name": "Mineola CyberDragons",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -5643,7 +5651,7 @@
     },
     {
       "number": 17837,
-      "name": "Mineola CyberDragons",
+      "name": "Mineola Phoenixes",
       "city": "Mineola",
       "state": "NY",
       "region": "USNYLI",
@@ -11889,7 +11897,7 @@
     },
     {
       "number": 38343,
-      "name": "TryRobotics",
+      "name": "Hexabot",
       "city": "Windham",
       "state": "NH",
       "region": "USNH",
@@ -12786,6 +12794,24 @@
       "region": "USNYEX",
       "rookie_year": 2026,
       "place": "Schenectady, NY"
+    },
+    {
+      "number": 40045,
+      "name": "Ohm Warriors",
+      "city": "Waldwick",
+      "state": "NJ",
+      "region": "USNJ",
+      "rookie_year": 2026,
+      "place": "Waldwick, NJ"
+    },
+    {
+      "number": 40047,
+      "name": "EcoVengers",
+      "city": "East Walpole",
+      "state": "MA",
+      "region": "USMA",
+      "rookie_year": 2026,
+      "place": "East Walpole, MA"
     }
   ]
 }
