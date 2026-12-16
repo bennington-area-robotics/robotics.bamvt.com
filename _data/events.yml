@@ -75,8 +75,8 @@ seasons:
         ftc: USVTMCN
         ftc_season: 2026
         links:
-          - label: Register
-            url: https://docs.google.com/forms/d/e/1FAIpQLSdANv74R9I01Memew6d3EVPuv6_RnY9n2PkykA-0pVxZqxOsw/viewform
+          - label: Event information
+            url: https://docs.google.com/document/d/1ugOldrz-2c0Qv91e8-5onHphis2kE-y3bf9ajJEUpec/edit
           - label: Flyer (PDF)
             url: https://assets.bamvt.com/robotics.bamvt.com/events/equinox-valley-scrimmage-2026/flyer.v2.pdf
             title: Event flyer
