@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-16",
+  "retrieved": "2026-12-17",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11096,7 +11096,7 @@
     },
     {
       "number": 37069,
-      "name": "NCDS Robotics",
+      "name": "Courage and Coding",
       "city": "Newton",
       "state": "MA",
       "region": "USMA",
@@ -11969,7 +11969,7 @@
     },
     {
       "number": 38511,
-      "name": "UA Maker Academy",
+      "name": "UA MakerBotz",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
