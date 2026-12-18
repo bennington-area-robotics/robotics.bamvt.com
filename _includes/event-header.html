@@ -8,7 +8,8 @@ Use it in place of the page's `# Title` line and bold Date/Venue/Contact lines:
   {% include event-header.html %}
 
 Event fields used here, beyond those the timeline uses:
-  address      street address, shown under the venue and used for directions
+  address      street address, shown under the venue; directions go to it alone,
+               without the venue name
   time         display text such as "8:00 AM – 4:00 PM"; omitted means not yet announced
   contact      email address for questions (defaults to info@bamvt.com)
   header_host  false leaves the host out of this panel when the page's opening
@@ -40,8 +41,15 @@ event-status script in _layouts/default.html.
   {%- assign full_end = ev.end | date: "%A, %B %-d, %Y" -%}
   {%- assign full_date = full_date | append: " – " | append: full_end -%}
 {%- endif -%}
-{%- assign destination = ev.venue -%}
-{%- if ev.address -%}{%- assign destination = destination | append: ", " | append: ev.address -%}{%- elsif ev.place -%}{%- assign destination = destination | append: ", " | append: ev.place -%}{%- endif -%}
+{%- comment -%} With an address, directions use the address alone: Google Maps can match a
+venue name it doesn't know (such as a newly renamed school) to some other place. {%- endcomment -%}
+{%- if ev.address -%}
+  {%- assign destination = ev.address -%}
+{%- elsif ev.place -%}
+  {%- assign destination = ev.venue | append: ", " | append: ev.place -%}
+{%- else -%}
+  {%- assign destination = ev.venue -%}
+{%- endif -%}
 {%- if ev.directions -%}
   {%- assign directions = ev.directions -%}
 {%- else -%}
