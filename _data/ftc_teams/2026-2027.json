@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-16",
+  "retrieved": "2026-12-18",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -1271,6 +1271,10 @@
     "North Haledon, NJ": [
       40.9551,
       -74.18598
+    ],
+    "North Haven, CT": [
+      41.39093,
+      -72.85955
     ],
     "North Kingstown, RI": [
       41.55143,
@@ -11096,7 +11100,7 @@
     },
     {
       "number": 37069,
-      "name": "NCDS Robotics",
+      "name": "Courage and Coding",
       "city": "Newton",
       "state": "MA",
       "region": "USMA",
@@ -11969,7 +11973,7 @@
     },
     {
       "number": 38511,
-      "name": "UA Maker Academy",
+      "name": "UA MakerBotz",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12812,6 +12816,24 @@
       "region": "USMA",
       "rookie_year": 2026,
       "place": "East Walpole, MA"
+    },
+    {
+      "number": 40063,
+      "name": "NH Robotics",
+      "city": "North Haven",
+      "state": "CT",
+      "region": "USCT",
+      "rookie_year": 2026,
+      "place": "North Haven, CT"
+    },
+    {
+      "number": 40064,
+      "name": "Salesian High School",
+      "city": "New Rochelle",
+      "state": "NY",
+      "region": "USNYEX",
+      "rookie_year": 2026,
+      "place": "New Rochelle, NY"
     }
   ]
 }
