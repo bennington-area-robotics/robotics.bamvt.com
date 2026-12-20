@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T19:35:53Z
+last_modified_at: 2026-12-20T19:43:11Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -7,8 +7,9 @@ title: "Starter bot or custom build? Reliability and the design ceiling"
 date: 2026-12-20
 slug: starter-bot-or-custom-build
 author: Peter Radocchia, Head Coach
-description: Three illustrations and a small simulation on starter bots, custom builds, the two-week design freeze, and why a robot that works in every match does better over a whole FTC event.
+description: Why a custom robot only beats a starter bot if you stop changing it early enough to become reliable, with three illustrations and a BIOBUZZ event simulation.
 og_image: https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png
+og_image_alt: "Freeze the design two weeks out so the robot can catch up to it: comparison of a robot with late redesigns versus a two-week design freeze."
 ---
 
 # Starter bot or custom build?
