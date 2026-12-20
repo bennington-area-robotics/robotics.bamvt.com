@@ -699,16 +699,20 @@
     figure.post-figure {
       margin: 2rem 0;
     }
-    figure.post-figure img {
+    figure.post-figure img,
+    figure.post-figure svg {
       max-width: 100%;
       max-height: 75vh;
       width: auto;
       height: auto;
       border-radius: 4px;
-      cursor: zoom-in;
       display: block;
     }
-    figure.post-figure--center img {
+    figure.post-figure img {
+      cursor: zoom-in;
+    }
+    figure.post-figure--center img,
+    figure.post-figure--center svg {
       margin-left: auto;
       margin-right: auto;
     }
@@ -2036,7 +2040,8 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      figure.post-figure img {
+      figure.post-figure img,
+      figure.post-figure svg {
         max-width: 100%;
         max-height: 3.3in;
         width: auto;
