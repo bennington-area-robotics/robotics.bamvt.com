@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" role="img" aria-label="Line chart comparing a left-shifted and right-shifted custom build curve against a starter bot curve over a 24-week season. Around mid-December (weeks 13 to 14), the left-shifted custom build curve is already well ahead of the starter bot, as seen at WNEU Qualifier 1 in Massachusetts, while the right-shifted custom build curve is still behind the starter bot, as seen at the Equinox Valley Scrimmage in Vermont. An arrow shows coaching efforts pushing the custom build curve to the left.">
+  <rect width="1120" height="630" fill="#ffffff"/>
+  <defs>
+    <marker id="shift-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#405c85"/>
+    </marker>
+  </defs>
+
+  <!-- Title and subtitle -->
+  <text x="56" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="29" font-weight="700" fill="#1a2332">The build curve shifts left or right depending on the region and team.</text>
+  <text x="56" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#566376">Robot capability over one season. Illustrative shapes, not measured data.</text>
+
+  <!-- Y-axis title -->
+  <text x="88" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#566376">Robot capability (what it can do in a match)</text>
+
+  <!-- Mid-December vertical band (Weeks 13-14) -->
+  <rect x="520" y="148" width="40" height="392" fill="#eef3f9"/>
+  <line x1="540" y1="148" x2="540" y2="540" stroke="#9eb2cc" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="540" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#405c85">Mid-December (Weeks 13–14)</text>
+
+  <!-- Axes -->
+  <line x1="88" y1="148" x2="88" y2="540" stroke="#cbd4e1" stroke-width="1.5"/>
+  <line x1="88" y1="540" x2="890" y2="540" stroke="#cbd4e1" stroke-width="1.5"/>
+
+  <!-- X-axis ticks & labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#566376" text-anchor="middle">
+    <text x="88" y="564">Kickoff</text>
+    <line x1="222" y1="540" x2="222" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="222" y="564">4</text>
+    <line x1="355" y1="540" x2="355" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="355" y="564">8</text>
+    <line x1="489" y1="540" x2="489" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="489" y="564">12</text>
+    <line x1="623" y1="540" x2="623" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="623" y="564">16</text>
+    <line x1="756" y1="540" x2="756" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="756" y="564">20</text>
+    <line x1="890" y1="540" x2="890" y2="546" stroke="#cbd4e1" stroke-width="1.5"/>
+    <text x="890" y="564">24</text>
+    <text x="489" y="594" font-size="14">Weeks since kickoff</text>
+  </g>
+
+  <!-- Starter bot curve (blue) -->
+  <path d="M 96 540 C 128 415, 195 358, 320 346 C 460 335, 680 330, 890 322" fill="none" stroke="#2575e8" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Left-shifted custom build curve (solid orange) -->
+  <path d="M 88 540 C 205 534, 305 468, 398 340 C 468 244, 595 196, 890 182" fill="none" stroke="#e06526" stroke-width="3.8" stroke-linecap="round"/>
+
+  <!-- Right-shifted custom build curve (dashed orange) -->
+  <path d="M 88 540 C 295 536, 465 512, 565 442 C 642 388, 730 275, 890 236" fill="none" stroke="#c86e37" stroke-width="3.2" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+  <!-- Crossover dots -->
+  <circle cx="397" cy="341" r="6" fill="#ffffff" stroke="#1a2332" stroke-width="2.5"/>
+  <circle cx="703" cy="329" r="6" fill="#ffffff" stroke="#566376" stroke-width="2.5"/>
+
+  <!-- Mid-December observation dots -->
+  <circle cx="540" cy="237" r="6" fill="#e06526" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="540" cy="458" r="6" fill="#c86e37" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- End dots -->
+  <circle cx="890" cy="182" r="5.5" fill="#e06526"/>
+  <circle cx="890" cy="236" r="5.5" fill="#c86e37"/>
+  <circle cx="890" cy="322" r="5.5" fill="#2575e8"/>
+
+  <!-- WNEU callout (upper left of mid-Dec dot) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <line x1="533" y1="232" x2="435" y2="200" stroke="#e06526" stroke-width="1.5"/>
+    <text x="427" y="196" text-anchor="end" font-size="15" font-weight="700" fill="#1a2332">WNEU Qualifier 1 (MA, Dec 13)</text>
+    <text x="427" y="216" text-anchor="end" font-size="13.5" fill="#566376">Custom builds already ahead of starter bots</text>
+  </g>
+
+  <!-- Equinox Valley callout (lower right of mid-Dec dot) -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <line x1="548" y1="461" x2="606" y2="480" stroke="#c86e37" stroke-width="1.5"/>
+    <text x="614" y="478" font-size="15" font-weight="700" fill="#1a2332">Equinox Valley Scrimmage (VT, Dec 19)</text>
+    <text x="614" y="498" font-size="13.5" fill="#566376">Starter bots still ahead of custom builds</text>
+  </g>
+
+  <!-- Shift-left arrow in clean corridor between the two custom curves -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <line x1="714" y1="252" x2="584" y2="252" stroke="#405c85" stroke-width="2.6" marker-end="url(#shift-arrow)"/>
+    <text x="649" y="238" text-anchor="middle" font-size="14.5" font-weight="700" fill="#405c85">Shift the build curve left</text>
+    <text x="649" y="272" text-anchor="middle" font-size="13" fill="#566376">practice, shop time, parts, CAD, culture</text>
+  </g>
+
+  <!-- Crossover labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="386" y="314" text-anchor="end" font-size="13.5" font-weight="600" fill="#1a2332">Early crossover</text>
+    <text x="714" y="352" font-size="13.5" font-weight="600" fill="#566376">Late crossover</text>
+  </g>
+
+  <!-- Right-hand curve labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="905" y="179" font-size="16.5" font-weight="700" fill="#1a2332">Left-shifted custom</text>
+    <text x="905" y="198" font-size="13.5" fill="#566376">deeper, faster-moving</text>
+    <text x="905" y="214" font-size="13.5" fill="#566376">regions (e.g., MA)</text>
+
+    <text x="905" y="240" font-size="16.5" font-weight="700" fill="#1a2332">Right-shifted custom</text>
+    <text x="905" y="259" font-size="13.5" fill="#566376">smaller, younger</text>
+    <text x="905" y="275" font-size="13.5" fill="#566376">regions (e.g., VT)</text>
+
+    <text x="905" y="327" font-size="16.5" font-weight="700" fill="#1a2332">Starter bot</text>
+  </g>
+</svg>
