@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T20:55:05Z
+last_modified_at: 2026-12-20T23:31:40Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -7,7 +7,7 @@ title: "Starter bot or custom build? Reliability and the design ceiling"
 date: 2026-12-20
 slug: starter-bot-or-custom-build
 author: Peter Radocchia, Head Coach
-description: Why a custom robot only beats a starter bot if you stop changing it early enough to become reliable, with three illustrations and a BIOBUZZ event simulation.
+description: Why a custom robot only beats a starter bot if you stop changing it early enough to become reliable, with build-curve illustrations and a BIOBUZZ event simulation.
 og_image: https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png
 og_image_alt: "Freeze the design two weeks out so the robot can catch up to it: comparison of a robot with late redesigns versus a two-week design freeze."
 ---
@@ -23,7 +23,7 @@ Every season our teams argue about the same two questions: should we build the
 starter bot or design our own robot, and when do we stop changing it? My short
 answer is that a custom build does end higher, provided we stop adding to it
 early enough for the robot to become reliable. That's why we freeze the design
-two weeks before an event that matters. The three illustrations and the event
+two weeks before an event that matters. The illustrations and the event
 simulation below lay out how I think about both trade-offs (the illustrations
 show the shape of the argument, not measurements of our robots or anyone
 else's).
@@ -32,19 +32,55 @@ else's).
 
 {% include figure.html src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/1-starter-vs-custom.png" alt="Line chart of robot functionality over a 24-week season. The starter bot line rises quickly in the first weeks and then flattens. The custom build line rises slowly, crosses the starter bot line around week 14, and ends higher." caption="Illustrative shapes, not measured data." %}
 
-A starter bot is a published design a team can put together from common parts
-at the start of the season. It's driving and scoring within weeks, which gives
-drivers and programmers something real to work with right away, and then it
-plateaus as each upgrade to the starter frame adds less than the last. A custom
-build spends those same early weeks in CAD, prototypes, and rebuilds with
-little to show on the practice field, but if it actually comes together, it
-passes the starter bot around mid-season and ends with a much higher design
-ceiling (the peak theoretical performance of a given design, assuming every
-mechanism works as intended).
+The chart above plots robot capability against time over a season; I've been
+calling that curve the **build curve**. A starter bot is a published design a
+team can put together from common parts at the start of the season. It's
+driving and scoring within weeks, which gives drivers and programmers something
+real to work with right away, and then it plateaus as each upgrade to the
+starter frame adds less than the last. A custom build spends those same early
+weeks in CAD, prototypes, and rebuilds with little to show on the practice
+field, but if it actually comes together, it passes the starter bot around
+mid-season and ends with a much higher design ceiling (the peak theoretical
+performance of a given design, assuming every mechanism works as intended).
 
 That "if" does all the work. A custom build ends higher only when it's
-finished, integrated, and tuned in time for competition, and the rest of this
-post is about what happens when teams miss that window.
+finished, integrated, and tuned in time for competition.
+
+### Left-shifted and right-shifted build curves
+
+<figure class="post-figure post-figure--center">
+{% include build-curve-shift.html %}
+<figcaption>Left-shifted versus right-shifted custom build curves at mid-December. Illustrative shapes, not measured data.</figcaption>
+</figure>
+
+The crossover isn't fixed at week 14. Where a custom build curve sits depends
+heavily on the region and the program, and we saw the difference firsthand over
+one week this December. On December 13 we went to WNEU Qualifier 1 in
+Springfield, Massachusetts (week 13 after kickoff), where starter bots already
+couldn't keep up with custom builds. Six days later, on December 19, we went to
+the [Equinox Valley Scrimmage](/events/equinox-valley-scrimmage-2026/) in
+Manchester Center, Vermont, where custom builds couldn't keep up with starter
+bots.
+
+In a deeper, more competitive FTC region like Massachusetts, the custom build
+curve is shifted to the left: experienced teams move through CAD, fabrication,
+and integration early enough that custom robots have pulled ahead by
+mid-December. In a smaller region like Vermont, the custom build curve is
+shifted to the right, so starter bots still hold the edge at the same point in
+the calendar.
+
+A lot of my work as head coach is trying to shift our own build curve to the
+left, so our custom robots cross over early enough to leave real room for
+reliability work before competition. That effort is multi-dimensional: more
+hands-on building practice, stronger CAD skills, more meeting time, better
+collaboration between senior and junior members, an organized tool room so
+students can find what we have and discover what's available to build with,
+collecting [program fees](/program-fee/) early so we can fund early-season
+parts, clear procedures and policies that remove friction and raise
+accountability, and a healthy team culture backed by our
+[code of conduct](/code-of-conduct/). How all of those pieces fit together is
+a topic for a follow-up post; the rest of this one is about what happens as
+competition day approaches, wherever your build curve sits.
 
 ## The design is a ceiling, and the robot has to catch up to it
 

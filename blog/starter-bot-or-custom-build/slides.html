@@ -314,7 +314,8 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       padding: 4px 0;
     }
 
-    .graphic-frame img {
+    .graphic-frame img,
+    .graphic-frame svg {
       max-width: 100%;
       max-height: 100%;
       width: auto;
@@ -765,7 +766,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       <section class="slide slide--title active" data-title="Starter bot or custom build?" data-notes="Quick framing: we argue about starter vs custom and when to stop changing the robot every season. Goal today is to get on the same page before January so we don't repeat the Houston crunch.">
         <div class="slide-kicker">
           <span>2026–2027 BIOBUZZ · Team Discussion</span>
-          <span class="slide-num">1 / 11</span>
+          <span class="slide-num">1 / 12</span>
         </div>
         <div class="body-area">
           <h1>Starter bot or custom build?</h1>
@@ -773,7 +774,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
           <div class="title-accent"></div>
           <p class="title-meta">
             <strong>Peter Radocchia</strong>, Head Coach<br>
-            Three illustrations and an FTC event simulation on when ambition pays off, and when to stop building.
+            Build-curve illustrations and an FTC event simulation on when ambition pays off, and when to stop building.
           </p>
         </div>
         <div class="title-footer">
@@ -786,13 +787,13 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       </section>
 
       <!-- SLIDE 2: Two questions & thesis -->
-      <section class="slide" data-title="Two questions we argue every season" data-notes="Start with the short answer up front so nobody has to guess where this is going. Define 'design ceiling' right away so we share one vocabulary for the rest of the talk.">
+      <section class="slide" data-title="Two questions we argue every season" data-notes="Start with the short answer up front so nobody has to guess where this is going. Define 'build curve' and 'design ceiling' right away so we share one vocabulary for the rest of the talk.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             The setup
           </span>
-          <span class="slide-num">2 / 11</span>
+          <span class="slide-num">2 / 12</span>
         </div>
         <h2>Two questions we argue every season</h2>
         <div class="body-area">
@@ -812,30 +813,41 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
             <strong>Short answer:</strong> A custom build does end higher, provided we stop adding to it early enough for the robot to become reliable. That's why we freeze the design two weeks out.
           </div>
           <p class="def-line">
-            <strong>Design ceiling:</strong> shorthand for the peak theoretical performance of a given design, assuming every mechanism works as intended.
+            <strong>Build curve:</strong> robot capability over time across the season. &nbsp;·&nbsp; <strong>Design ceiling:</strong> peak theoretical performance of a design, assuming every mechanism works as intended.
           </p>
         </div>
       </section>
 
       <!-- SLIDE 3: Graphic 1 -->
-      <section class="slide slide--graphic" data-title="Two build curves" data-notes="Point out the crossover around mid-season. Emphasize the small grey note under 'Custom build': if it is finished, integrated, and tuned in time. Remind students these are shapes of an argument, not measured data.">
+      <section class="slide slide--graphic" data-title="Two build curves" data-notes="Introduce the term 'build curve' (capability vs time). Point out the crossover around mid-season and the small grey note under 'Custom build': if it is finished, integrated, and tuned in time. Remind students these are shapes of an argument, not measured data.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/1-starter-vs-custom.png" alt="Starter bots get going fast. Custom builds start slow and end higher.">
         </div>
         <div class="graphic-footer">
           <span><strong>The "if" does all the work:</strong> a custom build beats a starter bot only when it's finished, integrated, and tuned in time.</span>
-          <span class="slide-num">3 / 11</span>
+          <span class="slide-num">3 / 12</span>
         </div>
       </section>
 
-      <!-- SLIDE 4: Add-on vs Big Redesign -->
+      <!-- SLIDE 4: Shifted build curves -->
+      <section class="slide slide--graphic" data-title="Left-shifted and right-shifted build curves" data-notes="Contrast what we just saw in one week this December: at WNEU Qualifier 1 in Massachusetts on Dec 13 (week 13), starter bots couldn't keep up with custom builds (a left-shifted build curve). Six days later at the Equinox Valley Scrimmage in Vermont on Dec 19 (week 14), custom builds couldn't keep up with starter bots (a right-shifted build curve). A lot of our off-robot work (hands-on practice, CAD skills, meeting time, senior/junior collaboration, organizing the tool room, collecting program fees early to fund parts, clear procedures, and our code of conduct) is about shifting our build curve left. That's a multi-dimensional topic we'll unpack in a follow-up post.">
+        <div class="graphic-frame">
+          {% include build-curve-shift.html %}
+        </div>
+        <div class="graphic-footer">
+          <span><strong>Shifting our curve left:</strong> practice, CAD, shop time, senior/junior pairing, an organized tool room, early parts, clear procedures, and team culture.</span>
+          <span class="slide-num">4 / 12</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Add-on vs Big Redesign -->
       <section class="slide" data-title="Two kinds of late change" data-notes="Ask the room if they recognize the 'deceptive stretch': one clean run in the shop feels like proof the robot is ready, and on the next run nothing works. That's the exact trap a late rebuild sets.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             Ceiling vs. field performance
           </span>
-          <span class="slide-num">4 / 11</span>
+          <span class="slide-num">5 / 12</span>
         </div>
         <h2>How late changes open the gap</h2>
         <div class="body-area">
@@ -866,36 +878,36 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
       </section>
 
-      <!-- SLIDE 5: Graphic 2 -->
+      <!-- SLIDE 6: Graphic 2 -->
       <section class="slide slide--graphic" data-title="Freeze the design two weeks out" data-notes="Walk left panel vs right panel. Point out that the top of the orange band (best match) is about the same on meet day; the freeze lifts the typical match and the worst match most of all. Mention Houston honestly: students pushed the ceiling, and as head coach I didn't put up strong enough guardrails.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png" alt="Freeze the design two weeks out so the robot can catch up to it.">
         </div>
         <div class="graphic-footer">
           <span><strong>Houston lesson:</strong> late subsystem redesigns without strong enough coach guardrails left us barely ready to get on the plane.</span>
-          <span class="slide-num">5 / 11</span>
+          <span class="slide-num">6 / 12</span>
         </div>
       </section>
 
-      <!-- SLIDE 6: Graphic 3 -->
+      <!-- SLIDE 7: Graphic 3 -->
       <section class="slide slide--graphic" data-title="Same average, different robot" data-notes="Be fair to the ambitious build: point out the caveats. Against a much stronger opponent (bar above 70), only the ambitious build has a shot. Head-to-head at the same average, ambitious wins slightly more single matches. But giving both builds the same average is already generous to an unfinished redesign.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/3-steady-vs-ambitious.png" alt="Same average score. The steady build is the one you can count on.">
         </div>
         <div class="graphic-footer">
           <span><strong>Two honest caveats:</strong> if the bar is above 70, only the ambitious build can clear it; and at the same average, it wins slightly more 1-on-1 matches.</span>
-          <span class="slide-num">6 / 11</span>
+          <span class="slide-num">7 / 12</span>
         </div>
       </section>
 
-      <!-- SLIDE 7: Qualifiers -->
+      <!-- SLIDE 8: Qualifiers -->
       <section class="slide" data-title="Qualifiers and ranking points" data-notes="Walk the three rows of the 16-team BIOBUZZ simulation (about the size of Southern Vermont Qualifier). Highlight that when we fail we still win 29% by luck (partner carries or opponents fail worse), just like INTO THE DEEP qualifiers. Targets don't care about opponents: nearly half the lost RP is missed targets. SWARM RP caps at 13 pts per robot (3 leave + 5 auto park + 5 teleop park), so both robots must contribute.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             BIOBUZZ Event Simulation · 16 teams
           </span>
-          <span class="slide-num">7 / 11</span>
+          <span class="slide-num">8 / 12</span>
         </div>
         <h2>In qualifiers, luck can give back a win, not a ranking point</h2>
         <div class="body-area">
@@ -949,14 +961,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
       </section>
 
-      <!-- SLIDE 8: Playoffs -->
+      <!-- SLIDE 9: Playoffs -->
       <section class="slide" data-title="Playoffs: failures compound" data-notes="No backup teams in FTC playoffs; two losses and you're out. Going from 1-in-20 to 6-in-20 failures costs half a qualifier win and roughly halves event win odds (58% to 28%). Mention the INTO THE DEEP Vermont Championship story: lucky timing when our crash and our partner's failure landed in different matches. Then pre-empt the counterargument: even at the exact same 93-point average, steady still beats ambitious near the top (50% vs 41%).">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             BIOBUZZ Event Simulation · 4 alliances, double elimination
           </span>
-          <span class="slide-num">8 / 11</span>
+          <span class="slide-num">9 / 12</span>
         </div>
         <h2>In playoffs, failures compound</h2>
         <div class="body-area">
@@ -1003,14 +1015,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
       </section>
 
-      <!-- SLIDE 9: Real life is harder -->
+      <!-- SLIDE 10: Real life is harder -->
       <section class="slide" data-title="Why real life is harder than the sim" data-notes="Be candid about what the simulation misses. In Houston we went 0-10: in the matches we could win, the robot failed; in the matches we couldn't win, it worked. The sim almost never produces 0-10 because it rolls dice independently. Real failures cluster: venue lighting broke our vision every single match on Thursday until we fixed it Friday morning.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             What the simulation leaves out
           </span>
-          <span class="slide-num">9 / 11</span>
+          <span class="slide-num">10 / 12</span>
         </div>
         <h2>Real failures cluster</h2>
         <div class="body-area">
@@ -1034,14 +1046,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
       </section>
 
-      <!-- SLIDE 10: What this means for our teams -->
+      <!-- SLIDE 11: What this means for our teams -->
       <section class="slide" data-title="What this means for our teams" data-notes="Make clear this is NOT anti-ambition. We want strong custom builds; we just need ambition to stop on a schedule. Emphasize reciprocity: coaches are committing to holding the freeze line and helping cut scope early, not just handing down rules to students.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             2026–2027 BIOBUZZ Plan
           </span>
-          <span class="slide-num">10 / 11</span>
+          <span class="slide-num">11 / 12</span>
         </div>
         <h2>What this means for our teams</h2>
         <div class="body-area">
@@ -1084,14 +1096,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
       </section>
 
-      <!-- SLIDE 11: Team Discussion -->
+      <!-- SLIDE 12: Team Discussion -->
       <section class="slide" data-title="Questions for our teams" data-notes="Leave this slide up while talking with Cookie Clickers and Bolts & Biscuits. Invite pushback on the simulation assumptions too: the script is on the blog post so any student can change the numbers and test their own argument.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
             Discussion
           </span>
-          <span class="slide-num">11 / 11</span>
+          <span class="slide-num">12 / 12</span>
         </div>
         <h2>Where are our robots right now?</h2>
         <div class="body-area">
@@ -1143,7 +1155,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
     <div class="controls-group">
       <a class="ctrl-btn" href="/blog/starter-bot-or-custom-build/">&larr; Article</a>
       <button class="ctrl-btn" id="btn-prev" type="button" title="Previous slide (&larr;)">&lsaquo; Prev</button>
-      <span id="counter" style="min-width: 56px; text-align: center; font-variant-numeric: tabular-nums;">1 / 11</span>
+      <span id="counter" style="min-width: 56px; text-align: center; font-variant-numeric: tabular-nums;">1 / 12</span>
       <button class="ctrl-btn" id="btn-next" type="button" title="Next slide (&rarr; or Space)">Next &rsaquo;</button>
     </div>
     <div class="controls-group">
