@@ -1,17 +1,20 @@
 ---
-last_modified_at: 2026-12-20T19:24:31Z
+last_modified_at: 2026-12-20T19:35:53Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
-title: "Why we freeze the design two weeks out"
+title: "Starter bot or custom build? Reliability and the design ceiling"
 date: 2026-12-20
-slug: raise-the-floor
+slug: starter-bot-or-custom-build
 author: Peter Radocchia, Head Coach
 description: Three illustrations and a small simulation on starter bots, custom builds, the two-week design freeze, and why a robot that works in every match does better over a whole FTC event.
 og_image: https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png
 ---
 
-# Why we freeze the design two weeks out
+# Starter bot or custom build?
+
+Reliability and the design ceiling
+{: .post-subtitle}
 
 *By {{ page.author }}*
 
@@ -24,7 +27,7 @@ simulation below lay out how I think about both trade-offs (the illustrations
 show the shape of the argument, not measurements of our robots or anyone
 else's).
 
-## Starter bot or custom build
+## Two build curves
 
 {% include figure.html src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/1-starter-vs-custom.png" alt="Line chart of robot functionality over a 24-week season. The starter bot line rises quickly in the first weeks and then flattens. The custom build line rises slowly, crosses the starter bot line around week 14, and ends higher." caption="Illustrative shapes, not measured data." %}
 
@@ -34,7 +37,9 @@ drivers and programmers something real to work with right away, and then it
 plateaus as each upgrade to the starter frame adds less than the last. A custom
 build spends those same early weeks in CAD, prototypes, and rebuilds with
 little to show on the practice field, but if it actually comes together, it
-passes the starter bot around mid-season and ends with a much higher ceiling.
+passes the starter bot around mid-season and ends with a much higher design
+ceiling (the peak theoretical performance of a given design, assuming every
+mechanism works as intended).
 
 That "if" does all the work. A custom build ends higher only when it's
 finished, integrated, and tuned in time for competition, and the rest of this
@@ -44,8 +49,8 @@ post is about what happens when teams miss that window.
 
 {% include figure.html src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png" alt="Two panels showing the six weeks before a meet. Each has a stepped line for the design ceiling, an orange line for the typical match, and a shaded band from worst match to best match. In the left panel the team makes a big redesign ten days before the meet, and on meet day the typical match is far below the ceiling with a very wide band. In the right panel the team freezes the design two weeks out, and on meet day the typical match is close to the ceiling with a narrower band." caption="The same robot in the six weeks before a meet, with and without a design freeze. Illustrative shapes, not measured data." %}
 
-A design sets what the robot could do if every mechanism worked every time,
-which is rarely what happens on the field. New hardware works only part of the
+That design ceiling sets what the robot could do in theory if every mechanism
+worked every time, which is rarely what happens on the field. New hardware works only part of the
 time, and the code tying subsystems together hasn't been tuned yet. Two kinds
 of late change open that gap in different ways. A small add-on raises the
 ceiling a little and makes the robot slightly worse the same day: the new part
@@ -238,8 +243,8 @@ season:
 ## Run it yourself
 
 The simulation is a single file with no dependencies:
-[event-sim.mjs](/blog/raise-the-floor/event-sim.mjs)
-([view on GitHub](https://github.com/bennington-area-robotics/robotics.bamvt.com/blob/main/blog/raise-the-floor/event-sim.mjs){:target="_blank"}).
+[event-sim.mjs](/blog/starter-bot-or-custom-build/event-sim.mjs)
+([view on GitHub](https://github.com/bennington-area-robotics/robotics.bamvt.com/blob/main/blog/starter-bot-or-custom-build/event-sim.mjs){:target="_blank"}).
 Install [Node.js](https://nodejs.org/){:target="_blank"}, then run:
 
 ```
