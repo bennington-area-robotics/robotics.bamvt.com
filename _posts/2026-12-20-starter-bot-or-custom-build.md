@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T19:43:11Z
+last_modified_at: 2026-12-20T20:55:05Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -17,7 +17,7 @@ og_image_alt: "Freeze the design two weeks out so the robot can catch up to it: 
 Reliability and the design ceiling
 {: .post-subtitle}
 
-*By {{ page.author }}*
+*By {{ page.author }}* · [Slide deck](/blog/starter-bot-or-custom-build/slides.html)
 
 Every season our teams argue about the same two questions: should we build the
 starter bot or design our own robot, and when do we stop changing it? My short

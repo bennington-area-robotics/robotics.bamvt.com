@@ -1,0 +1,1323 @@
+---
+layout: null
+sitemap: false
+noindex: true
+title: "Starter bot or custom build? (Slides)"
+permalink: /blog/starter-bot-or-custom-build/slides.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Starter bot or custom build? (Slides) | Bennington Area Robotics</title>
+  <link rel="icon" type="image/png" href="https://assets.bamvt.com/robotics.bamvt.com/images/chip-32x32-round.png">
+  <style>
+    :root {
+      --bg-outer: #16202e;
+      --slide-bg: #ffffff;
+      --ink: #1a2332;
+      --muted: #566376;
+      --blue: #405c85;
+      --blue-soft: #eef3f9;
+      --blue-mid: #6d87b8;
+      --orange: #e06526;
+      --orange-soft: #fdf2ec;
+      --border: #d9e1ec;
+      --slide-w: 1280px;
+      --slide-h: 720px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scaled 16:9 presentation viewport */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 16px 56px;
+    }
+
+    body.is-fullscreen .viewport {
+      padding: 0;
+    }
+
+    .stage-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      transform-origin: center center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--slide-bg);
+    }
+
+    body.is-fullscreen .stage-wrap {
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: var(--slide-w);
+      height: var(--slide-h);
+      background: var(--slide-bg);
+      padding: 56px 72px 52px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide--graphic {
+      padding: 28px 44px 30px;
+    }
+
+    /* Top slide bar */
+    .slide-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-kicker-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    .slide-num {
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 64px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 42px;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--blue);
+      font-weight: 500;
+      margin-top: 16px;
+    }
+
+    .lead {
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .body-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Title slide */
+    .slide--title {
+      background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%);
+      padding: 64px 84px 56px;
+    }
+
+    .title-accent {
+      width: 88px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 3px;
+      margin: 28px 0 24px;
+    }
+
+    .title-meta {
+      font-size: 22px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .title-meta strong {
+      color: var(--ink);
+    }
+
+    .title-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px solid var(--border);
+      padding-top: 20px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .title-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 21px;
+    }
+
+    .title-brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+    }
+
+    /* Cards & grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #f8fafd;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card--blue {
+      border-top: 6px solid var(--blue);
+    }
+
+    .card--orange {
+      border-top: 6px solid var(--orange);
+      background: #fffaf7;
+    }
+
+    .card-label {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .card--orange .card-label {
+      color: var(--orange);
+    }
+
+    .card h3 {
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .card p,
+    .card li {
+      font-size: 22px;
+      line-height: 1.4;
+      color: #2b3749;
+    }
+
+    .card ul {
+      padding-left: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Callout strips */
+    .callout {
+      margin-top: 22px;
+      padding: 20px 28px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      border-left: 6px solid var(--blue);
+      font-size: 22px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .callout--orange {
+      background: var(--orange-soft);
+      border-left-color: var(--orange);
+    }
+
+    .callout strong {
+      color: var(--ink);
+    }
+
+    .def-line {
+      margin-top: 14px;
+      font-size: 20px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .def-line strong {
+      color: var(--ink);
+    }
+
+    /* Full-bleed graphic slides */
+    .graphic-frame {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .graphic-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .graphic-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 20px;
+      line-height: 1.35;
+      color: #2b3749;
+    }
+
+    .graphic-footer strong {
+      color: var(--ink);
+    }
+
+    .graphic-footer .slide-num {
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    /* Tables */
+    table.sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 22px;
+      margin: 6px 0 0;
+    }
+
+    table.sim-table th {
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 19px;
+    }
+
+    table.sim-table th.num,
+    table.sim-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.sim-table td {
+      padding: 15px 18px;
+      border-bottom: 1.5px solid var(--border);
+      color: var(--ink);
+    }
+
+    table.sim-table tbody tr:nth-child(even) {
+      background: #f6f9fc;
+    }
+
+    table.sim-table tr.row-warn td {
+      background: #fff4ee;
+      font-weight: 600;
+    }
+
+    table.sim-table tr.row-good td {
+      background: #eef6f0;
+      font-weight: 600;
+    }
+
+    .table-sub {
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Date banner tiles for freeze slide */
+    .date-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .date-tile {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 20px 26px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+    }
+
+    .date-badge {
+      background: white;
+      color: var(--blue);
+      border-radius: 8px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 112px;
+      flex-shrink: 0;
+    }
+
+    .date-badge-month {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .date-badge-day {
+      display: block;
+      font-size: 38px;
+      line-height: 1.05;
+      font-weight: 800;
+    }
+
+    .date-info-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .date-info-sub {
+      font-size: 18px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    /* Numbered commitment / discussion rows */
+    .point-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .point-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 16px 22px;
+      background: #f8fafd;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 22px;
+      line-height: 1.38;
+      color: #243041;
+    }
+
+    .point-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .point-list--orange .point-num {
+      background: var(--orange);
+    }
+
+    .point-list li strong {
+      color: var(--ink);
+    }
+
+    /* Stat callouts */
+    .stat-big {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+    }
+
+    .card--orange .stat-big {
+      color: var(--orange);
+    }
+
+    /* Footer inside non-title slides */
+    .slide-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* Bottom control bar */
+    .controls {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46px;
+      background: rgba(15, 22, 33, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      color: #dce4ef;
+      font-size: 14px;
+      z-index: 40;
+      transition: opacity 0.2s ease;
+    }
+
+    body.is-fullscreen .controls {
+      opacity: 0;
+    }
+
+    body.is-fullscreen .controls:hover,
+    body.is-fullscreen.show-controls .controls {
+      opacity: 1;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef3fa;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 5px;
+      padding: 5px 12px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--blue-mid);
+      border-color: var(--blue-mid);
+      color: white;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        padding: 0 10px;
+        font-size: 13px;
+        gap: 6px;
+        overflow-x: auto;
+      }
+      .controls-group {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .ctrl-btn {
+        padding: 5px 9px;
+        white-space: nowrap;
+      }
+      #btn-fs {
+        display: none;
+      }
+    }
+
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 46px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      z-index: 41;
+    }
+
+    body.is-fullscreen .progress-track {
+      bottom: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--orange);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Speaker notes drawer */
+    .notes-drawer {
+      position: fixed;
+      left: 24px;
+      right: 24px;
+      bottom: 58px;
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(15, 22, 33, 0.96);
+      color: #edf2f8;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 16px 22px;
+      font-size: 16px;
+      line-height: 1.5;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3a172;
+      margin-bottom: 6px;
+    }
+
+    /* Slide grid overview */
+    .overview {
+      position: fixed;
+      inset: 0 0 46px 0;
+      background: rgba(15, 22, 33, 0.96);
+      z-index: 45;
+      overflow-y: auto;
+      padding: 28px 36px;
+      display: none;
+    }
+
+    .overview.open {
+      display: block;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .overview-item {
+      background: #223044;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 16px 18px;
+      text-align: left;
+      color: #eef3fa;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .overview-item:hover {
+      border-color: var(--blue-mid);
+    }
+
+    .overview-item.current {
+      border-color: var(--orange);
+      background: #283850;
+    }
+
+    .overview-item-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #9bb1cf;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .overview-item-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Print: one clean landscape slide per page */
+    @media print {
+      @page {
+        size: letter landscape;
+        margin: 0;
+      }
+      html, body {
+        height: auto;
+        width: auto;
+        overflow: visible;
+        background: white;
+      }
+      .controls,
+      .progress-track,
+      .notes-drawer,
+      .overview {
+        display: none !important;
+      }
+      .viewport {
+        position: static;
+        display: block;
+        padding: 0;
+      }
+      .stage-wrap {
+        width: auto;
+        height: auto;
+        transform: none !important;
+        box-shadow: none;
+        border-radius: 0;
+        overflow: visible;
+      }
+      .slide {
+        position: relative;
+        display: flex !important;
+        width: 11in;
+        height: 8.5in;
+        padding: 0.55in 0.65in 0.5in;
+        break-after: page;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage-wrap" id="stage">
+
+      <!-- SLIDE 1: Title -->
+      <section class="slide slide--title active" data-title="Starter bot or custom build?" data-notes="Quick framing: we argue about starter vs custom and when to stop changing the robot every season. Goal today is to get on the same page before January so we don't repeat the Houston crunch.">
+        <div class="slide-kicker">
+          <span>2026–2027 BIOBUZZ · Team Discussion</span>
+          <span class="slide-num">1 / 11</span>
+        </div>
+        <div class="body-area">
+          <h1>Starter bot or custom build?</h1>
+          <p class="subtitle">Reliability and the design ceiling</p>
+          <div class="title-accent"></div>
+          <p class="title-meta">
+            <strong>Peter Radocchia</strong>, Head Coach<br>
+            Three illustrations and an FTC event simulation on when ambition pays off, and when to stop building.
+          </p>
+        </div>
+        <div class="title-footer">
+          <span class="title-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            Bennington Area Robotics
+          </span>
+          <span>robotics.bamvt.com/blog/starter-bot-or-custom-build/</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Two questions & thesis -->
+      <section class="slide" data-title="Two questions we argue every season" data-notes="Start with the short answer up front so nobody has to guess where this is going. Define 'design ceiling' right away so we share one vocabulary for the rest of the talk.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            The setup
+          </span>
+          <span class="slide-num">2 / 11</span>
+        </div>
+        <h2>Two questions we argue every season</h2>
+        <div class="body-area">
+          <div class="grid-2">
+            <div class="card card--blue">
+              <span class="card-label">Question 1</span>
+              <h3>Starter bot or custom build?</h3>
+              <p>A starter bot drives and scores in weeks, then plateaus. A custom build takes longer to reach the field, with a much higher ceiling.</p>
+            </div>
+            <div class="card card--orange">
+              <span class="card-label">Question 2</span>
+              <h3>When do we stop changing it?</h3>
+              <p>Adding features late raises what the robot could do on paper while dropping what it actually does on match day.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Short answer:</strong> A custom build does end higher, provided we stop adding to it early enough for the robot to become reliable. That's why we freeze the design two weeks out.
+          </div>
+          <p class="def-line">
+            <strong>Design ceiling:</strong> shorthand for the peak theoretical performance of a given design, assuming every mechanism works as intended.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Graphic 1 -->
+      <section class="slide slide--graphic" data-title="Two build curves" data-notes="Point out the crossover around mid-season. Emphasize the small grey note under 'Custom build': if it is finished, integrated, and tuned in time. Remind students these are shapes of an argument, not measured data.">
+        <div class="graphic-frame">
+          <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/1-starter-vs-custom.png" alt="Starter bots get going fast. Custom builds start slow and end higher.">
+        </div>
+        <div class="graphic-footer">
+          <span><strong>The "if" does all the work:</strong> a custom build beats a starter bot only when it's finished, integrated, and tuned in time.</span>
+          <span class="slide-num">3 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Add-on vs Big Redesign -->
+      <section class="slide" data-title="Two kinds of late change" data-notes="Ask the room if they recognize the 'deceptive stretch': one clean run in the shop feels like proof the robot is ready, and on the next run nothing works. That's the exact trap a late rebuild sets.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            Ceiling vs. field performance
+          </span>
+          <span class="slide-num">4 / 11</span>
+        </div>
+        <h2>How late changes open the gap</h2>
+        <div class="body-area">
+          <div class="grid-2">
+            <div class="card card--blue">
+              <span class="card-label">Small add-on</span>
+              <h3>Raises the ceiling a little</h3>
+              <ul>
+                <li>Makes the robot slightly worse the same day.</li>
+                <li>The new part barely works yet and disturbs mechanisms that already worked.</li>
+                <li>Best match barely moves; worst match drops.</li>
+              </ul>
+            </div>
+            <div class="card card--orange">
+              <span class="card-label">Big redesign</span>
+              <h3>Raises the ceiling a lot</h3>
+              <ul>
+                <li>Drops the robot to near zero for days (at least everyone knows it's broken).</li>
+                <li><strong>The deceptive stretch:</strong> a week later, mechanisms work half the time.</li>
+                <li>One clean run in the shop looks like "ready"; the next run does almost nothing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>Next: what those changes look like in the six weeks before a meet.</span>
+          <span>Bennington Area Robotics</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Graphic 2 -->
+      <section class="slide slide--graphic" data-title="Freeze the design two weeks out" data-notes="Walk left panel vs right panel. Point out that the top of the orange band (best match) is about the same on meet day; the freeze lifts the typical match and the worst match most of all. Mention Houston honestly: students pushed the ceiling, and as head coach I didn't put up strong enough guardrails.">
+        <div class="graphic-frame">
+          <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png" alt="Freeze the design two weeks out so the robot can catch up to it.">
+        </div>
+        <div class="graphic-footer">
+          <span><strong>Houston lesson:</strong> late subsystem redesigns without strong enough coach guardrails left us barely ready to get on the plane.</span>
+          <span class="slide-num">5 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Graphic 3 -->
+      <section class="slide slide--graphic" data-title="Same average, different robot" data-notes="Be fair to the ambitious build: point out the caveats. Against a much stronger opponent (bar above 70), only the ambitious build has a shot. Head-to-head at the same average, ambitious wins slightly more single matches. But giving both builds the same average is already generous to an unfinished redesign.">
+        <div class="graphic-frame">
+          <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/3-steady-vs-ambitious.png" alt="Same average score. The steady build is the one you can count on.">
+        </div>
+        <div class="graphic-footer">
+          <span><strong>Two honest caveats:</strong> if the bar is above 70, only the ambitious build can clear it; and at the same average, it wins slightly more 1-on-1 matches.</span>
+          <span class="slide-num">6 / 11</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Qualifiers -->
+      <section class="slide" data-title="Qualifiers and ranking points" data-notes="Walk the three rows of the 16-team BIOBUZZ simulation (about the size of Southern Vermont Qualifier). Highlight that when we fail we still win 29% by luck (partner carries or opponents fail worse), just like INTO THE DEEP qualifiers. Targets don't care about opponents: nearly half the lost RP is missed targets. SWARM RP caps at 13 pts per robot (3 leave + 5 auto park + 5 teleop park), so both robots must contribute.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            BIOBUZZ Event Simulation · 16 teams
+          </span>
+          <span class="slide-num">7 / 11</span>
+        </div>
+        <h2>In qualifiers, luck can give back a win, not a ranking point</h2>
+        <div class="body-area">
+          <p class="table-sub">One qualifier match (near the top of a 16-team field; our robot fails 15% of matches)</p>
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th>In one qualifier</th>
+                <th class="num">Alliance wins</th>
+                <th class="num">SWARM RP</th>
+                <th class="num">4 tips</th>
+                <th class="num">7 tips</th>
+                <th class="num">Ranking pts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-good">
+                <td>Our robot worked</td>
+                <td class="num">77%</td>
+                <td class="num">83%</td>
+                <td class="num">84%</td>
+                <td class="num">23%</td>
+                <td class="num">4.2</td>
+              </tr>
+              <tr class="row-warn">
+                <td>Our robot failed</td>
+                <td class="num">29%</td>
+                <td class="num">34%</td>
+                <td class="num">23%</td>
+                <td class="num">1%</td>
+                <td class="num">1.5</td>
+              </tr>
+              <tr>
+                <td>Our robot worked, partner's failed</td>
+                <td class="num">54%</td>
+                <td class="num">42%</td>
+                <td class="num">64%</td>
+                <td class="num">2%</td>
+                <td class="num">2.7</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="grid-2" style="margin-top: 20px;">
+            <div class="callout" style="margin-top: 0;">
+              <strong>Nearly half of lost RP is missed targets.</strong> An opponent's bad match can hand you a win, but never gives you 4 tips or 16 parking points.
+            </div>
+            <div class="callout callout--orange" style="margin-top: 0;">
+              <strong>SWARM RP is a reliability check:</strong> one robot can earn at most 13 of 16 points (3 + 5 + 5), so both robots have to contribute.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Playoffs -->
+      <section class="slide" data-title="Playoffs: failures compound" data-notes="No backup teams in FTC playoffs; two losses and you're out. Going from 1-in-20 to 6-in-20 failures costs half a qualifier win and roughly halves event win odds (58% to 28%). Mention the INTO THE DEEP Vermont Championship story: lucky timing when our crash and our partner's failure landed in different matches. Then pre-empt the counterargument: even at the exact same 93-point average, steady still beats ambitious near the top (50% vs 41%).">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            BIOBUZZ Event Simulation · 4 alliances, double elimination
+          </span>
+          <span class="slide-num">8 / 11</span>
+        </div>
+        <h2>In playoffs, failures compound</h2>
+        <div class="body-area">
+          <p class="table-sub">Both robots play every match, no backup teams, two losses and you're out.</p>
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th>Robot fails in</th>
+                <th class="num">Qualifier wins (of 5)</th>
+                <th class="num">Reaches playoffs</th>
+                <th class="num">Wins the event</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-good">
+                <td>1 match in 20 (5%)</td>
+                <td class="num">3.7</td>
+                <td class="num">99%</td>
+                <td class="num">58%</td>
+              </tr>
+              <tr>
+                <td>3 matches in 20 (15%)</td>
+                <td class="num">3.5</td>
+                <td class="num">96%</td>
+                <td class="num">46%</td>
+              </tr>
+              <tr class="row-warn">
+                <td>6 matches in 20 (30%)</td>
+                <td class="num">3.1</td>
+                <td class="num">85%</td>
+                <td class="num">28%</td>
+              </tr>
+              <tr>
+                <td>9 matches in 20 (45%)</td>
+                <td class="num">2.8</td>
+                <td class="num">67%</td>
+                <td class="num">14%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout">
+            <strong>Even at the exact same average score (93 pts):</strong> a steady build (3% fail) still beats an ambitious build (+1 hive, 30% fail) on ranking score (<strong>3.88 vs 3.65</strong>), playoffs (<strong>99% vs 91%</strong>), and event wins (<strong>50% vs 41%</strong>).
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Real life is harder -->
+      <section class="slide" data-title="Why real life is harder than the sim" data-notes="Be candid about what the simulation misses. In Houston we went 0-10: in the matches we could win, the robot failed; in the matches we couldn't win, it worked. The sim almost never produces 0-10 because it rolls dice independently. Real failures cluster: venue lighting broke our vision every single match on Thursday until we fixed it Friday morning.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            What the simulation leaves out
+          </span>
+          <span class="slide-num">9 / 11</span>
+        </div>
+        <h2>Real failures cluster</h2>
+        <div class="body-area">
+          <div class="grid-2">
+            <div class="card card--blue">
+              <span class="card-label">In the simulation</span>
+              <div class="stat-big">&lt; 3%</div>
+              <p>Chance a deep underdog goes winless over 10 qualifiers, even failing 9 matches in 20 (3.1 wins vs 3.9 at 1 in 20).</p>
+              <p style="color: var(--muted); font-size: 19px;">The script treats each failure as an independent roll of the dice.</p>
+            </div>
+            <div class="card card--orange">
+              <span class="card-label">At FIRST Championship (Houston)</span>
+              <div class="stat-big">0 – 10</div>
+              <p>Venue lighting threw off our vision system every match until we diagnosed and recalibrated it, costing us a full day.</p>
+              <p style="color: var(--muted); font-size: 19px;">Real bugs stay broken until someone finds them in the pits.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Honest limits:</strong> every robot in the script is invented (no defense, fouls, strategy, or alliance declines). A simulation can show why reliability pays, but it can't tell us how to build a reliable robot.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: What this means for our teams -->
+      <section class="slide" data-title="What this means for our teams" data-notes="Make clear this is NOT anti-ambition. We want strong custom builds; we just need ambition to stop on a schedule. Emphasize reciprocity: coaches are committing to holding the freeze line and helping cut scope early, not just handing down rules to students.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            2026–2027 BIOBUZZ Plan
+          </span>
+          <span class="slide-num">10 / 11</span>
+        </div>
+        <h2>What this means for our teams</h2>
+        <div class="body-area">
+          <div class="date-grid">
+            <div class="date-tile">
+              <div class="date-badge">
+                <span class="date-badge-month">Jan</span>
+                <span class="date-badge-day">9</span>
+              </div>
+              <div>
+                <div class="date-info-title">SoVT Qualifier freeze</div>
+                <div class="date-info-sub">Two weeks before Saturday, Jan 23</div>
+              </div>
+            </div>
+            <div class="date-tile">
+              <div class="date-badge">
+                <span class="date-badge-month">Feb</span>
+                <span class="date-badge-day">20</span>
+              </div>
+              <div>
+                <div class="date-info-title">Vermont Championship freeze</div>
+                <div class="date-info-sub">Two weeks before Saturday, Mar 6</div>
+              </div>
+            </div>
+          </div>
+          <ul class="point-list">
+            <li>
+              <span class="point-num">1</span>
+              <span><strong>Big redesigns go early,</strong> while there's time to recover. Coaches will work with each team to cut scope before a late rebuild puts an event at risk.</span>
+            </li>
+            <li>
+              <span class="point-num">2</span>
+              <span><strong>Coaches hold the freeze line</strong> and protect those final two weeks for tuning, reliability fixes, and driver practice.</span>
+            </li>
+            <li>
+              <span class="point-num">3</span>
+              <span><strong>In practice, watch the worst run, not the best one.</strong> One clean run shows the ceiling; five straight clean runs show the floor.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Team Discussion -->
+      <section class="slide" data-title="Questions for our teams" data-notes="Leave this slide up while talking with Cookie Clickers and Bolts & Biscuits. Invite pushback on the simulation assumptions too: the script is on the blog post so any student can change the numbers and test their own argument.">
+        <div class="slide-kicker">
+          <span class="slide-kicker-brand">
+            <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
+            Discussion
+          </span>
+          <span class="slide-num">11 / 11</span>
+        </div>
+        <h2>Where are our robots right now?</h2>
+        <div class="body-area">
+          <ul class="point-list point-list--orange">
+            <li>
+              <span class="point-num">1</span>
+              <span><strong>Where is each robot on the curve today,</strong> and which mechanisms aren't yet working 9 runs out of 10?</span>
+            </li>
+            <li>
+              <span class="point-num">2</span>
+              <span><strong>What changes have to land before January 9,</strong> and what should we cut or hold until after the Southern Vermont Qualifier?</span>
+            </li>
+            <li>
+              <span class="point-num">3</span>
+              <span><strong>How do we measure our floor in practice</strong> (five straight clean runs) instead of stopping after the first good one?</span>
+            </li>
+          </ul>
+          <div class="callout" style="margin-top: 24px;">
+            <strong>Test the assumptions yourself:</strong> full post and runnable Node.js simulation at <strong>robotics.bamvt.com/blog/starter-bot-or-custom-build/</strong>
+          </div>
+        </div>
+        <div class="slide-foot">
+          <span>18650 Cookie Clickers · 32473 Bennington Bolts and Biscuits</span>
+          <span>Bennington Area Robotics</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Speaker notes drawer -->
+  <aside class="notes-drawer" id="notes-drawer" aria-live="polite">
+    <div class="notes-label">Speaker notes (press S to hide)</div>
+    <div id="notes-text"></div>
+  </aside>
+
+  <!-- Grid overview -->
+  <div class="overview" id="overview" role="dialog" aria-label="Slide overview">
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <!-- Bottom controls -->
+  <nav class="controls" aria-label="Slideshow controls">
+    <div class="controls-group">
+      <a class="ctrl-btn" href="/blog/starter-bot-or-custom-build/">&larr; Article</a>
+      <button class="ctrl-btn" id="btn-prev" type="button" title="Previous slide (&larr;)">&lsaquo; Prev</button>
+      <span id="counter" style="min-width: 56px; text-align: center; font-variant-numeric: tabular-nums;">1 / 11</span>
+      <button class="ctrl-btn" id="btn-next" type="button" title="Next slide (&rarr; or Space)">Next &rsaquo;</button>
+    </div>
+    <div class="controls-group">
+      <button class="ctrl-btn" id="btn-overview" type="button" aria-pressed="false" title="All slides (G)">Slides</button>
+      <button class="ctrl-btn" id="btn-notes" type="button" aria-pressed="false" title="Speaker notes (S)">Notes</button>
+      <button class="ctrl-btn" id="btn-fs" type="button" aria-pressed="false" title="Fullscreen (F)">Fullscreen</button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      var slides = Array.from(document.querySelectorAll('.slide'));
+      var stage = document.getElementById('stage');
+      var viewport = document.getElementById('viewport');
+      var counter = document.getElementById('counter');
+      var progress = document.getElementById('progress-fill');
+      var notesDrawer = document.getElementById('notes-drawer');
+      var notesText = document.getElementById('notes-text');
+      var overview = document.getElementById('overview');
+      var overviewGrid = document.getElementById('overview-grid');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+      var btnOverview = document.getElementById('btn-overview');
+      var btnNotes = document.getElementById('btn-notes');
+      var btnFs = document.getElementById('btn-fs');
+      var idx = 0;
+
+      // Build overview grid
+      slides.forEach(function (slide, i) {
+        var item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'overview-item';
+        item.innerHTML =
+          '<div class="overview-item-num">Slide ' + (i + 1) + '</div>' +
+          '<div class="overview-item-title"></div>';
+        item.querySelector('.overview-item-title').textContent = slide.dataset.title || ('Slide ' + (i + 1));
+        item.addEventListener('click', function () {
+          show(i);
+          toggleOverview(false);
+        });
+        overviewGrid.appendChild(item);
+      });
+
+      function scaleStage() {
+        var style = getComputedStyle(viewport);
+        var availW = viewport.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        var availH = viewport.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        var scale = Math.min(availW / 1280, availH / 720);
+        stage.style.transform = 'scale(' + Math.max(0.1, scale) + ')';
+      }
+
+      function show(n) {
+        idx = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === idx); });
+        counter.textContent = (idx + 1) + ' / ' + slides.length;
+        progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+        notesText.textContent = slides[idx].dataset.notes || '';
+        Array.from(overviewGrid.children).forEach(function (el, i) {
+          el.classList.toggle('current', i === idx);
+        });
+        if (history.replaceState) {
+          history.replaceState(null, '', '#' + (idx + 1));
+        }
+      }
+
+      function toggleOverview(force) {
+        var next = typeof force === 'boolean' ? force : !overview.classList.contains('open');
+        overview.classList.toggle('open', next);
+        btnOverview.setAttribute('aria-pressed', String(next));
+      }
+
+      function toggleNotes(force) {
+        var next = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+        notesDrawer.classList.toggle('open', next);
+        btnNotes.setAttribute('aria-pressed', String(next));
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      }
+
+      document.addEventListener('fullscreenchange', function () {
+        var active = Boolean(document.fullscreenElement);
+        document.body.classList.toggle('is-fullscreen', active);
+        btnFs.setAttribute('aria-pressed', String(active));
+        setTimeout(scaleStage, 20);
+      });
+
+      function onControlClick(fn) {
+        return function (e) {
+          fn();
+          if (e.detail > 0) this.blur();
+        };
+      }
+
+      btnPrev.addEventListener('click', onControlClick(function () { show(idx - 1); }));
+      btnNext.addEventListener('click', onControlClick(function () { show(idx + 1); }));
+      btnOverview.addEventListener('click', onControlClick(function () { toggleOverview(); }));
+      btnNotes.addEventListener('click', onControlClick(function () { toggleNotes(); }));
+      btnFs.addEventListener('click', onControlClick(toggleFullscreen));
+
+      document.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'Escape') {
+          toggleOverview(false);
+          toggleNotes(false);
+          return;
+        }
+        if (e.target && e.target.closest('a, button, input, textarea, select, [contenteditable], [role="button"]')) {
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+          if (overview.classList.contains('open')) return;
+          e.preventDefault();
+          show(idx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+          if (overview.classList.contains('open')) return;
+          e.preventDefault();
+          show(idx - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          show(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          show(slides.length - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.key === 'g' || e.key === 'G' || e.key === 'o' || e.key === 'O') {
+          e.preventDefault();
+          toggleOverview();
+        } else if (e.key === 's' || e.key === 'S' || e.key === 'n' || e.key === 'N') {
+          e.preventDefault();
+          toggleNotes();
+        }
+      });
+
+      // Touch swipe navigation
+      var touchX = null;
+      viewport.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) touchX = e.touches[0].clientX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      // Brief mouse movement reveals controls in fullscreen
+      var hideTimer = null;
+      document.addEventListener('mousemove', function () {
+        if (!document.body.classList.contains('is-fullscreen')) return;
+        document.body.classList.add('show-controls');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          document.body.classList.remove('show-controls');
+        }, 1800);
+      });
+
+      window.addEventListener('resize', scaleStage);
+      window.addEventListener('hashchange', function () {
+        var h = parseInt(location.hash.slice(1), 10);
+        if (!isNaN(h)) show(h - 1);
+      });
+
+      var startHash = parseInt(location.hash.slice(1), 10);
+      show(isNaN(startHash) ? 0 : startHash - 1);
+      scaleStage();
+    })();
+  </script>
+</body>
+</html>
