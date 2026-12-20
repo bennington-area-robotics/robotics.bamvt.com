@@ -57,6 +57,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
 
     .stage-wrap {
       position: relative;
+      flex: 0 0 auto;
       width: var(--slide-w);
       height: var(--slide-h);
       transform-origin: center center;
@@ -573,6 +574,26 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       background: var(--blue-mid);
       border-color: var(--blue-mid);
       color: white;
+    }
+
+    @media (max-width: 640px) {
+      .controls {
+        padding: 0 10px;
+        font-size: 13px;
+        gap: 6px;
+        overflow-x: auto;
+      }
+      .controls-group {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .ctrl-btn {
+        padding: 5px 9px;
+        white-space: nowrap;
+      }
+      #btn-fs {
+        display: none;
+      }
     }
 
     .progress-track {
@@ -1215,14 +1236,29 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         setTimeout(scaleStage, 20);
       });
 
-      btnPrev.addEventListener('click', function () { show(idx - 1); });
-      btnNext.addEventListener('click', function () { show(idx + 1); });
-      btnOverview.addEventListener('click', function () { toggleOverview(); });
-      btnNotes.addEventListener('click', function () { toggleNotes(); });
-      btnFs.addEventListener('click', toggleFullscreen);
+      function onControlClick(fn) {
+        return function (e) {
+          fn();
+          if (e.detail > 0) this.blur();
+        };
+      }
+
+      btnPrev.addEventListener('click', onControlClick(function () { show(idx - 1); }));
+      btnNext.addEventListener('click', onControlClick(function () { show(idx + 1); }));
+      btnOverview.addEventListener('click', onControlClick(function () { toggleOverview(); }));
+      btnNotes.addEventListener('click', onControlClick(function () { toggleNotes(); }));
+      btnFs.addEventListener('click', onControlClick(toggleFullscreen));
 
       document.addEventListener('keydown', function (e) {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'Escape') {
+          toggleOverview(false);
+          toggleNotes(false);
+          return;
+        }
+        if (e.target && e.target.closest('a, button, input, textarea, select, [contenteditable], [role="button"]')) {
+          return;
+        }
         if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
           if (overview.classList.contains('open')) return;
           e.preventDefault();
@@ -1246,9 +1282,6 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         } else if (e.key === 's' || e.key === 'S' || e.key === 'n' || e.key === 'N') {
           e.preventDefault();
           toggleNotes();
-        } else if (e.key === 'Escape') {
-          toggleOverview(false);
-          toggleNotes(false);
         }
       });
 
