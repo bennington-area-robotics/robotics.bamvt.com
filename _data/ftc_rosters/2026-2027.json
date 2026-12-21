@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-18",
+  "retrieved": "2026-12-21",
   "note": "Teams registered for each event. Assignments can change until the event.",
   "events": {
     "USVTBEQ": [
