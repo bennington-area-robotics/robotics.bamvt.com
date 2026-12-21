@@ -1,0 +1,23 @@
+{%- comment -%}
+Homepage next-event line, from _data/events.yml. Lists every event we attend that has
+not ended at build time, soonest first, and shows only the first. The event-status
+script in the default layout moves on to the following event once one ends, so the
+line stays right between site builds. Renders nothing when no event is upcoming.
+{%- endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- for s in site.data.events.seasons -%}
+  {%- for e in s.events -%}
+    {%- if e.end >= today and e.attending != false -%}{%- assign upcoming = upcoming | push: e -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign upcoming = upcoming | sort: "start" -%}
+{%- if upcoming.size > 0 -%}
+<div class="home-next" data-event-next>
+{%- for e in upcoming -%}
+  {%- assign full = e.start | date: "%A, %B %-d, %Y" -%}
+  {%- if e.end != e.start -%}{%- assign full_end = e.end | date: "%A, %B %-d, %Y" -%}{%- assign full = full | append: " to " | append: full_end -%}{%- endif %}
+  <p data-event-end="{{ e.end }}"{% unless forloop.first %} hidden{% endunless %}><strong>Next event: {% if e.url %}<a href="{{ e.url | relative_url }}">{{ e.title }}</a>{% elsif e.external_url %}<a href="{{ e.external_url }}" target="_blank">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</strong> <span class="home-next-countdown" data-countdown="{{ e.start }}"></span><br>{{ full }} · {{ e.venue }}{% if e.place %}, {{ e.place }}{% endif %}</p>
+{%- endfor %}
+</div>
+{%- endif -%}

@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T03:06:02Z
+last_modified_at: 2026-12-21T01:14:54Z
 layout: default
 title: Home
 seo_title: Bennington Area Robotics | Youth Robotics in Bennington, VT
@@ -30,6 +30,22 @@ We are a youth program of [Bennington Area Makers](https://www.bamvt.com){:targe
   <figcaption>Robots and drivers at the 2026 Vermont Championship. Photo courtesy of UVM. <a href="/seasons/decode/photos/">More photos from the DECODE season</a></figcaption>
 </figure>
 </div>
+
+<section class="home-season" aria-labelledby="this-season" markdown="1">
+
+## This Season: BIOBUZZ {#this-season}
+
+<div class="home-season-details" markdown="1">
+{% include home-next-event.html %}
+<nav class="home-season-links" aria-label="BIOBUZZ season links">
+  <a href="/seasons/biobuzz/">2026–27 season overview</a>
+  <a href="/events/">All events &amp; results</a>
+  <a href="/events/volunteer/">Volunteer at an event</a>
+  <a href="/events/map/">Northeast FTC map</a>
+  <a href="/events/season-kickoff-2026/#kickoff-materials">Kickoff videos &amp; slides</a>
+</nav>
+</div>
+</section>
 
 <div class="home-details" markdown="1">
 <section aria-labelledby="meeting-schedule" markdown="1">
@@ -65,27 +81,6 @@ Students and families are expected to follow our [Code of Conduct](/code-of-cond
 
 </section>
 </div>
-
-<section class="home-season" aria-labelledby="this-season" markdown="1">
-
-## This Season: BIOBUZZ {#this-season}
-
-<div class="home-season-details" markdown="1">
-<div markdown="1">
-
-**Next event: [Equinox Valley Scrimmage](/events/equinox-valley-scrimmage-2026/)**<br>
-Saturday, December 19, 2026 · Equinox Valley Middle School, Manchester Center
-
-</div>
-<nav class="home-season-links" aria-label="BIOBUZZ season links">
-  <a href="/seasons/biobuzz/">2026–27 season overview</a>
-  <a href="/events/">All events &amp; results</a>
-  <a href="/events/volunteer/">Volunteer at an event</a>
-  <a href="/events/map/">Northeast FTC map</a>
-  <a href="/events/season-kickoff-2026/#kickoff-materials">Kickoff videos &amp; slides</a>
-</nav>
-</div>
-</section>
 
 <section class="home-intro home-teams" aria-labelledby="teams" markdown="1">
 <div markdown="1">

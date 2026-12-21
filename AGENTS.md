@@ -95,12 +95,13 @@ contact information, or internal code-of-conduct review notes into this reposito
   duplicated content. `_data/donations.json` feeds `donate.md`,
   `seasons/decode/sponsors/index.md`, and `seasons/decode/budget/index.md`.
   It records the completed DECODE post-season campaign; keep new-season gifts
-  separate so they cannot change those accounts. The next-event summary in
-  `index.md` and the listings in `_data/events.yml` are maintained separately;
-  update both when the next event changes. Keep past events in
+  separate so they cannot change those accounts. The homepage's next-event line
+  comes from `_data/events.yml` through `_includes/home-next-event.html`; do not
+  type an event into `index.md`. Keep past events in
   `_data/events.yml`, press coverage at `/news-coverage/`, and the championship
   video on its event page. The homepage prioritizes joining, meeting times, the program fee,
-  and brief season and team summaries. Preserve its `meeting-schedule`,
+  and brief season and team summaries, with the season band and next event directly
+  under the introduction. Preserve its `meeting-schedule`,
   `student-membership`, and `news-coverage` anchors.
 - `/events/` is the single event hub: a next-event card, a map preview, and a
   timeline per season, all rendered from `_data/events.yml`. Season overviews use
