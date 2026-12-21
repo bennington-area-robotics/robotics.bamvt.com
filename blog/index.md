@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-21T00:33:58Z
+last_modified_at: 2026-12-21T00:40:50Z
 layout: default
 title: Blog
 description: News and updates from Bennington Area Robotics teams 18650 Cookie Clickers and 32473 Bennington Bolts and Biscuits.
