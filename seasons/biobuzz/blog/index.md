@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T23:52:34Z
+last_modified_at: 2026-12-21T00:20:05Z
 sitemap: false
 redirect_from:
   - /seasons/2026-2027/blog/
