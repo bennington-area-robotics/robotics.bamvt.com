@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-21T00:49:04Z
+last_modified_at: 2026-12-21T01:00:41Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -99,16 +99,16 @@ single robot design. On the technical side, it means walking into kickoff with
 a proven drivetrain, odometry layout, and tested software stack (pathing,
 vision, state machines) instead of reinventing them every September, and
 locking in a realistic architecture in the first two weeks instead of
-disappearing down exotic rabbit holes. On the people side, it means more
+disappearing down exotic rabbit holes. On the people side, that takes more
 hands-on building practice, stronger CAD skills, more meeting time, and a
 multi-team structure under one roof that pairs new students with experienced
-members early so they get up to speed in their first year. In the shop, it
-means keeping the tool room organized so students can see what parts we
-actually have, and collecting [program fees](/program-fee/) early enough to
-buy parts at the start of the season. Outside the shop, visiting other events
-and attending scrimmages early gives teams real deadlines, match experience,
-and a direct look at what faster-moving teams are building. Under all of it
-sit clear procedures, accountability, and our [code of conduct](/code-of-conduct/).
+members early so they get up to speed in their first year. In the shop, we need
+the tool room organized so students can see what parts we actually have, and
+[program fees](/program-fee/) collected early enough to buy parts at the start
+of the season. Outside the shop, visiting other events and attending scrimmages
+early gives teams real deadlines, match experience, and a direct look at what
+faster-moving teams are building. Under all of it sit clear procedures,
+accountability, and our [code of conduct](/code-of-conduct/).
 
 Adding hours by itself isn't enough, either. Early this season we tried a build
 sprint, jumping from two days a week to four (our local version of the "robot
@@ -195,20 +195,13 @@ Ambitious designs are worth pursuing (a good custom build really does end
 higher), but the ambition has to stop early enough for the robot to catch up to
 the drawing. Here is how we're running it this season:
 
-- **Freeze features and architecture two weeks before an event that matters:**
+- Freeze features and architecture two weeks before an event that matters:
   **January 9** for the Southern Vermont Qualifier and **February 20** for the
   Vermont Championship (with the Norwich Qualifier on February 13 as a fallback
   if either team still needs to qualify). After the freeze, no new capabilities
   or subsystem swaps; the robot belongs to reliability fixes (stiffer brackets,
   funnels and guides, fasteners, wire strain relief), autonomous and software
-  tuning, driver practice, and portfolio and judging prep. For Southern Vermont
-  specifically, winter break cuts into the weeks ahead, and the main goal at
-  our first qualifier is passing inspection and advancing cleanly (not getting
-  disqualified or knocked out by an unfinished robot). A team may reasonably
-  decide to trade one week of freeze time for one more week of build time
-  (freezing **January 16** instead of January 9), as long as that trade is made
-  deliberately up front rather than slipping into last-minute scope creep;
-  Vermont Championship still holds the full two-week freeze on February 20.
+  tuning, driver practice, and portfolio and judging prep.
 - Big redesigns go early, while there's still time to recover from them, and
   coaches will work with each team to cut scope before a late rebuild puts the
   event at risk. With winter break sitting between now and January 9, the
@@ -222,6 +215,15 @@ the drawing. Here is how we're running it this season:
   only shows what the design can do on a good day; five straight clean
   full-match or full-autonomous runs, including on a partially drained battery
   rather than fresh off the charger, show whether it is actually ready.
+
+For Southern Vermont specifically, winter break cuts into the weeks ahead, and
+the main goal at our first qualifier is passing inspection and advancing
+cleanly (not getting disqualified or knocked out by an unfinished robot). A
+team may reasonably decide to trade one week of freeze time for one more week
+of build time, freezing **January 16** instead of January 9, as long as that
+trade is made deliberately up front rather than slipping into last-minute scope
+creep; Vermont Championship still holds the full two-week freeze on
+**February 20**.
 
 If you want to see how reliability plays out across a full BIOBUZZ tournament
 (qualifiers, alliance ranking points, and double-elimination playoffs) and run
