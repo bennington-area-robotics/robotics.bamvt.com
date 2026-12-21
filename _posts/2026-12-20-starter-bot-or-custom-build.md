@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T23:52:34Z
+last_modified_at: 2026-12-21T00:20:05Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -90,10 +90,16 @@ most of it happens outside any single robot design:
 - **Procedures and culture:** clear procedures and policies that remove
   friction and increase accountability, backed by a healthy team culture and
   our [code of conduct](/code-of-conduct/).
+- **Events and scrimmages:** visiting other events and attending scrimmages
+  early in the season gives teams real deadlines, match experience, and a
+  direct look at what faster-moving teams are building.
 
-How all of those pieces fit together is a topic for a follow-up post. Wherever
-your build curve sits, though, the same problem shows up as competition day
-approaches.
+Adding hours by itself isn't enough, either. Early this season we tried a build
+sprint, jumping from two days a week to four (our local version of the "robot
+in 30 hours" sprint). It turned into a permanent four-day-a-week schedule
+without getting us to a competitive robot. How all of those pieces fit together
+is a topic for a follow-up post. Wherever your build curve sits, though, the
+same problem shows up as competition day approaches.
 
 ## The design is a ceiling, and the robot has to catch up to it
 
