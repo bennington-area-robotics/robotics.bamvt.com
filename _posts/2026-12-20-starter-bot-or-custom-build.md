@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-21T00:40:50Z
+last_modified_at: 2026-12-21T00:49:04Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -105,12 +105,17 @@ multi-team structure under one roof that pairs new students with experienced
 members early so they get up to speed in their first year. In the shop, it
 means keeping the tool room organized so students can see what parts we
 actually have, and collecting [program fees](/program-fee/) early enough to
-buy parts at the start of the season. Under all of it sit clear procedures,
-accountability, and our [code of conduct](/code-of-conduct/).
+buy parts at the start of the season. Outside the shop, visiting other events
+and attending scrimmages early gives teams real deadlines, match experience,
+and a direct look at what faster-moving teams are building. Under all of it
+sit clear procedures, accountability, and our [code of conduct](/code-of-conduct/).
 
-How all of those pieces fit together is a topic for a follow-up post. Wherever
-your build curve sits, though, the same problem shows up as competition day
-approaches.
+Adding hours by itself isn't enough, either. Early this season we tried a build
+sprint, jumping from two days a week to four (our local version of the "robot
+in 30 hours" sprint). It turned into a permanent four-day-a-week schedule
+without getting us to a competitive robot. How all of those pieces fit together
+is a topic for a follow-up post. Wherever your build curve sits, though, the
+same problem shows up as competition day approaches.
 
 ## The design is a ceiling, and the robot has to catch up to it
 
