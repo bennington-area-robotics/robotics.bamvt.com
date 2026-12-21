@@ -497,6 +497,7 @@
     .home-details ul { margin: 0.5rem 0 1rem; }
     .home-details li { margin-bottom: 0.25rem; }
     .home-season {
+      margin-top: 2rem;
       padding: 1.25rem 1.5rem;
       border-radius: 4px;
       background: #eaf0f7;
@@ -504,6 +505,20 @@
     .home-season h2 { margin: 0 0 0.75rem; }
     .home-season-details { display: grid; gap: 0.85rem 2rem; align-items: start; }
     .home-season-details p { margin: 0; }
+    .home-next[hidden], .home-next p[hidden] { display: none; }
+    .home-next[hidden] + .home-season-links, .home-season-links:first-child { grid-column: 1 / -1; }
+    .home-next-countdown {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.05rem 0.5rem;
+      border-radius: 999px;
+      background: white;
+      color: var(--sidebar);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .home-next-countdown:empty { display: none; }
     .home-season-links {
       display: flex;
       flex-wrap: wrap;
@@ -2581,7 +2596,7 @@
 // Event listings: refresh past/upcoming status and the next-event card between
 // site builds, using the Eastern-time calendar date.
 (function() {
-  var items = document.querySelectorAll('[data-event-list] .event-item, .event-next[data-event-end], .event-page-header[data-event-end]');
+  var items = document.querySelectorAll('[data-event-list] .event-item, .event-next[data-event-end], .event-page-header[data-event-end], [data-event-next]');
   if (!items.length) return;
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
   function setCountdown(el) {
@@ -2609,6 +2624,16 @@
   document.querySelectorAll('.event-next[data-event-end]').forEach(function(card) {
     if (card.getAttribute('data-event-end') < today) { card.hidden = true; return; }
     setCountdown(card.querySelector('[data-countdown]'));
+  });
+  // Homepage next-event line: show the first listed event that has not ended.
+  document.querySelectorAll('[data-event-next]').forEach(function(box) {
+    var shown = false;
+    box.querySelectorAll('[data-event-end]').forEach(function(line) {
+      var show = !shown && line.getAttribute('data-event-end') >= today;
+      line.hidden = !show;
+      if (show) { shown = true; setCountdown(line.querySelector('[data-countdown]')); }
+    });
+    box.hidden = !shown;
   });
 })();
 </script>
