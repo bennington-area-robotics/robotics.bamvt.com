@@ -241,6 +241,36 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       line-height: 1.38;
     }
 
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+      align-items: stretch;
+    }
+
+    .grid-2x2 .card {
+      padding: 18px 24px;
+      gap: 8px;
+    }
+
+    .grid-2x2 .card-label {
+      font-size: 14px;
+    }
+
+    .grid-2x2 .card h3 {
+      font-size: 23px;
+    }
+
+    .grid-2x2 .card li {
+      font-size: 18px;
+      line-height: 1.34;
+    }
+
+    .grid-2x2 .card ul {
+      gap: 6px;
+      padding-left: 22px;
+    }
+
     .card {
       background: #f8fafd;
       border: 2px solid var(--border);
@@ -808,7 +838,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       </section>
 
       <!-- SLIDE 2: Two questions & thesis -->
-      <section class="slide" data-title="Two questions we argue every season" data-notes="Start with the short answer up front so nobody has to guess where this is going. Define 'build curve' and 'design ceiling' right away so we share one vocabulary for the rest of the talk.">
+      <section class="slide" data-title="Two questions we argue every season" data-notes="Start with the short answer up front so nobody has to guess where this is going. Define 'build curve' and 'design ceiling' right away so we share one vocabulary for the rest of the talk. Note that in FTC you don't always pick one pure track (strong teams bridge with a v1 or reused drivetrain), and judging/Inspire also favors custom, iterated designs.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
@@ -822,7 +852,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
             <div class="card card--blue">
               <span class="card-label">Question 1</span>
               <h3>Starter bot or custom build?</h3>
-              <p>A starter bot drives and scores in weeks, then plateaus. A custom build takes longer to reach the field, with a much higher ceiling.</p>
+              <p>A starter bot drives and scores in weeks, then hits architectural limits. A custom build starts slower, with a much higher ceiling—and stronger judged-award upside.</p>
             </div>
             <div class="card card--orange">
               <span class="card-label">Question 2</span>
@@ -831,7 +861,7 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
             </div>
           </div>
           <div class="callout">
-            <strong>Short answer:</strong> A custom build does end higher, provided we stop adding to it early enough for the robot to become reliable. That's why we freeze the design two weeks out.
+            <strong>Short answer:</strong> A custom build does end higher, provided we stop adding features early enough for the robot to become reliable. That's why we freeze features two weeks out.
           </div>
           <p class="def-line">
             <strong>Build curve:</strong> robot capability over time across the season. &nbsp;·&nbsp; <strong>Design ceiling:</strong> peak theoretical performance of a design, assuming every mechanism works as intended.
@@ -840,29 +870,29 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       </section>
 
       <!-- SLIDE 3: Graphic 1 -->
-      <section class="slide slide--graphic" data-title="Two build curves" data-notes="Introduce the term 'build curve' (capability vs time). Point out the crossover around mid-season and the small grey note under 'Custom build': if it is finished, integrated, and tuned in time. Remind students these are shapes of an argument, not measured data.">
+      <section class="slide slide--graphic" data-title="Two build curves" data-notes="Introduce the term 'build curve' (capability vs time). Point out the crossover around mid-season and the small grey note under 'Custom build': if it is finished, integrated, and tuned in time. Mention two real-world FTC wrinkles: (1) strong teams often bridge the two curves with a starter bot, simple v1, or last year's drivetrain so programmers and drivers stay busy early, and (2) roughly half of FTC advancement is judged awards (Design, Innovate, Inspire), where custom, iterated builds stand out.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/1-starter-vs-custom.png" alt="Starter bots get going fast. Custom builds start slow and end higher.">
         </div>
         <div class="graphic-footer">
-          <span><strong>The "if" does all the work:</strong> a custom build beats a starter bot only when it's finished, integrated, and tuned in time.</span>
+          <span><strong>The "if" does all the work:</strong> custom ends higher (and wins judged awards) only when finished in time—strong teams often bridge early with a v1 or reused drivetrain.</span>
           <span class="slide-num">3 / 10</span>
         </div>
       </section>
 
       <!-- SLIDE 4: Shifted build curves -->
-      <section class="slide slide--graphic" data-title="Left-shifted and right-shifted build curves" data-notes="Contrast what we saw in mid-December: at WNEU Qualifier 1 in Massachusetts on Dec 13 (week 13), starter bots couldn't keep up with custom builds (most left-shifted). At the Equinox Valley Scrimmage in southern Vermont on Dec 19 (week 14), custom builds couldn't keep up with starter bots (further right). People who attended the Sleigh the Field Scrimmage at CVU near Burlington on Dec 12 reported it sat in between: more left-shifted than Equinox Valley, less than Massachusetts.">
+      <section class="slide slide--graphic" data-title="Left-shifted and right-shifted build curves" data-notes="Contrast what we saw in mid-December: at WNEU Qualifier 1 in MA on Dec 13 (week 13), starter bots couldn't keep up with custom builds. At Equinox Valley Scrimmage in VT on Dec 19 (week 14), custom builds couldn't keep up with starter bots, with Sleigh the Field at CVU (Dec 12) in between. Be transparent about the apples-to-oranges nuance: WNEU was an official qualifier (teams enter only when match-ready) while VT's events were scrimmages 5–6 weeks before VT's first qualifier on Jan 23. Both regional depth and an earlier qualifier calendar pull MA's curve left.">
         <div class="graphic-frame">
           {% include build-curve-shift.html %}
         </div>
         <div class="graphic-footer">
-          <span><strong>Six days apart in mid-December:</strong> custom builds were already ahead at WNEU (MA), while starter bots still led at Equinox Valley (VT).</span>
+          <span><strong>Six days apart in mid-December:</strong> custom builds led at WNEU Qualifier 1 (MA), while starter bots led at Equinox Valley Scrimmage (VT)—reflecting both regional depth and an earlier qualifier calendar.</span>
           <span class="slide-num">4 / 10</span>
         </div>
       </section>
 
       <!-- SLIDE 5: Shifting the build curve left -->
-      <section class="slide" data-title="Shifting the build curve left" data-notes="Point out that shifting our build curve left is multi-dimensional, and most of it happens outside any single robot design. Highlight the multi-team-under-one-roof pattern we see in strong programs: identifying new students early and ramping them up within year one so know-how spreads instead of bottlenecking. Note we'll unpack this more in a follow-up post.">
+      <section class="slide" data-title="Shifting the build curve left" data-notes="Point out that shifting our build curve left is multi-dimensional, and most of it happens outside any single robot design. Start with the biggest FTC-specific lever: not starting from a blank sheet every September (reusing a proven drivetrain, odometry, and software stack, and locking scope in weeks 1–2). Highlight the multi-team-under-one-roof pattern too. Note we'll unpack this more in a follow-up post.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
@@ -872,25 +902,32 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
         </div>
         <h2>Shifting the build curve left</h2>
         <div class="body-area">
-          <div class="grid-3">
+          <div class="grid-2x2">
+            <div class="card card--orange">
+              <span class="card-label">Reuse &amp; early scope</span>
+              <h3>Don't start from scratch</h3>
+              <ul>
+                <li>Carry over a proven drivetrain, odometry layout, and software stack (pathing, vision, state machines).</li>
+                <li>Lock a realistic architecture in weeks 1–2 instead of chasing exotic rabbit holes.</li>
+              </ul>
+            </div>
             <div class="card card--blue">
               <span class="card-label">Skills &amp; onboarding</span>
               <h3>Build capacity early</h3>
               <ul>
-                <li>More hands-on building practice and stronger CAD skills.</li>
-                <li>More meeting time and senior/junior collaboration.</li>
-                <li>Multiple teams under one roof to identify new students and ramp them up in year one.</li>
-              </ul>
-            </div>
-            <div class="card card--orange">
-              <span class="card-label">Shop &amp; parts</span>
-              <h3>Remove build bottlenecks</h3>
-              <ul>
-                <li>Organize the tool room so we can find what we have and students can discover what's available to build with.</li>
-                <li>Collect program fees early to fund early-season purchases and keep parts on hand.</li>
+                <li>More hands-on building practice, stronger CAD skills, and more meeting time.</li>
+                <li>Multiple teams under one roof to pair new students with experienced members in year one.</li>
               </ul>
             </div>
             <div class="card card--blue">
+              <span class="card-label">Shop &amp; parts</span>
+              <h3>Remove build bottlenecks</h3>
+              <ul>
+                <li>Organize the tool room so students can find and discover what's available to build with.</li>
+                <li>Collect program fees early to fund early-season purchases and keep parts on hand.</li>
+              </ul>
+            </div>
+            <div class="card card--orange">
               <span class="card-label">Procedures &amp; culture</span>
               <h3>Lower friction</h3>
               <ul>
@@ -899,14 +936,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
               </ul>
             </div>
           </div>
-          <div class="callout">
+          <div class="callout" style="margin-top: 16px; padding: 14px 24px; font-size: 20px;">
             <strong>Why it matters:</strong> crossing over earlier in the season is what leaves real room for tuning and reliability before competition.
           </div>
         </div>
       </section>
 
       <!-- SLIDE 6: Add-on vs Big Redesign -->
-      <section class="slide" data-title="Two kinds of late change" data-notes="Ask the room if they recognize the 'deceptive stretch': one clean run in the shop feels like proof the robot is ready, and on the next run nothing works. That's the exact trap a late rebuild sets.">
+      <section class="slide" data-title="Two kinds of late change" data-notes="Ask the room if they recognize the 'deceptive stretch': one clean run in the shop feels like proof the robot is ready, and on the next run nothing works. Point out the compounding math: four mechanisms in a cycle that each work 90% of the time only complete the full cycle about two-thirds of the time (0.9^4 = 66%).">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
@@ -936,6 +973,9 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
               </ul>
             </div>
           </div>
+          <div class="callout callout--orange">
+            <strong>Failures compound across subsystems:</strong> if four mechanisms in a scoring cycle each work 90% of the time, the full cycle works only about two-thirds of the time.
+          </div>
         </div>
         <div class="slide-foot">
           <span>Next: what those changes look like in the six weeks before a meet.</span>
@@ -944,29 +984,29 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
       </section>
 
       <!-- SLIDE 7: Graphic 2 -->
-      <section class="slide slide--graphic" data-title="Freeze the design two weeks out" data-notes="Walk left panel vs right panel. Point out that the top of the orange band (best match) is about the same on meet day; the freeze lifts the typical match and the worst match most of all. Mention Houston honestly: students pushed the ceiling, and as head coach I didn't put up strong enough guardrails.">
+      <section class="slide slide--graphic" data-title="Freeze the design two weeks out" data-notes="Walk left panel vs right panel. Freezing doesn't raise the theoretical ceiling on paper, though in real FTC matches two uninterrupted weeks for programmers (auto, macros) and drivers often lift your actual best match too—and lift your typical and worst matches most of all. It also buys time for testing data, photos of the real robot in the Engineering Portfolio, and judging rehearsal. Mention Houston honestly: students pushed the ceiling, and as head coach I didn't put up strong enough guardrails.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/2-design-freeze.png" alt="Freeze the design two weeks out so the robot can catch up to it.">
         </div>
         <div class="graphic-footer">
-          <span><strong>Houston lesson:</strong> late subsystem redesigns without strong enough coach guardrails left us barely ready to get on the plane.</span>
+          <span><strong>What the freeze buys:</strong> uninterrupted robot time for programmers, drivers, reliability hardening, and Engineering Portfolio / judging prep—plus the Houston lesson on coach guardrails.</span>
           <span class="slide-num">7 / 10</span>
         </div>
       </section>
 
       <!-- SLIDE 8: Graphic 3 -->
-      <section class="slide slide--graphic" data-title="Same average, different robot" data-notes="Be fair to the ambitious build: point out the caveats. Against a much stronger opponent (bar above 70), only the ambitious build has a shot. Head-to-head at the same average, ambitious wins slightly more single matches. But giving both builds the same average is already generous to an unfinished redesign. Mention the companion simulation post if anyone wants to see how this plays out across BIOBUZZ qualifiers and playoffs.">
+      <section class="slide slide--graphic" data-title="Same average, different robot" data-notes="Be fair to the ambitious build: point out the caveats. Against a much stronger opponent (bar above 70), only the ambitious build has a shot. Head-to-head at the same average, ambitious wins slightly more single matches. But giving both builds the same average is already generous to an unfinished redesign. Note real FTC twists: 2v2 partners, alliance RPs, double-elimination (2 losses, not 1), and alliance selection where captains scout hard for reliability. Point to the companion simulation post for the full BIOBUZZ tournament math.">
         <div class="graphic-frame">
           <img src="https://assets.bamvt.com/robotics.bamvt.com/blog/raise-the-floor/images/3-steady-vs-ambitious.png" alt="Same average score. The steady build is the one you can count on.">
         </div>
         <div class="graphic-footer">
-          <span><strong>Two honest caveats:</strong> if the bar is above 70, only the ambitious build can clear it; and at the same average, it wins slightly more 1-on-1 matches.</span>
+          <span><strong>Honest caveats:</strong> above 70, only the ambitious build clears the bar; at the same average it wins slightly more 1-on-1s—yet alliance captains still scout hard for a partner that won't break.</span>
           <span class="slide-num">8 / 10</span>
         </div>
       </section>
 
       <!-- SLIDE 9: What this means for our teams -->
-      <section class="slide" data-title="What this means for our teams" data-notes="Make clear this is NOT anti-ambition. We want strong custom builds; we just need ambition to stop on a schedule. Emphasize reciprocity: coaches are committing to holding the freeze line and helping cut scope early, not just handing down rules to students.">
+      <section class="slide" data-title="What this means for our teams" data-notes="Make clear this is NOT anti-ambition, and clarify the freeze boundary: freeze features and architecture, while explicitly allowing mechanical reliability hardening (brackets, funnels, guides, fasteners, wiring). Note Norwich Qualifier (Feb 13) as a fallback if either team still needs to qualify. For SoVT specifically, winter break cuts into the weeks before Jan 9 and the main goal is passing inspection and qualifying cleanly (not getting disqualified)—so trading one week of freeze for one week of build (Jan 16) is a deliberate trade-off we can discuss on the next slide, while VT Championship holds the full two-week freeze on Feb 20.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
@@ -983,8 +1023,8 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
                 <span class="date-badge-day">9</span>
               </div>
               <div>
-                <div class="date-info-title">SoVT Qualifier freeze</div>
-                <div class="date-info-sub">Two weeks before Saturday, Jan 23</div>
+                <div class="date-info-title">SoVT Qualifier target freeze</div>
+                <div class="date-info-sub">Two weeks before Jan 23 (winter break trade-off on next slide)</div>
               </div>
             </div>
             <div class="date-tile">
@@ -994,29 +1034,29 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
               </div>
               <div>
                 <div class="date-info-title">Vermont Championship freeze</div>
-                <div class="date-info-sub">Two weeks before Saturday, Mar 6</div>
+                <div class="date-info-sub">Hard two-week freeze before Saturday, Mar 6</div>
               </div>
             </div>
           </div>
           <ul class="point-list">
             <li>
               <span class="point-num">1</span>
-              <span><strong>Big redesigns go early,</strong> while there's time to recover. Coaches will work with each team to cut scope before a late rebuild puts an event at risk.</span>
+              <span><strong>Freeze features, allow reliability hardening:</strong> no new capabilities or subsystem swaps after the freeze—protect those weeks for stiffer mounts, guides, wiring, auto/code tuning, driving, and portfolio/judging prep.</span>
             </li>
             <li>
               <span class="point-num">2</span>
-              <span><strong>Coaches hold the freeze line</strong> and protect those final two weeks for tuning, reliability fixes, and driver practice.</span>
+              <span><strong>Big redesigns go early:</strong> with winter break before Jan 9, major rebuilds wait for the four-week window between SoVT and Feb 20. Coaches hold the freeze line.</span>
             </li>
             <li>
               <span class="point-num">3</span>
-              <span><strong>In practice, watch the worst run, not the best one.</strong> One clean run shows the ceiling; five straight clean runs show the floor.</span>
+              <span><strong>Watch the worst run, not the best one:</strong> one clean bench cycle shows the ceiling; five straight clean full-match (or full-auto) runs—including on a drained battery—show the floor.</span>
             </li>
           </ul>
         </div>
       </section>
 
       <!-- SLIDE 10: Team Discussion -->
-      <section class="slide" data-title="Questions for our teams" data-notes="Leave this slide up while talking with Cookie Clickers and Bolts & Biscuits. Point anyone curious about the tournament math to the companion BIOBUZZ simulation post, where they can change the assumptions and rerun it.">
+      <section class="slide" data-title="Questions for our teams" data-notes="Leave this slide up while talking with Cookie Clickers and Bolts & Biscuits. Question 2 is the live scheduling decision for SoVT: winter break sits right between Dec 20 and Jan 9, and the main goal at SoVT is passing inspection and advancing cleanly (not getting disqualified). Decide deliberately now whether to hold Jan 9 or trade one week of freeze for one more week of build (Jan 16)—don't let it happen by accident. Point anyone curious about the tournament math to the companion BIOBUZZ simulation post.">
         <div class="slide-kicker">
           <span class="slide-kicker-brand">
             <img src="https://assets.bamvt.com/robotics.bamvt.com/images/chip-180x180-round.png" alt="">
@@ -1033,14 +1073,14 @@ permalink: /blog/starter-bot-or-custom-build/slides.html
             </li>
             <li>
               <span class="point-num">2</span>
-              <span><strong>What changes have to land before January 9,</strong> and what should we cut or hold until after the Southern Vermont Qualifier?</span>
+              <span><strong>For Southern Vermont (Jan 23):</strong> with winter break ahead and the main goal being passing inspection and advancing cleanly, do we hold Jan 9 or deliberately trade one week of freeze for one more week of build (Jan 16)?</span>
             </li>
             <li>
               <span class="point-num">3</span>
-              <span><strong>How do we measure our floor in practice</strong> (five straight clean runs) instead of stopping after the first good one?</span>
+              <span><strong>How do we prove our floor in practice</strong> (five straight full-match runs, including on a drained battery) and protect time for programming, driving, and judging prep?</span>
             </li>
           </ul>
-          <div class="callout" style="margin-top: 24px;">
+          <div class="callout" style="margin-top: 22px;">
             <strong>Want to test the tournament math?</strong> See the companion BIOBUZZ event simulation at <strong>robotics.bamvt.com/blog/what-reliability-is-worth/</strong>
           </div>
         </div>
