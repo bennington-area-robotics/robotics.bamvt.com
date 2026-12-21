@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T23:52:34Z
+last_modified_at: 2026-12-21T00:40:50Z
 layout: default
 season: "2026-2027"
 nav_section: /blog/
@@ -23,11 +23,14 @@ This is the supporting simulation for
 [Starter bot or custom build?](/blog/starter-bot-or-custom-build/), which lays
 out the build curve, the design ceiling, and why we freeze robot designs two
 weeks before a major event. Here I test how reliability actually moves through
-an FTC tournament format.
+an FTC tournament format. In a 16-team event, going from a robot that fails
+once in 20 matches to one that fails six times in 20 costs a bit over half a
+qualifier win and roughly cuts your odds of winning the event in half, with
+missed alliance ranking points doing nearly as much damage as lost matches.
 
 FTC matches are two robots against two. In qualifiers the event software pairs
 you with a different partner each match, and in playoffs you stay with one
-partner you chose (or who chose you) through a double elimination bracket. The
+partner you chose (or who chose you) through a double-elimination bracket. The
 script linked at the end of this post plays thousands of pretend events under
 this season's BIOBUZZ rules and tracks one team through them. The ranking and
 playoff rules are real, taken from the
@@ -63,9 +66,9 @@ to help you hit four tips or 16 parking points, and nearly half of the ranking
 points lost to a failure come from missed targets rather than lost matches.
 The SWARM RP is practically a reliability check on its own: one robot can earn
 at most 13 of the 16 points (3 for leaving, 5 for auto park, and 5 for teleop
-park), so both robots have to contribute (neither can earn it alone). The
-third row is the piece nobody controls: a partner's failure costs ranking
-points too, and five or six matches aren't many to average that out.
+park), so both robots have to contribute. The third row is the piece nobody
+controls: a partner's failure costs ranking points too, and five or six matches
+aren't many to average that out.
 
 ## In playoffs, failures compound
 
@@ -105,10 +108,10 @@ ahead: higher ranking score (3.88 vs 3.65), more playoff appearances (99% vs
 out (12% each in a strong field, 3% each as an underdog), while the steady
 build still finishes higher in the qualification rankings.
 
-At larger events the bracket adds one more twist. With six alliances, the top
-two seeds skip the first round; if every playoff match were a coin flip, those
-two would each win the event 23% of the time and the other four 13% each. With
-four alliances every seed starts even.
+At larger events (21 to 40 teams), seeding matters more. With six alliances,
+the top two seeds skip the first round; if every playoff match were a coin
+flip, those two would each win the event 23% of the time and the other four 13%
+each. With four alliances every seed starts even.
 
 ## When the field is stronger than you
 
@@ -133,9 +136,7 @@ guesses, and the numbers move with them (if alliances rarely reach four hive
 tips, the target RPs matter less and winning matches matters more). The model
 also leaves out defense, fouls, match strategy, alliance declines, and drivers
 who get sharper over the course of a day, and it treats failures as independent
-from match to match, which is kinder than real life. Most of all, a simulation
-can show why a reliable robot does better, but it can't tell you how to build
-one.
+from match to match, which is kinder than real life.
 
 ## Run it yourself
 
@@ -152,5 +153,4 @@ Leave off `--teams 16` for a 24-team event with six alliances (it takes about
 20 to 30 seconds at the default 10,000 events per row; pass `--events 3000` for
 a faster rough run, or `--help` for options). The robots are defined near the
 top of the file. Change how many hives a robot tips or how often it fails, run
-it again, and see which way the results move. If you think an assumption is
-wrong, change it and find out what follows.
+it again, and see which way the results move.
