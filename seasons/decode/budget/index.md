@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-11-24T20:19:59Z
+last_modified_at: 2026-12-22T19:53:13Z
 redirect_from:
   - /budget/2025-2026/
   - /seasons/2025-2026/budget/
@@ -213,4 +213,4 @@ Budgets are pooled at the organization level: BAMVT covers any one team's shortf
 
 ## About Us
 
-Bennington Area Robotics is a program of **The Bennington Area Makers, Inc.** (BAMVT), a 501(c)(3) nonprofit organization with EIN 84-5124653. All donations are tax-deductible to the extent permitted by law. [How to donate](/donate).
+Bennington Area Robotics is a program of **Bennington Area Makers, Inc.** (BAMVT), a 501(c)(3) nonprofit organization with EIN 84-5124653. All donations are tax-deductible to the extent permitted by law. [How to donate](/donate).
