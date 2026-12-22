@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-20T23:55:22Z
+last_modified_at: 2026-12-22T23:45:24Z
 layout: default
 season: "2026-2027"
 nav_section: /events/
@@ -17,6 +17,10 @@ The **SoVT Qualifier** is a FIRST Tech Challenge qualifying tournament in the 20
 
 **Contact:** [info@bamvt.com](mailto:info@bamvt.com?subject=SoVT%20Qualifier)
 
+## Volunteer
+
+The qualifier needs volunteers for setup on the evening of Friday, January 22, and for the event on Saturday, January 23: judges, referees, robot inspectors, field crew, queuers, and more. No robotics experience is needed for most roles. Find the **Southern Vermont Qualifier** under **Register to Volunteer** on the FIRST Dashboard; [how to register to volunteer](/events/volunteer/) walks through the steps, including Youth Protection Training. [Email events@bamvt.com](mailto:events@bamvt.com?subject=Volunteering%20at%20the%20SoVT%20Qualifier) with questions.
+
 ## Schedule
 
 The event schedule, including team arrival and match times, will be posted here when available.
@@ -24,10 +28,6 @@ The event schedule, including team arrival and match times, will be posted here 
 ## Registered Teams
 
 {% include event-roster.html %}
-
-## Volunteer
-
-The qualifier needs volunteers for setup on the evening of Friday, January 22, and for the event on Saturday, January 23: judges, referees, robot inspectors, field crew, queuers, and more. No robotics experience is needed for most roles. Find the **Southern Vermont Qualifier** under **Register to Volunteer** on the FIRST Dashboard; [how to register to volunteer](/events/volunteer/) walks through the steps, including Youth Protection Training. [Email events@bamvt.com](mailto:events@bamvt.com?subject=Volunteering%20at%20the%20SoVT%20Qualifier) with questions.
 
 ## What is FTC?
 
