@@ -173,7 +173,7 @@
       </div>
       <div class="budget-support-meta">
         Season cash net before carryover: <strong>{% if net_actual < 0 %}{% include money.html amount=net_actual %}{% else %}+{% include money.html amount=net_actual %}{% endif %}</strong>.<br>
-        501(c)(3) nonprofit: The Bennington Area Makers, Inc. &middot; EIN <span class="no-detect">84&#x2011;5124653</span>.
+        501(c)(3) nonprofit: Bennington Area Makers, Inc. &middot; EIN <span class="no-detect">84&#x2011;5124653</span>.
       </div>
     </section>
   </div>

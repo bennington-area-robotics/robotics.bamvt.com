@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T03:06:02Z
+last_modified_at: 2026-12-22T19:53:13Z
 layout: default
 title: Program Fee
 description: Student program fee, payment, and receipts for Bennington Area Robotics.
@@ -24,8 +24,8 @@ will provide payment instructions at that time.
 <div class="card-grid card-grid--2">
   <section class="info-card" aria-labelledby="pay-check-heading">
     <h3 id="pay-check-heading">Cash or Check (Preferred)</h3>
-    <p>Give cash to a coach in person, or make checks payable to <em>The Bennington Area Makers, Inc.</em> and hand them to a coach or mail them to:</p>
-    <p>The Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
+    <p>Give cash to a coach in person, or make checks payable to <em>Bennington Area Makers, Inc.</em> and hand them to a coach or mail them to:</p>
+    <p>Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
   </section>
 
   <section class="info-card" aria-labelledby="pay-online-heading">
