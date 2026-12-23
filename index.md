@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-21T01:14:54Z
+last_modified_at: 2026-12-22T23:49:49Z
 layout: default
 title: Home
 seo_title: Bennington Area Robotics | Youth Robotics in Bennington, VT

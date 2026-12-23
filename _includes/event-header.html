@@ -14,6 +14,9 @@ Event fields used here, beyond those the timeline uses:
   contact      email address for questions (defaults to info@bamvt.com)
   header_host  false leaves the host out of this panel when the page's opening
                paragraph already credits the hosts (the timeline still shows it)
+  volunteer    URL of the volunteer sign-up steps (such as /events/volunteer/) for an
+               event that needs volunteers; adds a "How to volunteer" button beside
+               Add to calendar until the event is over
 Entries in `links` that have a `thumb` (a small square preview image URL) also
 appear here as Downloads tiles, titled `title` (or `label`) with an optional `note`
 such as "PDF · 1 page".
@@ -116,8 +119,9 @@ venue name it doesn't know (such as a newly renamed school) to some other place.
       </div>
       {%- endif %}
     </dl>
-    {%- if ics or ev.ftc %}
+    {%- if ics or ev.ftc or ev.volunteer %}
     <p class="event-page-actions{% unless ev.ftc %} event-page-actions--calendar-only{% endunless %}">
+      {%- if ev.volunteer %}<a class="event-button event-page-volunteer" href="{{ ev.volunteer | relative_url }}">How to volunteer</a>{% endif -%}
       {%- if ics %}<a class="event-button event-page-calendar" href="{{ ics.url | relative_url }}" download>Add to calendar</a>{% endif -%}
       {%- if ev.ftc %}<a href="https://ftc-events.firstinspires.org/{{ ev.ftc_season }}/{{ ev.ftc }}" target="_blank">FTC event page</a>{% endif -%}
     </p>
