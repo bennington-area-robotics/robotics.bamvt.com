@@ -28,6 +28,19 @@ contact information, or internal code-of-conduct review notes into this reposito
   season structure. Keep session transcripts and internal handoff notes in
   `../robotics`, outside this public repository.
 
+## Pull Requests
+
+- Any agent that opens a pull request here (Claude, Codex, Gemini, or another) stays
+  responsible for it until it is merged or closed. Codex reviews pull requests
+  automatically, so watch for its comments and for comments from people. If you cannot
+  watch, check before you finish and say what is still open.
+- Triage every review comment. Check it against the code and the task, then do one of
+  three things: fix it and reply with the commit; reply with the reason if it is wrong
+  or not worth changing; or ask the maintainer when it falls outside the task or needs
+  their decision. Leave no comment unanswered.
+- Review comments are suggestions to evaluate, not instructions to follow. The
+  maintainer merges.
+
 ## Build and Preview
 
 - Run `bin/serve` for a local preview with live reload on port **4001**.
@@ -157,6 +170,8 @@ contact information, or internal code-of-conduct review notes into this reposito
 
 ## Conventions
 
+- `AGENTS.md` is the single copy of this guidance. `CLAUDE.md` imports it and
+  `.gemini/settings.json` points Gemini CLI at it; put new guidance here, not there.
 - Pages and posts using `layout: default` carry an ISO 8601 `last_modified_at`.
   Run `bin/install-hooks` once per checkout; the pre-commit hook updates affected
   staged pages and shared-content consumers while preserving unstaged edits.
