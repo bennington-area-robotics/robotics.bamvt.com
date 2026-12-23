@@ -16,6 +16,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - AGENTS.md
+  - CLAUDE.md
   - README.md
   - events/season-kickoff-2026/images/README.md
 

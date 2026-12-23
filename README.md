@@ -33,7 +33,7 @@ This is a [Jekyll](https://jekyllrb.com/) site hosted on GitHub Pages. Pages are
 - `_layouts/default.html` – Page template (HTML structure and CSS)
 - `_layouts/flier.html` – Screen and print layout for flyers
 - `bin/serve` – Local preview launcher
-- `AGENTS.md` – Coding-agent guidance; keep it aligned with this README and the implementation
+- `AGENTS.md` – Coding-agent guidance; keep it aligned with this README and the implementation. `CLAUDE.md` and `.gemini/settings.json` only load it
 
 ### Repository Boundary
 
