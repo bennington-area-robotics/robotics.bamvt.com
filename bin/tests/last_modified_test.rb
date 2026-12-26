@@ -265,4 +265,88 @@ class LastModifiedTest < Minitest::Test
     run_hook
     refute_includes git('show', ':flyer.md'), 'last_modified_at'
   end
+
+  # Commits `ours` on the current branch and `theirs` on another, both from HEAD, then merges.
+  def merge_sides(ours, theirs, driver: true)
+    if driver
+      git('config', 'merge.last-modified.driver', "ruby '#{SCRIPT}' --merge %O %A %B")
+      write('.gitattributes', "*.md merge=last-modified\n")
+      git('add', '.')
+      git('commit', '-qm', 'Attributes')
+    end
+    git('branch', 'theirs')
+    ours.each { |path, content| write(path, content) }
+    git('add', '.')
+    git('commit', '-qm', 'Ours')
+    git('checkout', '-q', '-b', 'ours')
+    git('checkout', '-q', 'theirs')
+    theirs.each { |path, content| write(path, content) }
+    git('add', '.')
+    git('commit', '-qm', 'Theirs')
+    git('checkout', '-q', 'ours')
+    Open3.capture2e('git', 'merge', '--no-edit', 'theirs')
+  end
+
+  LONG = "First paragraph\n\nMiddle\n\nMore\n\nLast paragraph"
+
+  def stamped(body, value)
+    LastModified.stamp(page('Équipe', body), value)
+  end
+
+  def commit_long_page
+    write('index.md', page('Équipe', LONG))
+    git('add', '.')
+    git('commit', '-qm', 'Long page')
+  end
+
+  def test_merge_driver_reconciles_timestamps_and_keeps_both_edits
+    commit_long_page
+    ours = { 'index.md' => stamped(LONG.sub('First', 'Café'), '2026-02-01T12:00:00Z') }
+    theirs = { 'index.md' => stamped(LONG.sub('Last', 'Final'), '2026-03-01T12:00:00Z') }
+    output, status = merge_sides(ours, theirs)
+    assert status.success?, output
+    merged = File.read('index.md', encoding: 'UTF-8')
+    assert_includes merged, 'Café paragraph'
+    assert_includes merged, 'Final paragraph'
+    assert_equal 1, merged.scan('last_modified_at').size
+    # The merged page is newer than both sides, so the CI check passes against either.
+    LastModified.check('HEAD^1', 'HEAD')
+    LastModified.check('HEAD^2', 'HEAD')
+  end
+
+  def test_merge_driver_still_reports_real_conflicts
+    commit_long_page
+    ours = { 'index.md' => stamped(LONG.sub('Middle', 'Ours'), '2026-02-01T12:00:00Z') }
+    theirs = { 'index.md' => stamped(LONG.sub('Middle', 'Theirs'), '2026-03-01T12:00:00Z') }
+    output, status = merge_sides(ours, theirs)
+    refute status.success?, output
+    assert_equal "index.md\n", git('diff', '--name-only', '--diff-filter=U')
+    merged = File.read('index.md', encoding: 'UTF-8')
+    assert_match(/<<<<<<< ours\nOurs\n=======\nTheirs\n>>>>>>> theirs/, merged)
+    assert_equal 1, merged.scan('last_modified_at').size
+  end
+
+  def test_merge_driver_handles_files_without_front_matter
+    write('fragment.md', LONG)
+    git('add', '.')
+    git('commit', '-qm', 'Fragment')
+    output, status = merge_sides({ 'fragment.md' => LONG.sub('First', 'Café') },
+                                 { 'fragment.md' => LONG.sub('Last', 'Final') })
+    assert status.success?, output
+    assert_equal LONG.sub('First', 'Café').sub('Last', 'Final'), File.read('fragment.md', encoding: 'UTF-8')
+  end
+
+  def test_install_hooks_configures_a_working_merge_driver
+    installer = File.expand_path('../install-hooks', __dir__)
+    write('.githooks/pre-commit', "#!/bin/sh\nexit 0\n")
+    write('bin/last-modified', File.read(SCRIPT))
+    write('.gitattributes', File.read(File.expand_path('../../.gitattributes', __dir__)))
+    _output, status = Open3.capture2e('ruby', installer)
+    assert status.success?
+    git('add', '.')
+    commit_long_page
+    output, status = merge_sides({ 'index.md' => stamped(LONG.sub('First', 'A'), '2026-02-01T12:00:00Z') },
+                                 { 'index.md' => stamped(LONG.sub('Last', 'B'), '2026-03-01T12:00:00Z') }, driver: false)
+    assert status.success?, output
+  end
 end
