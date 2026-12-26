@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-18",
+  "retrieved": "2026-12-26",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -9245,6 +9245,15 @@
       "place": "Jamaica, NY"
     },
     {
+      "number": 29549,
+      "name": "Oh Snap!",
+      "city": "Long Island City",
+      "state": "NY",
+      "region": "USNYNY",
+      "rookie_year": 2024,
+      "place": "Long Island City, NY"
+    },
+    {
       "number": 29792,
       "name": "Palindrome",
       "city": "Princeton Junction",
@@ -10920,7 +10929,7 @@
     },
     {
       "number": 36683,
-      "name": "Team MAX 3",
+      "name": "MAXIMUS",
       "city": "Wolcott",
       "state": "CT",
       "region": "USCT",
@@ -10929,7 +10938,7 @@
     },
     {
       "number": 36684,
-      "name": "Team MAX 4",
+      "name": "MAX Thunder",
       "city": "Wolcott",
       "state": "CT",
       "region": "USCT",
@@ -11874,7 +11883,7 @@
     },
     {
       "number": 38288,
-      "name": "Fairfield Industries",
+      "name": "Hamza Lions (ITKAN Robotics of Hamza Academy)",
       "city": "Valley Stream",
       "state": "NY",
       "region": "USNYLI",
@@ -11973,7 +11982,7 @@
     },
     {
       "number": 38511,
-      "name": "UA MakerBotz",
+      "name": "MakerBotz",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12834,6 +12843,24 @@
       "region": "USNYEX",
       "rookie_year": 2026,
       "place": "New Rochelle, NY"
+    },
+    {
+      "number": 40090,
+      "name": "APEX Robotics",
+      "city": "Freehold",
+      "state": "NJ",
+      "region": "USNJ",
+      "rookie_year": 2026,
+      "place": "Freehold, NJ"
+    },
+    {
+      "number": 40103,
+      "name": "Automata",
+      "city": "Manchester",
+      "state": "VT",
+      "region": "USVT",
+      "rookie_year": 2026,
+      "place": "Manchester, VT"
     }
   ]
 }
