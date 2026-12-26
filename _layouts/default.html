@@ -49,6 +49,9 @@
       --row-alt: #f5f5f5;
       --row-hover: #e8f4f8;
       --sidebar: #405c85;
+      /* Volunteer buttons: a darker shade of the hosted-event teal; white text is 5.2:1. */
+      --volunteer: #1f7a6f;
+      --volunteer-hover: #1d5c54;
     }
     html { overflow-y: scroll; }
     * { box-sizing: border-box; }
@@ -540,6 +543,15 @@
       border-color: var(--sidebar);
       background: var(--sidebar);
       color: white;
+    }
+    .home .home-season-links a.home-volunteer {
+      border-color: var(--volunteer);
+      background: var(--volunteer);
+      color: white;
+    }
+    .home .home-season-links a.home-volunteer:hover {
+      border-color: var(--volunteer-hover);
+      background: var(--volunteer-hover);
     }
     .home-more { margin: 1.5rem 0 0; }
     @media (min-width: 48rem) {
@@ -1924,7 +1936,10 @@
       text-decoration: none;
     }
     .event-page-actions a.event-button:hover { background: #2b4263; color: white; }
-    .event-page-header.is-past :is(.event-page-calendar, .event-page-tba, .event-page-countdown, .event-page-actions--calendar-only) { display: none; }
+    /* Teal ties the volunteer call to the Co-host tag and the panel's hosted border. */
+    .event-page-actions a.event-page-volunteer { background: var(--volunteer); }
+    .event-page-actions a.event-page-volunteer:hover { background: var(--volunteer-hover); }
+    .event-page-header.is-past :is(.event-page-calendar, .event-page-volunteer, .event-page-tba, .event-page-countdown, .event-page-actions--calendar-only) { display: none; }
     .event-roster-source { margin-top: -0.5rem; color: var(--muted); font-size: 0.85rem; }
     @media (min-width: 48rem) {
       .event-hub-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -2205,7 +2220,7 @@
           </div>
           <div>
             <p><strong>Mailing address</strong></p>
-            <p>The Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
+            <p>Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
             <p>EIN <span class="no-detect">84&#x2011;5124653</span></p>
           </div>
         </div>

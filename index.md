@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-21T01:14:54Z
+last_modified_at: 2026-12-23T04:19:03Z
 layout: default
 title: Home
 seo_title: Bennington Area Robotics | Youth Robotics in Bennington, VT
@@ -40,7 +40,7 @@ We are a youth program of [Bennington Area Makers](https://www.bamvt.com){:targe
 <nav class="home-season-links" aria-label="BIOBUZZ season links">
   <a href="/seasons/biobuzz/">2026–27 season overview</a>
   <a href="/events/">All events &amp; results</a>
-  <a href="/events/volunteer/">Volunteer at an event</a>
+  <a class="home-volunteer" href="/events/volunteer/">Volunteer at an event</a>
   <a href="/events/map/">Northeast FTC map</a>
   <a href="/events/season-kickoff-2026/#kickoff-materials">Kickoff videos &amp; slides</a>
 </nav>

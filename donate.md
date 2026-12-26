@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-16T23:14:23Z
+last_modified_at: 2026-12-22T19:53:13Z
 layout: default
 title: Donate
 description: Support Bennington Area Robotics in the 2026–27 season, with a new swerve drive and shop equipment in the season budget.
@@ -15,13 +15,13 @@ The 2026–27 season is underway. Our [2026–2027 BIOBUZZ budget](/budget/) sho
     <h2 id="donate-online-heading">Donate Online</h2>
     <p>Give by card, PayPal, or Venmo through our parent nonprofit.</p>
     <a class="btn-donate" href="https://www.paypal.com/donate/?hosted_button_id=HPQY5NA3Z59C2" target="_blank">Donate via PayPal or Venmo</a>
-    <p class="card-meta">501(c)(3): The Bennington Area Makers, Inc., EIN <span class="no-detect">84&#x2011;5124653</span></p>
+    <p class="card-meta">501(c)(3): Bennington Area Makers, Inc., EIN <span class="no-detect">84&#x2011;5124653</span></p>
   </section>
 
   <section class="info-card" id="donate-by-check" aria-labelledby="donate-check-heading">
     <h2 id="donate-check-heading">Donate by Check</h2>
-    <p>Make checks payable to <em>The Bennington Area Makers, Inc.</em> and mail to:</p>
-    <p>The Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
+    <p>Make checks payable to <em>Bennington Area Makers, Inc.</em> and mail to:</p>
+    <p>Bennington Area Makers, Inc.<br>PO Box 4332<br>Bennington, VT 05201</p>
     <p class="card-meta">EIN <span class="no-detect">84&#x2011;5124653</span></p>
   </section>
 </div>
@@ -104,7 +104,7 @@ Cookie Clickers was formed in 2019 as a middle school team. Some of its founding
 
 Your donation funds robot parts, competition fees, travel, and educational materials for middle and high school students in southwestern Vermont and neighboring New York. All donations are tax-deductible to the extent permitted by law.
 
-Bennington Area Robotics is organized under **The Bennington Area Makers, Inc.** (BAMVT), a 501(c)(3) nonprofit with EIN <span class="no-detect">84&#x2011;5124653</span>.
+Bennington Area Robotics is organized under **Bennington Area Makers, Inc.** (BAMVT), a 501(c)(3) nonprofit with EIN <span class="no-detect">84&#x2011;5124653</span>.
 
 ## In the News
 

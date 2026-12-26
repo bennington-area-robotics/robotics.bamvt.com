@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-22T14:59:36Z
+last_modified_at: 2026-12-23T04:19:38Z
 layout: default
 nav_section: /events/
 redirect_from:
@@ -169,6 +169,7 @@ Teams matching the state and distance filters, nearest first. Distances are meas
     var ll = teamData.places[t.place];
     t.lat = ll[0]; t.lon = ll[1];
     t.miles = miles(t.lat, t.lon);
+    t.key = t.lat.toFixed(3) + ',' + t.lon.toFixed(3);
     t.ours = ourTeams.indexOf(t.number) >= 0;
   });
   teams.sort(function (a, b) { return a.miles - b.miles || a.number - b.number; });
@@ -192,6 +193,32 @@ Teams matching the state and distance filters, nearest first. Distances are meas
   }).addTo(map);
   map.on('focus', function () { map.scrollWheelZoom.enable(); });
   map.on('blur', function () { map.scrollWheelZoom.disable(); });
+  // A trackpad pinch (or Ctrl + wheel) arrives as a wheel event with ctrlKey set, and would
+  // zoom the whole page. Zoom the map instead, clicked or not; plain scrolling still moves
+  // the page. Whole levels only, because the map tiles blur in between.
+  var pinch = { levels: 0, at: null, busy: false, idle: null };
+  function pinchZoom() {
+    var step = Math.trunc(pinch.levels);
+    if (pinch.busy || !step) return;
+    pinch.levels -= step;
+    var zoom = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + step));
+    if (zoom === map.getZoom()) return;
+    pinch.busy = true;
+    map.setZoomAround(pinch.at, zoom);
+  }
+  map.on('zoomstart', function () { pinch.busy = true; });
+  map.on('zoomend', function () { pinch.busy = false; setTimeout(pinchZoom, 0); });
+  map.getContainer().addEventListener('wheel', function (ev) {
+    if (!ev.ctrlKey) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    // One level per 40px of pinch, and at most one per event so a mouse wheel notch is one level.
+    pinch.levels += Math.max(-1, Math.min(1, -ev.deltaY * (ev.deltaMode ? 40 : 1) / 40));
+    pinch.at = map.mouseEventToContainerPoint(ev);
+    clearTimeout(pinch.idle);
+    pinch.idle = setTimeout(function () { pinch.levels = Math.trunc(pinch.levels); }, 300);
+    pinchZoom();
+  }, { capture: true, passive: false });
   L.marker([home.lat, home.lon], { title: home.name, zIndexOffset: 1000 }).addTo(map)
     .bindPopup('<div class="event-map-popup"><h4>Bennington Area Robotics</h4>Bennington, VT</div>');
   // Teams sit in a pane below the event markers so events stay clickable.
@@ -231,6 +258,14 @@ Teams matching the state and distance filters, nearest first. Distances are meas
 
   function teamUrl(t) { return 'https://ftc-events.firstinspires.org/' + rookieYear + '/team/' + t.number; }
 
+  function popupTown(place, list) {
+    return '<div class="event-pop"><h4>' + esc(place) + ' · ' + Math.round(list[0].miles) + ' mi</h4>' +
+      list.length + (list.length === 1 ? ' team' : ' teams') + '<ul>' + list.map(function (t) {
+        return '<li><a href="' + teamUrl(t) + '" target="_blank">' + t.number + '</a> ' + esc(t.name) +
+          ' <span class="event-place">since ' + t.rookie_year + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+
   function renderTeams(showStates, maxMiles) {
     var on = document.getElementById('filter-teams').checked;
     var rookies = document.getElementById('filter-rookies').checked;
@@ -239,30 +274,32 @@ Teams matching the state and distance filters, nearest first. Distances are meas
     });
     teamLayer.clearLayers();
     teamMarkers = {};
-    var towns = {};
-    shown.forEach(function (t) { (towns[t.place] = towns[t.place] || []).push(t); });
-    Object.keys(towns).forEach(function (place) {
-      var list = towns[place], first = list[0];
+    // Group by location, not town name: FIRST lists some neighboring or alternate names
+    // (Manchester and Manchester Center) that share a town center, and separate dots
+    // there would hide one another. The popup still lists each name's teams separately.
+    var spots = {};
+    shown.forEach(function (t) { (spots[t.key] = spots[t.key] || []).push(t); });
+    Object.keys(spots).forEach(function (key) {
+      var list = spots[key], first = list[0], places = {};
+      list.forEach(function (t) { (places[t.place] = places[t.place] || []).push(t); });
       var mine = list.some(function (t) { return t.ours; });
       var m = L.circleMarker([first.lat, first.lon], {
         pane: 'teams', radius: Math.min(16, 4 + Math.sqrt(list.length) * 2.2), color: mine ? '#e9b600' : '#1d3557',
         weight: mine ? 4 : 2, fillColor: 'white', fillOpacity: 0.85
-      }).bindPopup('<div class="event-map-popup"><h4>' + esc(place) + ' · ' + Math.round(first.miles) + ' mi</h4>' +
-        list.length + (list.length === 1 ? ' team' : ' teams') + '<ul>' + list.map(function (t) {
-          return '<li><a href="' + teamUrl(t) + '" target="_blank">' + t.number + '</a> ' + esc(t.name) +
-            ' <span class="event-place">since ' + t.rookie_year + '</span></li>';
-        }).join('') + '</ul></div>', { maxWidth: 320 });
+      }).bindPopup('<div class="event-map-popup">' + Object.keys(places).map(function (place) {
+        return popupTown(place, places[place]);
+      }).join('') + '</div>', { maxWidth: 320 });
       hoverOutline(m);
       m.addTo(teamLayer);
-      teamMarkers[place] = m;
+      teamMarkers[key] = m;
     });
     document.getElementById('team-list-section').hidden = !on;
     document.getElementById('team-map-rows').innerHTML = shown.map(function (t) {
-      return '<tr data-place="' + esc(t.place) + '"><td class="team-number"><a href="' + teamUrl(t) + '" target="_blank">' +
+      return '<tr data-key="' + t.key + '"><td class="team-number"><a href="' + teamUrl(t) + '" target="_blank">' +
         t.number + '</a></td><td>' + esc(t.name) + (t.ours ? ' <span class="event-map-ours">Our team</span>' : '') +
         '</td><td>' + esc(t.place) + '</td><td>' + t.rookie_year + '</td><td class="miles">' + Math.round(t.miles) + '</td></tr>';
     }).join('') || '<tr><td colspan="5">No teams match these filters.</td></tr>';
-    return { teams: shown.length, towns: Object.keys(towns).length, points: shown };
+    return { teams: shown.length, spots: Object.keys(spots).length, points: shown };
   }
 
   function render(fit) {
@@ -308,7 +345,7 @@ Teams matching the state and distance filters, nearest first. Distances are meas
       '<tr><td colspan="4">No events match these filters.</td></tr>';
     var t = renderTeams(showStates, maxMiles);
     document.getElementById('event-map-count').textContent = 'Showing ' + shown.length + ' of ' + events.length + ' events' +
-      (document.getElementById('filter-teams').checked ? ' and ' + t.teams + ' teams in ' + t.towns + ' towns (white circles, sized by team count)' : '') +
+      (document.getElementById('filter-teams').checked ? ' and ' + t.teams + ' teams in ' + t.spots + ' places (white circles, sized by team count)' : '') +
       '. Larger event circles mark venues with more than one event; gold rings mark our events and teams.';
 
     var points = shown.concat(t.points);
@@ -330,8 +367,8 @@ Teams matching the state and distance filters, nearest first. Distances are meas
   });
   document.getElementById('team-map-rows').addEventListener('click', function (ev) {
     if (ev.target.closest('a')) return;
-    var row = ev.target.closest('tr[data-place]');
-    var m = row && teamMarkers[row.getAttribute('data-place')];
+    var row = ev.target.closest('tr[data-key]');
+    var m = row && teamMarkers[row.getAttribute('data-key')];
     if (!m) return;
     document.getElementById('event-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
     map.setView(m.getLatLng(), Math.max(map.getZoom(), 10));
