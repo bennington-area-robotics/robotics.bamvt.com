@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-22",
+  "retrieved": "2026-12-26",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11982,7 +11982,7 @@
     },
     {
       "number": 38511,
-      "name": "UA MakerBotz",
+      "name": "MakerBotz",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12852,6 +12852,15 @@
       "region": "USNJ",
       "rookie_year": 2026,
       "place": "Freehold, NJ"
+    },
+    {
+      "number": 40103,
+      "name": "Automata",
+      "city": "Manchester",
+      "state": "VT",
+      "region": "USVT",
+      "rookie_year": 2026,
+      "place": "Manchester, VT"
     }
   ]
 }
