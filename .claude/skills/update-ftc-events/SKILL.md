@@ -18,6 +18,12 @@ those PRs, skip to step 3 and work from the PR's branch; warnings in the body
 (missing coordinates, failed town lookups, stale `VENUES` entries) still need the
 script fixes described below, pushed to the same branch.
 
+The Action also runs when `main` changes and merges `main` into an open refresh
+branch, reconciling `last_modified_at` itself. It stops only when `main` and the
+branch changed the same lines of a hand-edited file; the run's error names the
+files. Run `bin/install-hooks`, merge `main` into the branch locally, then run
+`bin/last-modified --staged origin/main` and commit.
+
 ## 1. Prepare
 
 - Follow **Resuming Work** in `AGENTS.md`: check `git status --short --branch`,

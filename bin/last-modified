@@ -4,6 +4,7 @@ require 'date'
 require 'open3'
 require 'set'
 require 'time'
+require 'tmpdir'
 require 'yaml'
 
 module LastModified
@@ -200,6 +201,30 @@ module LastModified
     puts "Page timestamps OK (#{changed.size} affected pages)."
   end
 
+  # Git merge driver (see .gitattributes). Two branches that touch the same page, or
+  # the same shared data, both move its timestamp line, which Git calls a conflict.
+  # Merge the rest of the page as usual and give a page changed on both sides the
+  # time of the merge, so it is newer than either side. Real conflicts still stop.
+  def self.merge(base_file, ours_file, theirs_file)
+    texts = [ours_file, base_file, theirs_file].map { |file| File.read(file, encoding: 'UTF-8') }
+    ours, _base, theirs = texts.map { |text| timestamp(text) }
+    texts.map! { |text| without_stamp(text) } if ours && theirs
+    merged, status = Dir.mktmpdir('last-modified-') do |dir|
+      files = texts.each_with_index.map do |text, index|
+        File.join(dir, index.to_s).tap { |file| File.write(file, text, encoding: 'UTF-8') }
+      end
+      Open3.capture2('git', 'merge-file', '-p', '-L', 'ours', '-L', 'base', '-L', 'theirs', *files, binmode: true)
+    end
+    raise 'git merge-file failed' if status.exitstatus.nil? || status.exitstatus > 127
+    merged.force_encoding(Encoding::UTF_8)
+    if ours && theirs
+      value = ours == theirs ? ours : [Time.now.utc, ours + 1, theirs + 1].max
+      merged = stamp(merged, value.iso8601)
+    end
+    File.write(ours_file, merged, encoding: 'UTF-8')
+    status.success?
+  end
+
   def self.main(args)
     Dir.chdir(git('rev-parse', '--show-toplevel').strip)
     case args.shift
@@ -212,8 +237,11 @@ module LastModified
     when '--check'
       raise 'Usage: bin/last-modified --check BASE [HEAD]' unless (1..2).cover?(args.size)
       check(args[0], args[1] || 'HEAD')
+    when '--merge'
+      raise 'Usage: bin/last-modified --merge BASE OURS THEIRS' unless args.size == 3
+      exit 1 unless merge(*args)
     else
-      raise 'Usage: bin/last-modified --staged [BASE] | --backfill | --check BASE [HEAD]'
+      raise 'Usage: bin/last-modified --staged [BASE] | --backfill | --check BASE [HEAD] | --merge BASE OURS THEIRS'
     end
   end
 end

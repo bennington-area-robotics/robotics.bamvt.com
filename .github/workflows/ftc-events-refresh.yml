@@ -5,6 +5,9 @@ name: FTC events data refresh
 # Opens (or updates) a pull request for review when the data changed; the
 # review steps live in .claude/skills/update-ftc-events/SKILL.md.
 #
+# Also runs when main changes, to bring an open refresh pull request up to date
+# with it. Those runs do not call the API.
+#
 # Needs the FTC_API_USERNAME and FTC_API_TOKEN repository secrets, and the
 # repository setting "Allow GitHub Actions to create and approve pull
 # requests" (Settings -> Actions -> General).
@@ -12,6 +15,8 @@ name: FTC events data refresh
 on:
   schedule:
     - cron: '17 7 * * *' # nightly, 07:17 UTC (overnight Eastern)
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,30 +26,60 @@ permissions:
 concurrency:
   group: ftc-events-refresh
 
+env:
+  BRANCH: ftc-events-auto-refresh
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           fetch-depth: 0
-      # Resume an open refresh branch rather than rebuilding it from main, so
-      # review fixes pushed to its PR (VENUES entries, town coordinates) survive
-      # the next run and shape that run's regenerated data. A failed merge here
-      # means the branch conflicts with main and needs a human.
-      - name: Continue any open refresh branch
-        shell: bash
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git ls-remote --exit-code --heads origin ftc-events-auto-refresh > /dev/null; then
-            git checkout -B ftc-events-auto-refresh origin/ftc-events-auto-refresh
-            git merge --no-edit origin/main
-          fi
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
+      # Resume an open refresh branch rather than rebuilding it from main, so
+      # review fixes pushed to its PR (VENUES entries, town coordinates) survive
+      # the next run and shape that run's regenerated data. Merging the branch
+      # into a checkout of main uses main's copy of the last_modified_at merge
+      # driver. Only a real conflict in hand-edited files stops the run.
+      - name: Continue any open refresh branch
+        id: branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config merge.last-modified.driver 'ruby bin/last-modified --merge %O %A %B'
+          if ! git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
+            echo 'No open refresh branch.'
+            exit 0
+          fi
+          if ! git merge --no-edit -m "Merge main into $BRANCH" "origin/$BRANCH"; then
+            # The data files are generated. Keep the branch's copy, which may hold
+            # hand-added town coordinates; the scripts below rewrite the rest.
+            git diff --name-only --diff-filter=U -- _data/ftc_events _data/ftc_teams _data/ftc_rosters |
+              while read -r file; do
+                git checkout --theirs -- "$file"
+                git add -- "$file"
+              done
+            conflicts=$(git diff --name-only --diff-filter=U)
+            if [ -n "$conflicts" ]; then
+              echo "::error::$BRANCH and main both changed the same lines; merge main into $BRANCH by hand: ${conflicts//$'\n'/, }"
+              exit 1
+            fi
+            git commit --no-edit
+          fi
+          # Identical to main means its pull request was just merged.
+          if git diff --quiet origin/main HEAD; then
+            git reset --hard origin/main
+          else
+            echo 'open=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh event, team, and roster data
+        if: github.event_name != 'push'
         shell: bash
         env:
           FTC_API_USERNAME: ${{ secrets.FTC_API_USERNAME }}
@@ -55,18 +90,35 @@ jobs:
           bin/ftc-events 2> >(tee "$RUNNER_TEMP/events-warnings.log" >&2)
           bin/ftc-teams 2> >(tee "$RUNNER_TEMP/teams-warnings.log" >&2)
           bin/ftc-rosters 2> >(tee "$RUNNER_TEMP/rosters-warnings.log" >&2)
+      # Stamp against main, not the branch tip: a page needs a newer date than
+      # main's copy whichever side the change came from. The check is the same one
+      # the Page timestamps workflow runs, which GitHub does not start for pushes
+      # made with this token.
+      - name: Commit and push
+        id: commit
+        if: github.event_name != 'push' || steps.branch.outputs.open == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add _data/ftc_events _data/ftc_teams _data/ftc_rosters
+          if ! git diff --cached --quiet || ! ruby bin/last-modified --check origin/main HEAD; then
+            ruby bin/last-modified --staged origin/main
+            git commit -m "Refresh FTC events and teams data ($(date -u +%Y-%m-%d))"
+            ruby bin/last-modified --check origin/main HEAD
+          fi
+          if git diff --quiet origin/main HEAD; then
+            echo 'No data changes; nothing to do.'
+            exit 0
+          fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo 'pushed=true' >> "$GITHUB_OUTPUT"
       - name: Open or update the refresh pull request
+        if: github.event_name != 'push' && steps.commit.outputs.pushed == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add _data/ftc_events _data/ftc_teams _data/ftc_rosters
-          if git diff --cached --quiet; then
-            echo 'No data changes; nothing to do.'
-            exit 0
-          fi
-
           body="$RUNNER_TEMP/pr-body.md"
           {
             echo 'Scheduled refresh of the FTC events and teams data behind [/events/map/](https://robotics.bamvt.com/events/map/).'
@@ -74,21 +126,19 @@ jobs:
             echo '```'
             # Summarize against main, not the branch tip, so the body covers
             # the whole PR rather than only the latest night's delta.
-            for f in $(git diff --cached --name-only --diff-filter=M -- _data/ftc_events); do
+            for f in $(git diff --name-only --diff-filter=M origin/main HEAD -- _data/ftc_events); do
               if git show "origin/main:$f" > "$RUNNER_TEMP/base.json" 2>/dev/null; then
                 .claude/skills/update-ftc-events/scripts/diff-events "$RUNNER_TEMP/base.json" "$f"
               else
                 .claude/skills/update-ftc-events/scripts/diff-events "$f"
               fi
             done
-            for f in $(git diff --cached --name-only --diff-filter=M -- _data/ftc_teams); do
-              base="HEAD:$f"
-              git show "origin/main:$f" > /dev/null 2>&1 && base="origin/main:$f"
-              old=$(git show "$base" | ruby -rjson -e 'puts JSON.parse($stdin.read)["teams"].size')
+            for f in $(git diff --name-only --diff-filter=M origin/main HEAD -- _data/ftc_teams); do
+              old=$(git show "origin/main:$f" | ruby -rjson -e 'puts JSON.parse($stdin.read)["teams"].size')
               new=$(ruby -rjson -e 'puts JSON.parse(File.read(ARGV[0]))["teams"].size' "$f")
               echo "Teams ($f): $old -> $new"
             done
-            for f in $(git diff --cached --name-only -- _data/ftc_rosters); do
+            for f in $(git diff --name-only origin/main HEAD -- _data/ftc_rosters); do
               if git show "origin/main:$f" > "$RUNNER_TEMP/base-rosters.json" 2>/dev/null; then
                 .claude/skills/update-ftc-events/scripts/diff-rosters "$RUNNER_TEMP/base-rosters.json" "$f"
               else
@@ -111,16 +161,11 @@ jobs:
             echo
             echo 'Review per `.claude/skills/update-ftc-events/SKILL.md`: check removed events against FIRST before calling them cancelled, look at approximate locations, compare changed dates and venues against our own listings in `_data/events.yml`, `index.md`, and `events/`, and update `_data/events.yml` for any differences listed above. Check that a roster shrinking to zero is FIRST'"'"'s change, not a gap in its listing.'
             echo
-            echo 'Timestamps were updated by `bin/last-modified --staged` in the workflow; checks do not run automatically on pull requests opened by Actions.'
+            echo 'The workflow updated and checked the page timestamps before pushing, so this pull request shows no separate check.'
           } > "$body"
 
-          ruby bin/last-modified --staged
           date=$(date -u +%Y-%m-%d)
-          git checkout -B ftc-events-auto-refresh
-          git commit -m "Refresh FTC events and teams data ($date)"
-          ruby bin/last-modified --check "$(git merge-base origin/main HEAD)" HEAD
-          git push origin ftc-events-auto-refresh
-          gh pr create --base main --head ftc-events-auto-refresh \
+          gh pr create --base main --head "$BRANCH" \
             --title "Refresh FTC events and teams data ($date)" --body-file "$body" ||
-            gh pr edit ftc-events-auto-refresh \
+            gh pr edit "$BRANCH" \
               --title "Refresh FTC events and teams data ($date)" --body-file "$body"
