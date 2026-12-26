@@ -72,10 +72,10 @@ jobs:
             fi
             git commit --no-edit
           fi
-          # Identical to main means its pull request was just merged.
-          if git diff --quiet origin/main HEAD; then
-            git reset --hard origin/main
-          else
+          # Identical to main means its pull request was merged but the branch is
+          # still there. Keep the merge even so: after a squash merge, a later push
+          # to that branch is a fast-forward only from here.
+          if ! git diff --quiet origin/main HEAD; then
             echo 'open=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Refresh event, team, and roster data
