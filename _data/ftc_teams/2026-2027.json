@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-27",
+  "retrieved": "2026-12-28",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -375,6 +375,10 @@
     "Cross River, NY": [
       41.26442,
       -73.67014
+    ],
+    "Cumberland, RI": [
+      41.96677,
+      -71.43284
     ],
     "Dalton, MA": [
       42.47417,
@@ -1591,6 +1595,10 @@
     "Scotch Plains, NJ": [
       40.65538,
       -74.38987
+    ],
+    "Secaucus, NJ": [
+      40.78993,
+      -74.05667
     ],
     "Setauket, NY": [
       40.94163,
@@ -5265,6 +5273,15 @@
       "region": "USVT",
       "rookie_year": 2018,
       "place": "Manchester, VT"
+    },
+    {
+      "number": 16275,
+      "name": "Cumberland HS",
+      "city": "Cumberland",
+      "state": "RI",
+      "region": "USRI",
+      "rookie_year": 2018,
+      "place": "Cumberland, RI"
     },
     {
       "number": 16367,
@@ -12861,6 +12878,15 @@
       "region": "USVT",
       "rookie_year": 2026,
       "place": "Manchester, VT"
+    },
+    {
+      "number": 40133,
+      "name": "TeamA",
+      "city": "Secaucus",
+      "state": "NJ",
+      "region": "USNJ",
+      "rookie_year": 2026,
+      "place": "Secaucus, NJ"
     }
   ]
 }
