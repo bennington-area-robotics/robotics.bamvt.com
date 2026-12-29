@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-18",
+  "retrieved": "2026-12-29",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -375,6 +375,10 @@
     "Cross River, NY": [
       41.26442,
       -73.67014
+    ],
+    "Cumberland, RI": [
+      41.96677,
+      -71.43284
     ],
     "Dalton, MA": [
       42.47417,
@@ -1591,6 +1595,10 @@
     "Scotch Plains, NJ": [
       40.65538,
       -74.38987
+    ],
+    "Secaucus, NJ": [
+      40.78993,
+      -74.05667
     ],
     "Setauket, NY": [
       40.94163,
@@ -5267,6 +5275,15 @@
       "place": "Manchester, VT"
     },
     {
+      "number": 16275,
+      "name": "Cumberland HS",
+      "city": "Cumberland",
+      "state": "RI",
+      "region": "USRI",
+      "rookie_year": 2018,
+      "place": "Cumberland, RI"
+    },
+    {
       "number": 16367,
       "name": "Krypton Warriors",
       "city": "Parsippany",
@@ -7599,7 +7616,7 @@
     },
     {
       "number": 24283,
-      "name": "Tricerabots",
+      "name": "LeverArm",
       "city": "Revere",
       "state": "MA",
       "region": "USMA",
@@ -9243,6 +9260,15 @@
       "region": "USNYNY",
       "rookie_year": 2024,
       "place": "Jamaica, NY"
+    },
+    {
+      "number": 29549,
+      "name": "Oh Snap!",
+      "city": "Long Island City",
+      "state": "NY",
+      "region": "USNYNY",
+      "rookie_year": 2024,
+      "place": "Long Island City, NY"
     },
     {
       "number": 29792,
@@ -10920,7 +10946,7 @@
     },
     {
       "number": 36683,
-      "name": "Team MAX 3",
+      "name": "MAXIMUS",
       "city": "Wolcott",
       "state": "CT",
       "region": "USCT",
@@ -10929,7 +10955,7 @@
     },
     {
       "number": 36684,
-      "name": "Team MAX 4",
+      "name": "MAX Thunder",
       "city": "Wolcott",
       "state": "CT",
       "region": "USCT",
@@ -11973,7 +11999,7 @@
     },
     {
       "number": 38511,
-      "name": "UA MakerBotz",
+      "name": "MakerBotz",
       "city": "New York",
       "state": "NY",
       "region": "USNYNY",
@@ -12834,6 +12860,33 @@
       "region": "USNYEX",
       "rookie_year": 2026,
       "place": "New Rochelle, NY"
+    },
+    {
+      "number": 40090,
+      "name": "APEX Robotics",
+      "city": "Freehold",
+      "state": "NJ",
+      "region": "USNJ",
+      "rookie_year": 2026,
+      "place": "Freehold, NJ"
+    },
+    {
+      "number": 40103,
+      "name": "Automata",
+      "city": "Manchester",
+      "state": "VT",
+      "region": "USVT",
+      "rookie_year": 2026,
+      "place": "Manchester, VT"
+    },
+    {
+      "number": 40133,
+      "name": "TeamA",
+      "city": "Secaucus",
+      "state": "NJ",
+      "region": "USNJ",
+      "rookie_year": 2026,
+      "place": "Secaucus, NJ"
     }
   ]
 }
