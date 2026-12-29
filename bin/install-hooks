@@ -15,3 +15,8 @@ FileUtils.mkdir_p(File.dirname(hook_path))
 File.write(hook_path, content)
 File.chmod(0o755, hook_path)
 puts "Installed timestamp hook: #{hook_path}"
+
+# Lets Git merge pages that differ only in last_modified_at (see .gitattributes).
+system('git', 'config', 'merge.last-modified.name', 'Page merge that reconciles last_modified_at', exception: true)
+system('git', 'config', 'merge.last-modified.driver', 'ruby bin/last-modified --merge %O %A %B', exception: true)
+puts 'Configured the last_modified_at merge driver.'

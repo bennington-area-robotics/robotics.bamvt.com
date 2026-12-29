@@ -1,0 +1,5 @@
+# Merge pages without conflicting on last_modified_at. bin/install-hooks defines the
+# driver in each checkout; without it (and on github.com) Git merges these as text.
+*.md merge=last-modified
+*.markdown merge=last-modified
+*.html merge=last-modified
