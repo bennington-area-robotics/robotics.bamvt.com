@@ -68,7 +68,7 @@
 
   <h1>2026–2027 BIOBUZZ Budget</h1>
 
-  <p class="budget-lead">Planned spending and actuals to date for FTC teams 18650 Cookie Clickers and 32473 Bennington Bolts and Biscuits. Budgets are pooled across both teams; income lists only funds received.</p>
+  <p class="budget-lead">Planned spending and actuals to date for FTC teams 18650 Cookie Clickers and 32473 Bennington Bolts and Biscuits. Donations are shared by both teams unless the donor designates one. Income lists only funds received.</p>
 
   <div class="budget-kpis">
     <div class="budget-kpi budget-kpi--navy">
@@ -165,8 +165,8 @@
 
     <section class="budget-support" aria-labelledby="where-things-stand">
       <h2 id="where-things-stand">Where Things Stand</h2>
-      <p>Early program fees, local gifts, and <strong>~{{ carryover_short }}</strong> carried over from the <a href="/seasons/decode/budget/">2025–2026 DECODE season</a> have covered core spending to date, including a new swerve drive for Cookie Clickers and a shared stock of robot parts both teams draw from.</p>
-      <p>Shop equipment (laser cutter, 3D printer, computers, vision cameras) and team uniforms depend on sponsorships and grants we are still seeking.</p>
+      <p>Program fees, local sponsors, and <strong>~{{ carryover_short }}</strong> carried over from the <a href="/seasons/decode/budget/">2025–2026 DECODE season</a> have covered core spending to date, including a new swerve drive for Cookie Clickers and a shared stock of robot parts both teams draw from.</p>
+      <p>A grant from the Vermont Academy of Science and Engineering and a gift from Mack Molding will go toward a laser cutter, and a second Academy grant supports our 3D printing and CAD work. The rest of the shop equipment and the team uniforms depend on sponsorships and grants we are still seeking.</p>
       <div class="budget-support-actions">
         <a class="btn-donate" href="/donate/">Donate or Sponsor</a>
         <a class="budget-support-link" href="/sponsors/">See 2026–27 sponsors</a>
@@ -211,7 +211,7 @@
         {% if planned_actual > 0 %}
         <span class="budget-badge">{{ planned_pct }}% spent</span>
         {% else %}
-        <span class="budget-badge budget-badge--amber">Seeking funding</span>
+        <span class="budget-badge budget-badge--amber">Partly funded</span>
         {% endif %}
       </div>
       <table class="budget-table">
