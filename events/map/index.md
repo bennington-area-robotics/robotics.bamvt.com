@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-29T15:46:24Z
+last_modified_at: 2026-12-30T21:21:13Z
 layout: default
 nav_section: /events/
 redirect_from:
@@ -15,9 +15,9 @@ description: Map of 2026–2027 BIOBUZZ FIRST Tech Challenge events and teams in
 
 [All events](/events/)
 
-This map shows {{ ftc.events | size }} FIRST Tech Challenge events in New England, New York, and New Jersey for the 2026–2027 BIOBUZZ season. Distances are straight-line miles from Bennington; driving distances are longer. The map starts with events within 200 miles; change **Within** to see the rest. Click or tap a dot for dates, locations, and links to each event's page. Event details come from FIRST's [FTC Events API](https://ftc-events.firstinspires.org/services/API){:target="_blank"}, retrieved {{ ftc.retrieved | date: "%B %-d, %Y" }}. Confirm dates and registration with each event before planning travel: league meets and league tournaments are generally limited to teams in that league, and qualifiers may give priority to teams from their own region.
+This map shows {{ ftc.events | size }} FIRST Tech Challenge events in New England, New York, and New Jersey for the 2026–2027 BIOBUZZ season. Distances are straight-line miles from Bennington; driving distances are longer. The map starts with events within 200 miles; change **Within** to see the rest. Click or tap a dot for dates, locations, and links to each event's page. Event details come from FIRST's [FTC Events API](https://ftc-events.firstinspires.org/services/API){:target="_blank"}. This site checks for updates nightly, and the event list last changed on {{ ftc.retrieved | date: "%B %-d, %Y" }}. Confirm dates and registration with each event before planning travel: league meets and league tournaments are generally limited to teams in that league, and qualifiers may give priority to teams from their own region.
 
-Turn on **Show teams** (or open [this link](#teams)) to add the {{ ftc_teams.teams | size }} teams that FIRST lists in the same states for this season, also from the FTC Events API (retrieved {{ ftc_teams.retrieved | date: "%B %-d, %Y" }}). FIRST lists each team's town rather than an address, so teams appear at the center of their town. Click or tap a team dot to list the teams there.
+Turn on **Show teams** (or open [this link](#teams)) to add the {{ ftc_teams.teams | size }} teams that FIRST lists in the same states for this season, also from the FTC Events API (list last changed {{ ftc_teams.retrieved | date: "%B %-d, %Y" }}). FIRST lists each team's town rather than an address, so teams appear at the center of their town. Click or tap a team dot to list the teams there.
 
 <style>
 .event-map-filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0.75rem; font-size: 0.9rem; }
@@ -76,7 +76,7 @@ Turn on **Show teams** (or open [this link](#teams)) to add the {{ ftc_teams.tea
 
 <div id="event-map" role="region" aria-label="Map of northeast FTC events and teams"></div>
 <p class="event-map-count" id="event-map-count" aria-live="polite"></p>
-<p class="event-map-credit">Event and team data: <a href="https://ftc-events.firstinspires.org/services/API" target="_blank">FIRST Tech Challenge Events API</a>, refreshed {% if ftc.retrieved == ftc_teams.retrieved %}{{ ftc.retrieved | date: "%B %-d, %Y" }}{% else %}{{ ftc.retrieved | date: "%B %-d, %Y" }} (events) and {{ ftc_teams.retrieved | date: "%B %-d, %Y" }} (teams){% endif %}. Venue and town locations: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>, available under the Open Database License, via Nominatim. Map tiles: &copy; OpenStreetMap contributors.</p>
+<p class="event-map-credit">Event and team data: <a href="https://ftc-events.firstinspires.org/services/API" target="_blank">FIRST Tech Challenge Events API</a>, last changed {% if ftc.retrieved == ftc_teams.retrieved %}{{ ftc.retrieved | date: "%B %-d, %Y" }}{% else %}{{ ftc.retrieved | date: "%B %-d, %Y" }} (events) and {{ ftc_teams.retrieved | date: "%B %-d, %Y" }} (teams){% endif %}. Venue and town locations: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>, available under the Open Database License, via Nominatim. Map tiles: &copy; OpenStreetMap contributors.</p>
 
 ## Event List {#event-list}
 

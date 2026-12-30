@@ -26,6 +26,8 @@ jobs:
         run: gem install minitest --version '~> 5.0' --no-document
       - name: Test timestamp automation
         run: ruby bin/tests/last_modified_test.rb
+      - name: Test FTC data writer
+        run: ruby bin/tests/ftc_api_test.rb
       - name: Check page timestamps
         env:
           BEFORE: ${{ github.event.before }}
