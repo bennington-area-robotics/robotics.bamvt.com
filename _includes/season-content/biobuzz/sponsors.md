@@ -13,7 +13,7 @@ We are grateful to the following organizations for their support of youth roboti
 ### Platinum ($1,000–$2,499)
 
 - Comprehensive Computing, for Cookie Clickers
-- One more sponsor, name to be confirmed
+- MSK Engineers
 
 ### Gold ($500–$999)
 

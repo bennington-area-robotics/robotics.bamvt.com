@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-30T15:30:43Z
+last_modified_at: 2026-12-30T16:26:32Z
 redirect_from:
   - /budget/2026-2027/
   - /seasons/2026-2027/budget/
