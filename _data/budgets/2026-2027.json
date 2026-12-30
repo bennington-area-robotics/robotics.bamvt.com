@@ -7,7 +7,7 @@
     { "source": "Vermont Academy of Science and Engineering (VASE)", "note": "“Robot Fabrication with a Laser Cutter” grant, for 18650 Cookie Clickers", "amount": 1500.00 },
     { "source": "Vermont Academy of Science and Engineering (VASE)", "note": "“Learning Mechanical Design with 3D Printing and CAD” grant, for 32473 Bolts and Biscuits", "amount": 1179.00 },
     { "source": "Comprehensive Computing", "note": "For 18650 Cookie Clickers", "amount": 1500.00 },
-    { "source": "Sponsor, name to be confirmed", "amount": 1000.00 },
+    { "source": "MSK Engineers", "amount": 1000.00 },
     { "source": "Mack Molding", "note": "For the laser cutter, for 18650 Cookie Clickers", "amount": 500.00 },
     { "source": "Stewart's Shops", "amount": 500.00 },
     { "source": "The Bank of Bennington", "amount": 500.00 },
@@ -32,7 +32,6 @@
     { "category": "Uniforms: hoodies (2 teams)", "group": "planned", "budget": 1662.00, "actual": 0 },
     { "category": "Uniforms: T-shirts (2 teams)", "group": "planned", "budget": 889.60, "actual": 0 },
     { "category": "Limelight 3A cameras (2)", "group": "planned", "budget": 400.00, "actual": 0 },
-    { "category": "3D printer", "note": "Bambu A1", "group": "planned", "budget": 399.00, "actual": 0 },
-    { "category": "Design software (Canva)", "group": "planned", "budget": 144.00, "actual": 0 }
+    { "category": "3D printer", "note": "Bambu A1", "group": "planned", "budget": 399.00, "actual": 0 }
   ]
 }
