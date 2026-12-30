@@ -1,5 +1,5 @@
 ---
-last_modified_at: 2026-12-30T15:29:52Z
+last_modified_at: 2026-12-30T15:30:43Z
 sitemap: false
 layout: default
 title: Budgets

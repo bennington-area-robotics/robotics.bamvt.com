@@ -17,7 +17,7 @@ We are grateful to the following organizations for their support of youth roboti
 
 ### Gold ($500–$999)
 
-- Mack Molding
+- Mack Molding, for the Cookie Clickers laser cutter
 - Stewart's Shops
 - The Bank of Bennington
 

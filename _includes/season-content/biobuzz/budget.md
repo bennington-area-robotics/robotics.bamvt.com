@@ -166,7 +166,7 @@
     <section class="budget-support" aria-labelledby="where-things-stand">
       <h2 id="where-things-stand">Where Things Stand</h2>
       <p>Program fees, local sponsors, and <strong>~{{ carryover_short }}</strong> carried over from the <a href="/seasons/decode/budget/">2025–2026 DECODE season</a> have covered core spending to date, including a new swerve drive for Cookie Clickers and a shared stock of robot parts both teams draw from.</p>
-      <p>Two grants from the Vermont Academy of Science and Engineering support a laser cutter and our 3D printing and CAD work. The rest of the shop equipment and the team uniforms depend on sponsorships and grants we are still seeking.</p>
+      <p>A grant from the Vermont Academy of Science and Engineering and a gift from Mack Molding will go toward a laser cutter, and a second Academy grant supports our 3D printing and CAD work. The rest of the shop equipment and the team uniforms depend on sponsorships and grants we are still seeking.</p>
       <div class="budget-support-actions">
         <a class="btn-donate" href="/donate/">Donate or Sponsor</a>
         <a class="budget-support-link" href="/sponsors/">See 2026–27 sponsors</a>
