@@ -88,12 +88,11 @@ used = teams.map { |t| t['place'] }.uniq
 data = {
   'season' => "#{season}-#{season + 1}",
   'source' => FtcApi::INFO_URL,
-  'retrieved' => Time.now.getlocal('-05:00').strftime('%Y-%m-%d'), # Eastern (standard) date
+  'retrieved' => FtcApi.today,
   'note' => 'Team locations are town centers from OpenStreetMap, not team addresses.',
   'places' => places.slice(*used).sort.to_h,
   'teams' => teams
 }
 
-Dir.mkdir(File.dirname(path)) unless Dir.exist?(File.dirname(path))
-File.write(path, JSON.pretty_generate(data) + "\n")
+FtcApi.write_data(path, data)
 puts "Wrote #{teams.size} teams in #{used.size} towns to #{path}"

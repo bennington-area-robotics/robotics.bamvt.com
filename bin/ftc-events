@@ -106,12 +106,11 @@ events.sort_by! { |e| [e['start'], e['state'], e['name']] }
 data = {
   'season' => "#{season}-#{season + 1}",
   'source' => FtcApi::INFO_URL,
-  'retrieved' => Time.now.getlocal('-05:00').strftime('%Y-%m-%d'), # Eastern (standard) date
+  'retrieved' => FtcApi.today,
   'states' => STATES,
   'events' => events
 }
 
 path = File.expand_path("../_data/ftc_events/#{season}-#{season + 1}.json", __dir__)
-Dir.mkdir(File.dirname(path)) unless Dir.exist?(File.dirname(path))
-File.write(path, JSON.pretty_generate(data) + "\n")
+FtcApi.write_data(path, data)
 puts "Wrote #{events.size} events to #{path}"

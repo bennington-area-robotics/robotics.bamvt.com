@@ -55,7 +55,7 @@ Keep rosters out of page bodies so they can't drift from FIRST's listing.
   {%- endfor %}
   </tbody>
 </table>
-<p class="event-roster-source">Team list from <a href="https://ftc-events.firstinspires.org/{{ season }}/{{ code }}" target="_blank">FIRST's event listing</a> via the <a href="https://ftc-events.firstinspires.org/services/API" target="_blank">FTC Events API</a>, retrieved {{ data.retrieved | date: "%B %-d, %Y" }}.</p>
+<p class="event-roster-source">Team list from <a href="https://ftc-events.firstinspires.org/{{ season }}/{{ code }}" target="_blank">FIRST's event listing</a> via the <a href="https://ftc-events.firstinspires.org/services/API" target="_blank">FTC Events API</a>. Team lists on this site last changed {{ data.retrieved | date: "%B %-d, %Y" }}.</p>
 {%- else %}
 <p>The team list will appear here once FIRST publishes it.</p>
 {%- endif -%}

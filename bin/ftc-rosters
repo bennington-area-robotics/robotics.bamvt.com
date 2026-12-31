@@ -72,11 +72,10 @@ end
 data = {
   'season' => label,
   'source' => FtcApi::INFO_URL,
-  'retrieved' => Time.now.getlocal('-05:00').strftime('%Y-%m-%d'), # Eastern (standard) date
+  'retrieved' => FtcApi.today,
   'note' => 'Teams registered for each event. Assignments can change until the event.',
   'events' => rosters
 }
 
-Dir.mkdir(File.dirname(path)) unless Dir.exist?(File.dirname(path))
-File.write(path, JSON.pretty_generate(data) + "\n")
+FtcApi.write_data(path, data)
 puts "Wrote rosters for #{rosters.size} events (#{rosters.values.sum(&:size)} entries) to #{path}"

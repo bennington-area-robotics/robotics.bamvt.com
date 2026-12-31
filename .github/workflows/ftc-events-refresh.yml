@@ -72,12 +72,7 @@ jobs:
             fi
             git commit --no-edit
           fi
-          # Identical to main means its pull request was merged but the branch is
-          # still there. Keep the merge even so: after a squash merge, a later push
-          # to that branch is a fast-forward only from here.
-          if ! git diff --quiet origin/main HEAD; then
-            echo 'open=true' >> "$GITHUB_OUTPUT"
-          fi
+          echo 'open=true' >> "$GITHUB_OUTPUT"
       - name: Refresh event, team, and roster data
         if: github.event_name != 'push'
         shell: bash
@@ -90,6 +85,11 @@ jobs:
           bin/ftc-events 2> >(tee "$RUNNER_TEMP/events-warnings.log" >&2)
           bin/ftc-teams 2> >(tee "$RUNNER_TEMP/teams-warnings.log" >&2)
           bin/ftc-rosters 2> >(tee "$RUNNER_TEMP/rosters-warnings.log" >&2)
+      # A branch that differs from main only in dates has nothing to review: FIRST
+      # changed nothing, or took a change back, or the pull request was merged and
+      # the branch left behind. Delete it, which also closes any open pull request.
+      # The lease keeps a fix pushed to the branch since checkout.
+      #
       # Stamp against main, not the branch tip: a page needs a newer date than
       # main's copy whichever side the change came from. The check is the same one
       # the Page timestamps workflow runs, which GitHub does not start for pushes
@@ -98,17 +98,27 @@ jobs:
         id: commit
         if: github.event_name != 'push' || steps.branch.outputs.open == 'true'
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_OPEN: ${{ steps.branch.outputs.open }}
         run: |
           set -euo pipefail
           git add _data/ftc_events _data/ftc_teams _data/ftc_rosters
+          changes=$(git diff --cached -I'^ *"retrieved": ' -I'^last_modified_at: ' origin/main)
+          if [ -z "$changes" ]; then
+            echo 'No changes to review.'
+            if [ "$BRANCH_OPEN" = true ]; then
+              gh pr close "$BRANCH" --comment 'Closing: only dates differ from `main`, so there is nothing to review. The next change from FIRST opens a new pull request.' ||
+                echo 'No open pull request to close.'
+              git push --force-with-lease="$BRANCH:$(git rev-parse "origin/$BRANCH")" origin ":refs/heads/$BRANCH" ||
+                ! git ls-remote --exit-code --heads origin "$BRANCH"
+            fi
+            exit 0
+          fi
           if ! git diff --cached --quiet || ! ruby bin/last-modified --check origin/main HEAD; then
             ruby bin/last-modified --staged origin/main
             git commit -m "Refresh FTC events and teams data ($(date -u +%Y-%m-%d))"
             ruby bin/last-modified --check origin/main HEAD
-          fi
-          if git diff --quiet origin/main HEAD; then
-            echo 'No data changes; nothing to do.'
-            exit 0
           fi
           git push origin "HEAD:refs/heads/$BRANCH"
           echo 'pushed=true' >> "$GITHUB_OUTPUT"

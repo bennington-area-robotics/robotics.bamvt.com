@@ -55,6 +55,8 @@ bin/ftc-rosters           # registered teams per event (run after bin/ftc-events
   under its API name. Add it, with a color, to the `types` list in
   `events/map/index.md` and a `.dot--<type>` color to the event styles in
   `_layouts/default.html`.
+- `retrieved` in each file is the date its data last changed, not the last check. The
+  scripts leave a file alone when nothing else in it changed.
 - An `HTTP 401` means the credentials are wrong or expired; ask the user to check
   `.env` rather than retrying.
 

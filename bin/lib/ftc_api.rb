@@ -4,6 +4,7 @@
 # Credentials come from FTC_API_USERNAME and FTC_API_TOKEN in the environment or
 # in the repository's .env file (ignored by Git). The API is free for
 # non-commercial use; pages that show its data must link back to the API page.
+require 'fileutils'
 require 'json'
 require 'net/http'
 
@@ -47,6 +48,24 @@ module FtcApi
     return nil if missing_ok && %w[400 404].include?(res.code)
     abort "FTC API #{uri.path} failed: #{res.code} #{res.message}" unless res.is_a?(Net::HTTPSuccess)
     JSON.parse(res.body)
+  end
+
+  # Eastern (standard) date.
+  def self.today
+    Time.now.getlocal('-05:00').strftime('%Y-%m-%d')
+  end
+
+  # Write a generated data file, leaving it alone when nothing but 'retrieved'
+  # would change. 'retrieved' is therefore the date the data last changed, not the
+  # date it was last checked, and a quiet night leaves nothing to review.
+  def self.write_data(path, data)
+    if File.exist?(path)
+      previous = JSON.parse(File.read(path, encoding: 'UTF-8'))
+      current = JSON.parse(JSON.generate(data))
+      return if previous.except('retrieved') == current.except('retrieved')
+    end
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, JSON.pretty_generate(data) + "\n")
   end
 
   # A team's town as FIRST lists it, tidied for display and grouping: drops a
