@@ -1,7 +1,7 @@
 {
   "season": "2026-2027",
   "source": "https://ftc-events.firstinspires.org/services/API",
-  "retrieved": "2026-12-29",
+  "retrieved": "2027-01-01",
   "note": "Team locations are town centers from OpenStreetMap, not team addresses.",
   "places": {
     "Acton, MA": [
@@ -11900,7 +11900,7 @@
     },
     {
       "number": 38288,
-      "name": "Fairfield Industries",
+      "name": "Crescent Code",
       "city": "Valley Stream",
       "state": "NY",
       "region": "USNYLI",
@@ -12872,7 +12872,7 @@
     },
     {
       "number": 40103,
-      "name": "Automata",
+      "name": "Praxis Axis",
       "city": "Manchester",
       "state": "VT",
       "region": "USVT",
